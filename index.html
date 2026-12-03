@@ -134,17 +134,9 @@ body.playing #app,body.onb #top,body.onb #nav{display:none}
 .lg li.cut::after{content:"▲ top 3 move up";position:absolute;left:0;right:0;bottom:-19px;text-align:center;font-family:var(--disp);font-size:13px;color:var(--xp)}
 .rk{font-family:var(--disp);width:22px;text-align:center;font-size:19px}.te{font-size:24px}.tn{flex:1;font-weight:600}.lg b{font-family:var(--disp);font-size:16px}
 /* cards */
-.packs{display:grid;gap:10px;margin-top:12px}
-.packbtn{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;background:linear-gradient(120deg,#3b5bdb,#7048e8 55%,#c2255c);border:3px solid var(--edge);box-shadow:inset 0 -6px 0 rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.3);padding:10px 14px 15px}
-.packbtn:active{transform:translateY(3px)}
-.packbtn.gold{background:linear-gradient(120deg,#f08c00,#ffd43b 50%,#f08c00);color:var(--ink)}
-.packbtn span{grid-row:1/3;font-size:34px}.packbtn b{font-family:var(--disp);font-size:19px}.packbtn small{font-size:13.5px;opacity:.95}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;justify-items:center}
-.cmini{font-size:6.1px}
-.cmini.lockd{width:16em;height:22.4em;background:#23232b;border:.6em solid var(--edge);display:flex;align-items:center;justify-content:center}
-.cmini.lockd span{font-family:var(--disp);font-size:9em;color:#4a4a57}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px;justify-items:center}
 .cardwrap{perspective:900px;font-size:6.2px;cursor:pointer}.cardwrap.big{font-size:14.5px;margin:4px auto 0;width:16em}
-.card{width:16em;height:22.4em;position:relative;transform-style:preserve-3d;transition:transform .45s;--rc:#9aa3b2;--bg1:#b3541e;--bg2:#6b2a0c}
+.card{width:16em;height:22.4em;position:relative;transform-style:preserve-3d;transition:transform .45s;--rc:#8f8f96;--bg1:#b3541e;--bg2:#6b2a0c}
 .cardwrap.flip .card{transform:rotateY(180deg)}
 .cf,.cb{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:.75em solid var(--rc);outline:.25em solid var(--edge);overflow:hidden}
 .cf{background:linear-gradient(160deg,var(--bg1),var(--bg2));display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
@@ -158,27 +150,145 @@ body.playing #app,body.onb #top,body.onb #nav{display:none}
 .cb p{font-size:1.16em;line-height:1.22;font-weight:500;margin:.1em 0 .3em}
 .c-sec{margin-top:auto;background:var(--ink);color:var(--gold);padding:.5em;text-align:center;font-weight:700;font-size:1.2em}
 .sp-f{--bg1:#2b8a3e;--bg2:#124d20}.sp-k{--bg1:#f08c00;--bg2:#a14b00}.sp-s{--bg1:#1c7ed6;--bg2:#0b3d75}
-.r-R{--rc:#4dabf7}.r-E{--rc:#b197fc}.r-L{--rc:#ffd43b}
-.r-L .cf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);background-size:260% 100%;animation:foil 2.6s linear infinite}
+.r-C{--rr:#c8ced8}.r-R{--rr:#4dabf7}.r-E{--rr:#b197fc}.r-L{--rr:#ffd43b}
+.c-top span:first-child{background:var(--rr,#c8ced8);color:var(--ink);padding:.05em .4em;font-size:.84em;text-shadow:none;border:.12em solid var(--edge)}
+.card.par0{--rc:#8f8f96}.card.par1{--rc:#e9ecef}.card.par2{--rc:#ffd43b}.card.par3{--rc:#66e3f0}.card.par4{--rc:#8257e6}
+.c-mono,.c-jer{position:relative}
+.c-ser{position:absolute;right:-.2em;bottom:-.16em;font-family:var(--disp);font-style:normal;font-weight:700;font-size:.2em;line-height:1.15;background:var(--ink);color:var(--gold);padding:.05em .4em;border:.12em solid var(--gold);text-shadow:none}
+.c-jer{width:8.4em;margin-top:.35em}.c-jer .c-ser{font-size:1.2em;right:-2.3em;bottom:.1em}
+.r-L .cf::after,.par1 .cf::after,.par2 .cf::after,.par3 .cf::after,.par4 .cf::after{content:"";position:absolute;inset:0;pointer-events:none}
+.r-L .cf::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);background-size:260% 100%;animation:foil 2.6s linear infinite}
+.par1 .cf::after{background:repeating-linear-gradient(115deg,rgba(255,255,255,.17) 0 .5em,transparent .5em 1.5em);animation:none}
+.par2 .cf{background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,#9c6b00)}
+.par2 .cf::after{background:linear-gradient(115deg,transparent 28%,rgba(255,224,102,.7) 48%,transparent 64%);background-size:260% 100%;animation:foil 2.1s linear infinite}
+.par3 .cf::after{background:linear-gradient(115deg,rgba(255,60,172,.36),rgba(64,224,255,.4) 30%,rgba(255,240,90,.32) 55%,rgba(150,90,255,.38) 80%,rgba(255,60,172,.36));background-size:320% 100%;animation:foil 3.2s linear infinite;mix-blend-mode:screen}
+.par4 .cf{background:#0d0817 var(--tx-dark) 0 0/25% auto;image-rendering:pixelated;color:#ffe066}
+.par4 .c-mono{background:rgba(130,87,230,.35);border-color:#ffe066}
+.par4 .cf::after{background:linear-gradient(115deg,transparent 30%,rgba(165,120,255,.6) 48%,transparent 62%);background-size:260% 100%;animation:foil 1.8s linear infinite}
 @keyframes foil{from{background-position:120% 0}to{background-position:-60% 0}}
 .hint{text-align:center;color:var(--mute);font-size:15px;margin:10px 0}
-.packm{flex-direction:column}
-.pk-stage{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.pk-title{font-family:var(--disp);font-weight:700;font-size:28px;text-shadow:3px 3px 0 #000}
-.pk{width:190px;height:262px;background:linear-gradient(135deg,#364fc7,#7048e8 45%,#c2255c);border:4px solid var(--edge);box-shadow:inset 5px 5px 0 rgba(255,255,255,.3),inset -5px -5px 0 rgba(0,0,0,.3),0 10px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:wob 1s steps(2) infinite;position:relative;overflow:hidden}
-.pk.gold{background:linear-gradient(135deg,#f08c00,#ffe066 45%,#f08c00);color:var(--ink)}
-.pk span{font-family:var(--disp);font-weight:700;font-size:30px;text-shadow:3px 3px 0 rgba(0,0,0,.35)}.pk small{font-weight:600;font-size:15px}
+/* ---------- card shop: slabs ---------- */
+.slabwrap{display:inline-block;font-size:6px;line-height:1.3;text-align:left;flex:none;color:#fff}
+.slabwrap.flip .card{transform:rotateY(180deg)}
+.slabwrap.big{font-size:clamp(7.5px,1.55vh,13px);cursor:pointer}
+.slabwrap.mini{font-size:5.15px}.slabwrap.sm2{font-size:5.6px}.slabwrap.xs{font-size:3.2px}
+.slabwrap.mini .cf::after,.slabwrap.xs .cf::after,.slabwrap.sm2 .cf::after{animation:none;background-position:30% 0}
+.slab{width:18.7em;box-sizing:border-box;padding:.4em;border:.3em solid #f4f6f8;outline:.22em solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.13) 42%,rgba(255,255,255,.28));box-shadow:inset .25em .25em 0 rgba(255,255,255,.55),inset -.25em -.25em 0 rgba(0,0,0,.22);position:relative}
+.slab.p2{border-color:#ffe066}.slab.p3{border-color:#a5eef6}.slab.p4{border-color:#a27bff}
+.sl-lab{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5em;height:4.6em;padding:.3em .45em;background:#fff;color:var(--ink);border:.22em solid var(--edge);--lc:#c92a2a}
+.sl-gr{background:var(--lc);color:#fff;min-width:3.5em;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:.18em solid var(--edge);padding:0 .25em}
+.sl-gr b{font-family:var(--disp);font-size:2.2em;line-height:.9}.sl-gr small{font-size:.66em;font-weight:700;white-space:nowrap;line-height:1.15}
+.sl-in{min-width:0;overflow:hidden}.sl-in b{display:block;font-family:var(--disp);font-size:1.35em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sl-in small{display:block;font-size:1.02em;font-weight:600;color:#55555f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-cg{display:flex;flex-direction:column;align-items:center;line-height:1}.sl-cg span{font-size:1.7em}.sl-cg small{font-family:var(--disp);font-weight:700;font-size:.9em}
+.sl-win{position:relative;margin-top:.4em;padding:.4em;background:rgba(10,10,16,.6);border:.22em solid var(--edge);display:flex;justify-content:center;perspective:900px}
+.slab.g10 .sl-lab{background:linear-gradient(135deg,#fff3bf,#ffd43b 55%,#f5c938);--lc:#111116}.slab.g10 .sl-gr{color:var(--gold)}
+.slab.g8 .sl-lab{--lc:#1f679f}.slab.g7 .sl-lab{--lc:#55555f;background:#e9e3d2}
+.scov{position:absolute;inset:.4em;background:var(--tx-dark);background-size:25% auto;image-rendering:pixelated;border:.75em solid #55555f;outline:.25em solid var(--edge);display:flex;align-items:center;justify-content:center;z-index:2;transition:border-color .2s,box-shadow .2s}
+.scov span{font-family:var(--disp);font-weight:700;font-size:8em;color:var(--gold);text-shadow:.06em .06em 0 #000}
+/* ---------- card shop: packs ---------- */
+.pack.std,.pth.std{--pg:linear-gradient(135deg,#2f9e44,#0c8599 60%,#1864ab)}
+.pack.pro,.pth.pro{--pg:linear-gradient(135deg,#364fc7,#7048e8 50%,#c2255c)}
+.pack.star,.pth.star{--pg:linear-gradient(135deg,#c92a2a,#f76707 55%,#ffd43b)}
+.pack.gold,.pth.gold{--pg:linear-gradient(135deg,#f08c00,#ffe066 50%,#f08c00)}
+.pack.me{--pg:linear-gradient(135deg,#111116,#3b3b47 50%,#111116)}
+.pack{--r:0;width:14em;height:20em;font-size:clamp(9.5px,1.72vh,14.3px);position:relative;touch-action:none;cursor:grab;flex:none;filter:drop-shadow(0 .7em 0 rgba(0,0,0,.4));animation:wob 1.1s steps(2) infinite}
 @keyframes wob{50%{transform:rotate(-3deg)}}
-.pk.rip{animation:rip .4s steps(5) forwards}
-@keyframes rip{to{transform:scale(1.5) rotate(8deg);opacity:0}}
-.pk-cards{display:flex;gap:9px;justify-content:center}
-.pkc{display:flex;flex-direction:column;align-items:center;gap:6px;animation:popin .3s steps(4) backwards}
-.pkc:nth-child(2){animation-delay:.1s}.pkc:nth-child(3){animation-delay:.2s}
-.pkc .cardwrap{position:relative;font-size:6.3px}
-.cback{position:absolute;inset:0;background:var(--tx-dark);background-size:25% 25%;image-rendering:pixelated;border:.75em solid var(--rc,#9aa3b2);outline:.25em solid var(--edge);display:flex;align-items:center;justify-content:center;box-shadow:0 0 2.6em var(--rc,transparent)}
-.cback span{font-family:var(--disp);font-weight:700;font-size:8em;color:var(--gold);text-shadow:.06em .06em 0 #000}
-.cardwrap.shown .cback{display:none}.cardwrap.shown .card{animation:popin .25s steps(4)}
-.pk-l{min-height:20px;font-size:13px;font-weight:600;color:var(--mute);text-align:center}.pk-l .new{font-family:var(--disp);color:var(--gold);font-size:17px}
+.pk-strip,.pk-body{position:absolute;left:0;right:0;background:var(--tx-stone) 0 0/2.3em auto,var(--pg);background-blend-mode:soft-light;image-rendering:pixelated}
+.pk-strip{top:0;height:2.9em;z-index:2;border-bottom:.2em dashed rgba(255,255,255,.85);transform-origin:100% 100%;transform:translate(calc(var(--r)*3.2em),calc(var(--r)*-2.4em)) rotate(calc(var(--r)*24deg));-webkit-mask:repeating-linear-gradient(90deg,#000 0 .7em,transparent .7em 1.4em) top/100% .7em no-repeat,linear-gradient(#000,#000) bottom/100% calc(100% - .7em) no-repeat;mask:repeating-linear-gradient(90deg,#000 0 .7em,transparent .7em 1.4em) top/100% .7em no-repeat,linear-gradient(#000,#000) bottom/100% calc(100% - .7em) no-repeat}
+.pk-body{top:2.9em;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;color:#fff;text-align:center;overflow:hidden;-webkit-mask:repeating-linear-gradient(90deg,#000 0 .7em,transparent .7em 1.4em) bottom/100% .7em no-repeat,linear-gradient(#000,#000) top/100% calc(100% - .7em) no-repeat;mask:repeating-linear-gradient(90deg,#000 0 .7em,transparent .7em 1.4em) bottom/100% .7em no-repeat,linear-gradient(#000,#000) top/100% calc(100% - .7em) no-repeat}
+.pk-body::before{content:"";position:absolute;top:0;left:0;height:.45em;width:calc(var(--r)*100%);background:#fff;box-shadow:0 .2em 0 rgba(0,0,0,.3)}
+.pk-body::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 48%,transparent 60%);background-size:260% 100%;animation:foil 2.4s linear infinite;pointer-events:none}
+.pk-body span{font-size:3.6em;line-height:1}
+.pk-body b{font-family:var(--disp);font-weight:700;font-size:2.5em;line-height:.95;text-shadow:.1em .1em 0 rgba(0,0,0,.4)}
+.pk-body em{font-style:normal;font-family:var(--disp);font-weight:700;font-size:1.25em;background:var(--ink);color:var(--gold);padding:.1em .7em;border:.14em solid var(--gold)}
+.pack.gold .pk-body b{color:var(--ink);text-shadow:.1em .1em 0 rgba(255,255,255,.4)}.pack.me .pk-body b{color:var(--gold)}
+.pk-strip::after{content:"👉";position:absolute;top:.75em;left:.4em;font-size:1.7em;line-height:1;animation:swp 1.5s ease-in-out infinite}
+@keyframes swp{0%{left:.3em;opacity:0}15%{opacity:1}80%{left:calc(100% - 1.6em);opacity:1}100%{left:calc(100% - 1.6em);opacity:0}}
+.pack.go{animation:none}.pack.go .pk-strip::after,.ci-p .pk-strip::after{display:none}
+.pack.open .pk-strip{transition:transform .35s,opacity .35s;transform:translate(9em,-10em) rotate(80deg);opacity:0}
+.pack.open .pk-body{animation:pkdrop .5s steps(6) forwards}
+@keyframes pkdrop{30%{transform:translateY(-1em) scale(1.05)}100%{transform:translateY(130%);opacity:0}}
+.pth{width:34px;height:46px;flex:none;border:2px solid var(--edge);background:var(--pg);box-shadow:inset 0 5px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.pth::after{content:"🐐";font-size:17px}
+.lnk{font:inherit;font-weight:700;color:var(--gem);text-decoration:underline;padding:6px 4px;margin:-6px 0}
+.cpk{display:flex;gap:12px;align-items:flex-start;margin-top:0}.cpk b{color:#fff;font-size:15.5px}.cpk p{margin:3px 0 8px}.cpk .hw-dots{justify-content:flex-start;margin:0}
+.ci{display:flex;flex-direction:column;gap:12px}.ci-p{display:flex;justify-content:center;padding:22px 0 18px;background:radial-gradient(closest-side,#4a4a66,transparent)}.ci .note{font-size:16px;color:#fff;margin:0}
+.seg.s3{grid-template-columns:1fr 1fr 1fr}.seg.s3 .segb{font-size:16.5px;padding:9px 2px}
+.chase{display:flex;align-items:center;gap:11px;padding:9px 12px;margin-top:12px;background:var(--dark2);border:3px solid var(--edge);box-shadow:inset 3px 3px 0 rgba(255,255,255,.1),inset -3px -3px 0 rgba(0,0,0,.3)}
+.chase>span{font-size:27px;filter:grayscale(1)}.chase>div{flex:1}.chase b{font-family:var(--disp);font-size:16.5px}.chase small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}.chase .qb i{background:var(--clay)}
+.chase.hot{border-color:var(--gold)}.chase.hot>span{filter:none;animation:bob .6s steps(2) infinite}.chase.hot b{color:var(--gold)}.chase.hot .qb i{background:var(--gold)}
+/* ---------- card shop: the rip ---------- */
+.packm{flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:14px 20px;background:radial-gradient(circle at 50% 36%,#34344a,#0b0b11 72%)}
+.rp{width:100%;max-width:400px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pk-title{font-family:var(--disp);font-weight:700;font-size:28px;text-shadow:3px 3px 0 #000;text-align:center}
+.rp-stage{width:100%;height:min(50vh,420px);display:flex;align-items:center;justify-content:center;position:relative}
+.rp-foot{width:100%;min-height:176px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint.big{font-family:var(--disp);font-size:22px;color:#fff;animation:bob .7s steps(2) infinite}
+.rv{position:relative;display:flex;align-items:center;justify-content:center;--pc:#c8ced8}
+.rv.p1{--pc:#f1f3f5}.rv.p2{--pc:#ffd43b}.rv.p3{--pc:#66e3f0}.rv.p4{--pc:#a27bff}
+.beam{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--pc),transparent 72%);opacity:0;transition:opacity .25s;pointer-events:none}
+.rv.s1 .beam{opacity:.5}.rv.p0.s1 .beam{opacity:.2}
+.rvs{font-size:clamp(7px,1.5vh,13px);animation:rise .45s steps(6) backwards;cursor:pointer;position:relative}
+@keyframes rise{from{transform:translateY(55%) scale(.55);opacity:0}}
+.rv:not(.s1) .slab{border-color:#f4f6f8}.rv:not(.s2) .sl-lab{background:#fff}.rv:not(.s2) .sl-gr{background:var(--ink)}
+.rv:not(.s1) .sl-in>*,.rv:not(.s3) .sl-in b{visibility:hidden}.rv.s1 .sl-in{animation:popin .2s steps(3)}.rv.s3 .sl-in b{animation:popin .2s steps(3)}
+.rv.s1 .scov{border-color:var(--pc);box-shadow:0 0 2.4em var(--pc)}
+.rv:not(.s2) .sl-gr>*{visibility:hidden}.rv.s2 .sl-gr{animation:stamp .28s steps(4)}
+@keyframes stamp{from{transform:scale(2.8);opacity:0}}
+.rv.s3 .scov{display:none}.rv.s3 .card{animation:popin .25s steps(4)}
+.rv-res{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;animation:popin .2s steps(4)}
+.rv-ban{font-family:var(--disp);font-weight:700;font-size:19px;color:var(--mute);text-shadow:2px 2px 0 #000;text-align:center;line-height:1}
+.rv-res.t1 .rv-ban{color:#fff;font-size:24px}.rv-res.t2 .rv-ban{color:var(--gold);font-size:32px}.rv-res.t3 .rv-ban{color:#66e3f0;font-size:33px}.rv-res.t4 .rv-ban{color:#c9a7ff;font-size:36px}
+.rv-res.t3 .rv-ban,.rv-res.t4 .rv-ban{animation:bob .5s steps(2) infinite}
+.rv-val{font-family:var(--disp);font-weight:700;font-size:34px;color:var(--gem);text-shadow:3px 3px 0 #000;line-height:1}
+.rv-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:24px}.rv-tags span{font-size:13px;font-weight:600;background:#23232b;border:2px solid var(--edge);padding:1px 7px}.rv-tags .new{background:var(--gold);color:var(--ink)}
+.rv-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.rv-btns .wide{grid-column:1/-1}
+.rv-res .hint{margin:0}
+/* ---------- card shop: showroom and market ---------- */
+.smini{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;position:relative;color:#fff}
+.smini:active{transform:translateY(2px)}
+.sm-n{font-size:12.5px;font-weight:600;max-width:98px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;margin-top:2px}
+.sm-v{font-family:var(--disp);font-size:15px;color:var(--gem);line-height:1}.sm-v.no{color:var(--mute)}
+.smini.fav::after{content:"★";position:absolute;top:-9px;right:-2px;font-size:21px;color:var(--gold);text-shadow:2px 2px 0 #000}
+.smini.sold{width:96px;height:150px;background:#23232b;border:3px solid var(--edge);justify-content:center;color:#55555f;font-family:var(--disp);font-size:18px}
+.srt{margin-bottom:12px;flex:none}
+.mecard,.auc{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:10px 12px;margin-top:12px;background:linear-gradient(120deg,#3b3b47,#2a2a33);border:3px solid var(--gold);box-shadow:inset 3px 3px 0 rgba(255,255,255,.12),inset -3px -3px 0 rgba(0,0,0,.3)}
+.mecard:active,.auc:active,.setrow:active{transform:translateY(2px)}
+.mecard b,.auc b{display:block;font-family:var(--disp);font-size:19px;color:var(--gold);line-height:1.1}.mecard small,.auc small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.auc{margin-top:0}.auc .btn{min-height:40px;font-size:17px;padding:4px 14px 10px;margin-top:8px}
+.setrow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 12px;margin-bottom:8px;background:var(--dark2);border:3px solid var(--edge);box-shadow:inset 3px 3px 0 rgba(255,255,255,.1),inset -3px -3px 0 rgba(0,0,0,.3)}
+.setrow>span{font-size:25px}.setrow>div{flex:1}.setrow b{font-size:15.5px;font-weight:600}.setrow em{font-style:normal;font-family:var(--disp);font-size:17px;color:var(--gold)}
+.setrow.claim{border-color:var(--gold);animation:pulse .8s steps(2) infinite}
+.hotbar{margin-top:12px;padding:8px 12px;background:#5c2b00;border:3px solid var(--edge);font-weight:600;font-size:14.5px;color:#ffd8a8}
+.slm{flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:14px 20px;background:rgba(10,10,16,.94)}
+.slm-in{width:100%;max-width:380px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.slm-v{font-family:var(--disp);font-weight:700;font-size:24px;color:var(--gem);text-shadow:2px 2px 0 #000;line-height:1.1}
+.slm .hint{margin:0}.slm-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.slm-b:empty{display:none}
+.slm-b .btn{min-height:50px;font-size:18px;padding:6px 8px 12px}.slm-b .wide,.slm-b .note{grid-column:1/-1;margin:0}
+.lst{display:grid;gap:8px;margin-top:12px}
+.lst button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:9px 12px 13px;background:#fff;color:var(--ink);border:3px solid var(--edge);box-shadow:inset 0 -5px 0 #bdbdbd}
+.lst button:active{transform:translateY(2px)}
+.lst b,.lst em{font-family:var(--disp);font-size:19px;font-style:normal}.lst em{color:#0b7285}.lst small{grid-column:1/-1;font-size:13.5px;color:#55555f}
+.trm{padding:14px 12px;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column}.trm h3{margin:0 0 8px}.tr-list{overflow-y:auto;flex:1;min-height:0;margin-bottom:2px}.trm>.btn{flex:none;min-height:48px}
+.tr-you,.tr-row{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 8px;margin-bottom:8px;border:3px solid var(--edge);background:#c9c9c9}
+.tr-you{background:var(--ink);color:#fff}.tr-row>div,.tr-you>div{flex:1;min-width:0}
+.trm small{display:block;font-size:12.5px;color:#55555f}.tr-you small{color:var(--mute)}
+.trm b{display:block;font-family:var(--disp);font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trm em{font-style:normal;font-size:13.5px;font-weight:600;display:block;line-height:1.25}.trm em span{white-space:nowrap}
+.trm i{font-style:normal;font-family:var(--disp);font-weight:700;white-space:nowrap}.trm i.up{color:#2c7a25}.trm i.dn{color:#b02a2a}
+.tr-row .btn{min-height:44px;font-size:16px;padding:5px 10px 10px}
+.ckl{list-style:none;padding:0;margin:0;max-height:52vh;overflow-y:auto;text-align:left}
+.ckl li{display:grid;grid-template-columns:auto 1fr auto 16px;gap:8px;align-items:center;padding:6px 4px;border-bottom:2px solid #bdbdbd;opacity:.55}
+.ckl li.on{opacity:1}.ckl i{width:12px;height:12px;background:var(--rr);border:2px solid var(--edge)}.ckl b{font-size:15px}.ckl small{font-size:12.5px;color:#55555f}.ckl em{font-style:normal;color:#2c7a25;font-weight:700}
+.odds{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;text-align:left;font-size:14.5px}.odds b{grid-column:1/-1;font-family:var(--disp);font-size:17px;margin-top:8px}.odds-n{margin-top:12px;font-size:14px;font-weight:600}
+.aucm .mcard{padding:16px 14px}
+.au-top{display:flex;gap:12px;align-items:center;text-align:left;margin:6px 0 10px}
+.au-top b{font-family:var(--disp);font-size:20px;display:block;line-height:1.05}.au-top small{display:block;font-size:14px;color:#3d3d49}.au-top em{font-style:normal;font-family:var(--disp);font-size:18px;color:#0b7285}
+.au-bid{background:var(--ink);color:#fff;border:3px solid var(--edge);padding:6px 8px 8px}
+.au-bid small{display:block;font-size:13.5px;color:var(--mute)}.au-bid b{font-family:var(--disp);font-size:38px;line-height:1;color:var(--gem)}.au-bid b.over{color:#ff8787}
+.au-t{height:12px;background:#000;border:2px solid #000;margin-top:8px}.au-t i{display:block;height:100%;background:var(--go);transition:width .1s linear}.au-t i.low{background:var(--red)}
+.au-feed{min-height:22px;font-size:14.5px;font-weight:600;color:#3d3d49;margin:8px 0 10px}
+@media (max-height:640px){.rp-stage{height:46vh}.rp-foot{min-height:150px;gap:6px}.rv-res{gap:4px}.rv-res .hint{display:none}.rv-val{font-size:28px}.pk-title{font-size:22px}.rv-btns .btn,.slm-b .btn{min-height:46px}}
 /* quests */
 .streak{display:flex;align-items:center;gap:12px;padding:10px 14px}
 .fl{font-size:44px}.st-n{font-family:var(--disp);font-weight:700;font-size:24px;color:var(--gold);text-shadow:2px 2px 0 #000}.streak small{color:var(--mute);font-size:14px}
@@ -1151,7 +1261,9 @@ const QDEF={
  strike:{e:"🕹️",t:n=>`Hit your target ${n} times in sports games`,g:[6,10,14]},
  breath:{e:"🌬️",t:n=>`Take ${n} reset breaths`,g:[2,3,4]},
  endless:{e:"⚾",t:n=>`Score ${n} in Extra Innings`,g:[8,12,18],m:1},
- gg:{e:"🤝",t:()=>"Send a GG in the League",g:[1,1,1]}
+ gg:{e:"🤝",t:()=>"Send a GG in the League",g:[1,1,1]},
+ story:{e:"📖",t:n=>`Read ${n} card stor${n>1?"ies":"y"}`,g:[1,2,3]},
+ rip:{e:"🃏",t:n=>`Rip ${n} pack${n>1?"s":""}`,g:[1,1,2]}
 };
 const BADGES=[
  {id:"first",e:"🎬",n:"First Rep",d:"Finish your first lesson",f:s=>s.st.lessons>=1},
@@ -1177,13 +1289,20 @@ const BADGES=[
  {id:"card10",e:"🃏",n:"Collector",d:"Collect 10 legends",f:s=>Object.keys(s.cards).length>=10},
  {id:"card25",e:"📚",n:"Historian",d:"Collect 25 legends",f:s=>Object.keys(s.cards).length>=25},
  {id:"cardall",e:"💎",n:"Full Set",d:"Collect every legend",f:s=>Object.keys(s.cards).length>=CARDS.length},
+ {id:"rip1",e:"🎴",n:"First Rip",d:"Rip your first pack",f:s=>s.st.rips>=1},
+ {id:"rip50",e:"📦",n:"Rip City",d:"Rip 50 packs",f:s=>s.st.rips>=50},
+ {id:"hit",e:"💥",n:"Monster Hit",d:"Pull a monster hit",f:s=>s.st.bigHit>=1},
+ {id:"read15",e:"📖",n:"Scout",d:"Read 15 card stories",f:s=>Object.keys(s.read||{}).length>=15},
+ {id:"trade5",e:"🔁",n:"Fair Trader",d:"Make 5 trades",f:s=>s.st.trades>=5},
+ {id:"sell10",e:"🏷️",n:"Dealer",d:"Sell 10 slabs",f:s=>s.st.sold>=10},
+ {id:"walk3",e:"🧊",n:"Cool Head",d:"Let 3 pricey auctions go",f:s=>s.st.walk>=3},
+ {id:"set1",e:"🗂️",n:"Set Builder",d:"Finish a sport set",f:s=>Object.keys(s.sets||{}).length>=1},
  {id:"gg5",e:"🤝",n:"Class Act",d:"Send 5 GGs",f:s=>s.st.gg>=5},
  {id:"end25",e:"⚾",n:"Extra Innings Star",d:"Score 25 in Extra Innings",f:s=>s.st.endless>=25},
  {id:"promo",e:"📈",n:"Called Up",d:"Get promoted in the League",f:s=>s.st.promos>=1},
  {id:"lv8",e:"⭐",n:"All-Star",d:"Reach level 8",f:s=>levelOf(s.xp)>=8}
 ];
 const SHOP=[
- {id:"pack",e:"🃏",n:"Legend Pack",d:"3 legend cards",p:50},
  {id:"freeze",e:"🧊",n:"Streak Freeze",d:"Saves your streak if you miss a day",p:80},
  {id:"j:pin",e:"👕",n:"Pinstripes",d:"Jersey style",p:80},
  {id:"j:hoop",e:"👕",n:"Hoops",d:"Jersey style",p:80},
@@ -1234,8 +1353,9 @@ const DEF=()=>({v:2,born:now(),on:false,name:'',num:7,colA:'#1c7ed6',colB:'#ffd4
  streak:{n:0,best:0,last:'',fr:1,cb:false,lost:0,froze:0},
  day:{d:'',xp:0,goal:false,chest:false,real:false,gg:false,q:[]},
  act:[],done:{},seasons:0,tips:{},con:{},seen:{},tick:0,
- cards:{},packs:{std:0,gold:0},
- st:{right:0,wrong:0,cb:0,flush:0,breath:0,boss:0,lessons:0,reps:0,hits:0,real:0,realLog:[],gg:0,endless:0,clBest:0,combine:[],secs:0,combo:0,promos:0,aces:0},
+ cards:{},packs:{std:0,pro:0,star:0,gold:0},slabs:[],sid:0,cv:0,nw:0,read:{},chase:0,me:0,sets:{},
+ mk:{d:'',buy:[],tr:0,auc:0,lot:null,list:[]},
+ st:{right:0,wrong:0,cb:0,flush:0,breath:0,boss:0,lessons:0,reps:0,hits:0,real:0,realLog:[],gg:0,endless:0,clBest:0,combine:[],secs:0,combo:0,promos:0,aces:0,rips:0,sold:0,bought:0,trades:0,aucW:0,walk:0,bigHit:0},
  lg:{w:'',tier:0,xp:0,seed:1,res:null},
  badges:{},own:{},bossWon:{},park:[],inv:{},kit:0,
  set:{snd:true,say:false,goal:100}});
@@ -1245,6 +1365,7 @@ function load(){
   if(r){const o=JSON.parse(r),d=DEF();for(const k in d){if(o[k]===undefined||o[k]===null)continue;if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.assign(d[k],o[k]);else d[k]=o[k]}S=d}
   else{S=DEF();const old=parseInt(localStorage.getItem('xp')||'0',10);if(old>0){VET=Math.min(400,old);S.xp=VET}}
  }catch(e){S=DEF()}
+ cardFix();
 }
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,120)}
 function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -1259,6 +1380,7 @@ function makeQuests(){
  const lv=levelOf(S.xp),tier=lv>=8?2:lv>=3?1:0;let ks=Object.keys(QDEF);
  if(!S.done['u1-2'])ks=ks.filter(k=>k!=='strike');
  if(!S.done['u1-1'])ks=ks.filter(k=>k!=='endless'&&k!=='gg');
+ if(!S.me)ks=ks.filter(k=>k!=='story'&&k!=='rip');
  return shuffle(ks).slice(0,2).map(k=>({k,g:QDEF[k].g[tier],p:0,done:false}));
 }
 function rollDay(){
@@ -1312,19 +1434,6 @@ function rollWeek(){
  S.lg.w=w;S.lg.xp=0;S.lg.seed=rnd(1e9)+1;save();
 }
 
-/* ---------- cards ---------- */
-function drawPack(kind){
- const W=kind==='gold'?{L:12,E:38,R:50,C:0}:{L:RAR.L.w,E:RAR.E.w,R:RAR.R.w,C:RAR.C.w},out=[];let guard=0;
- while(out.length<3&&guard++<300){
-  let r=Math.random()*100,rar='C';for(const k of['L','E','R','C']){if(r<W[k]){rar=k;break}r-=W[k]}
-  let pool=CARDS.filter(c=>c.r===rar&&!out.includes(c));if(!pool.length)continue;
-  const un=pool.filter(c=>!S.cards[c.id]);if(un.length&&Math.random()<.6)pool=un;
-  out.push(pick(pool));
- }
- return out;
-}
-function giveCard(id){const c=CARD[id];if(S.cards[id]){S.cards[id]++;S.coins+=RAR[c.r].d;return{isNew:false,coins:RAR[c.r].d}}S.cards[id]=1;return{isNew:true,coins:0}}
-
 /* ---------- building blocks ---------- */
 function loot(n,rare){const out={};for(let i=0;i<n;i++){const k=pick(LOOTC);out[k]=(out[k]||0)+1}for(let i=0;i<(rare||0);i++){const k=pick(LOOTR);out[k]=(out[k]||0)+1}for(const k in out)S.inv[k]=(S.inv[k]||0)+out[k];return out}
 const blk=(id,n)=>'<span class="lt"><span class="bk t-'+id+'">'+(BLK[id].e||'')+'</span>'+(n?'<span class="n">x'+n+'</span>':'')+'</span>';
@@ -1362,7 +1471,10 @@ const SFX=(()=>{
   cheer:t=>{noise(t,1.3,.12,'bandpass',900,1500);noise(t+.1,1.1,.07,'highpass',2500)},
   in:t=>{tone(196,t,2.6,'sine',.05,294)},
   out:t=>{tone(294,t,2.4,'sine',.05,165)},
-  boss:t=>{tone(98,t,.5,'sawtooth',.14,62);tone(147,t+.12,.5,'sawtooth',.1,92)}
+  boss:t=>{tone(98,t,.5,'sawtooth',.14,62);tone(147,t+.12,.5,'sawtooth',.1,92)},
+  cnt:t=>tone(1500,t,.03,'square',.035),
+  slam:t=>{tone(110,t,.22,'square',.22,45);noise(t,.18,.3,'lowpass',700)},
+  gavel:t=>{noise(t,.07,.4,'lowpass',1100);tone(210,t,.1,'square',.18,120);noise(t+.16,.07,.4,'lowpass',1100);tone(210,t+.16,.12,'square',.18,110)}
  };
  return{unlock(){ac()},play(n){if(!S.set.snd)return;const c=ac();if(!c||!lib[n])return;try{lib[n](c.currentTime+.01)}catch(e){}}};
 })();
@@ -1760,14 +1872,14 @@ RENDER.timeout=(it,b)=>{
  breathUI($('#brx',b),{n:2},()=>{S.hearts=Math.max(S.hearts,3);updHUD();SFX.play('ok');toast('❤️ Locked back in.');setTimeout(()=>{if(L&&L.it===it)nextItem()},500)});
 };
 const mono=c=>{const p=c.n.split(' ');return(p[0][0]+p[p.length-1][0]).toUpperCase()};
-function cardHTML(c){
- return'<div class="card r-'+c.r+' sp-'+c.s+'"><div class="cf"><div class="c-top"><span>'+RAR[c.r].n+'</span><span>'+SPE[c.s]+'</span></div><div class="c-mono">'+mono(c)+'</div><div class="c-name">'+c.n+'</div><div class="c-tag">'+c.g+'</div></div><div class="cb"><div class="c-h">The struggle</div><p>'+c.x+'</p><div class="c-h">The comeback</div><p>'+c.y+'</p><div class="c-sec">'+c.k+'</div></div></div>';
+function cardHTML(c,par,ser,front){
+ return'<div class="card r-'+c.r+' sp-'+c.s+' par'+(par||0)+'"><div class="cf"><div class="c-top"><span>'+RAR[c.r].n+'</span><span>'+SPE[c.s]+'</span></div><div class="c-mono">'+mono(c)+(ser?'<i class="c-ser">'+ser+'</i>':'')+'</div><div class="c-name">'+c.n+'</div><div class="c-tag">'+c.g+'</div></div>'+(front?'':'<div class="cb"><div class="c-h">The struggle</div><p>'+c.x+'</p><div class="c-h">The comeback</div><p>'+c.y+'</p><div class="c-sec">'+c.k+'</div></div>')+'</div>';
 }
 RENDER.story=(it,b)=>{
  const c=CARD[it.card],isNew=!S.cards[c.id];
  b.innerHTML='<div class="qtag">Legend card'+(isNew?'. New!':'')+'</div><div class="cardwrap big" id="cw">'+cardHTML(c)+'</div><div class="hint" id="ch">Tap the card to flip it.</div><div style="flex:1"></div><button class="btn go wide" id="ok" disabled>Collect</button>';
  const cw=$('#cw',b),ok=$('#ok',b);SFX.play('shine');
- cw.onclick=()=>{cw.classList.toggle('flip');SFX.play('flip');ok.disabled=false;$('#ch',b).textContent='Read the back. Then collect it.';if(cw.classList.contains('flip'))say(c.n+'. '+c.x+' '+c.y)};
+ cw.onclick=()=>{cw.classList.toggle('flip');SFX.play('flip');ok.disabled=false;$('#ch',b).textContent='Read the back. Then collect it.';if(cw.classList.contains('flip')){say(c.n+'. '+c.x+' '+c.y);S.read[c.id]=1}};
  ok.onclick=()=>{if(isNew)giveCard(c.id);SFX.play('coin');nextItem()};
 };
 
@@ -1943,14 +2055,14 @@ function finishRun(){
   stars=k==='clutch'?(R.cl.wins>=R.cl.total?3:R.cl.wins>0&&R.cl.wins>=R.cl.total-1?2:1):(R.wrong===0?3:R.wrong<=2?2:1);
   S.done[node.id]=Math.max(S.done[node.id]||0,stars);
   if(first&&node.id==='u1-0')cele.push({e:'🧱',title:'You won blocks!',body:'Every game drops blocks. Use them in the Build tab to make your own ballpark.',sfx:'coin'});
-  if(first&&k==='boss'){S.packs.std++;cele.push({e:'🃏',title:'Boss loot!',body:'You won a Legend Pack and a rare block. Open the pack in Cards.',sfx:'coin'})}
+  if(first&&k==='boss'){S.packs.pro++;cele.push({e:'🃏',title:'Boss loot!',body:'You won a Pro Pack and a rare block. Rip the pack in Cards.',sfx:'coin'})}
   if(first&&node.id==='u1-1')cele.push({e:'💥',title:'Home Run Derby unlocked!',body:'It is on the Path screen now. How many can you hit?',sfx:'level'});
   if(first&&node.id==='u1-2')cele.push({e:'🕹️',title:'Arcade unlocked!',body:'Strikeouts, first downs, free throws and shootouts. Play anytime from the Path screen.',sfx:'level'});
   if(first&&node.boss==='heckler'&&!node.plus)cele.unshift({e:'🏛️',title:'Hall of Fame!',body:'You beat The Heckler. He has nothing left to say. Extra Innings are open now: new games, forever.',sfx:'level',burst:160});
   checkSeason();
  }
  if(streakUp)cele.push({e:'🔥',title:S.streak.n+'-day streak!',body:S.streak.n===1?'Day one. Come back tomorrow to keep it going.':'You showed up again. That is how pros get built.',sfx:'combo'});
- if(ax.lvl){const r=loot(0,1);cele.push({e:'⭐',title:'Level '+ax.lvl+'!',body:'You are now a <b>'+titleOf(ax.lvl)+'</b>.<br>+20 💎 and a rare block: <span class="res-loot" style="display:inline-flex">'+lootHTML(r)+'</span>',sfx:'level',burst:90})}
+ if(ax.lvl){const r=loot(0,1);cele.push({e:'⭐',title:'Level '+ax.lvl+'!',body:'You are now a <b>'+titleOf(ax.lvl)+'</b>.<br>+20 💎 and a rare block: <span class="res-loot" style="display:inline-flex">'+lootHTML(r)+'</span>'+(S.me&&meTier()+1>S.me?'<br>Your rookie card leveled up too. Go look in Cards.':''),sfx:'level',burst:90})}
  if(ax.goal)cele.push({e:'✅',title:'Daily training done!',body:'+15 💎. Anything more today is extra credit.',sfx:'coin'});
  newBadges().forEach(b=>cele.push({e:b.e,title:'Badge: '+b.n,body:b.d,sfx:'shine'}));
  saveNow();
@@ -1965,6 +2077,406 @@ function finishRun(){
 }
 function checkSeason(){const us=allUnits(),last=us[us.length-1];if(last.gen&&last.gen===S.seasons+1&&last.n.every(n=>S.done[n.id]))S.seasons++}
 
+/* ================= CARD SHOP: packs to rip, graded slabs, a showroom and a market ================= */
+let CSUB='rip',SSORT='v',SHOWN=30,FAST=1;
+/* finishes: name, value multiplier, numbered out of (0 = not numbered) */
+const PAR=[{n:'Stone',m:1,s:0},{n:'Iron',m:2,s:0},{n:'Gold',m:4,s:50},{n:'Diamond',m:10,s:10},{n:'Obsidian',m:40,s:1}];
+const BASEV={C:10,R:25,E:60,L:150};
+const GRADE={7:['EX',.7],8:['NEAR MINT',.85],9:['MINT',1],10:['GEM MINT',1.5]};
+/* packs: price in gems, slabs inside, and the odds (%) for legend rarity, finish, and grade 7 to 10 */
+const PACKS={
+ std:{n:'Rookie Pack',t:'ROOKIE',d:'1 slab',p:30,k:1,ch:1,rar:{C:62,R:28,E:9,L:1},par:[80,14,4.5,1.3,.2],gr:[15,35,38,12]},
+ pro:{n:'Pro Pack',t:'PRO',d:'1 slab. Better odds.',p:75,k:1,ch:2.5,rar:{C:25,R:50,E:21,L:4},par:[66.6,22,8,3,.4],gr:[10,30,42,18]},
+ star:{n:'All-Star Pack',t:'ALL-STAR',d:'1 slab. No commons.',p:200,k:1,ch:6,rar:{C:0,R:45,E:43,L:12},par:[30,42,20,6.5,1.5],gr:[8,22,45,25]},
+ gold:{n:"Coach's Pack",t:"COACH'S",d:'3 slabs. One is Gold or better.',p:0,k:3,ch:2.5,hit:1,rar:{C:25,R:50,E:21,L:4},par:[66.6,22,8,3,.4],gr:[10,30,42,18]}
+};
+const PKORDER=['std','pro','star'],HOTAT=12;
+const BASEPULL=['In the books.','Base card. Sets need those.','Solid. Next rip.','One more for the set.'];
+const HITBAN=['','NICE PULL!','HIT!','MONSTER HIT!','GRAIL!!!'];
+const MENEXT=[[3,'Iron'],[5,'Gold'],[8,'Diamond'],[12,'Obsidian']];
+
+/* ---------- slabs: [legend id, finish 0-4, grade 7-10, serial number, my id, showcased] ---------- */
+let HOT={d:'',s:'b'};
+const hotSport=()=>{const t=today();if(HOT.d!==t)HOT={d:t,s:'bfks'[Math.floor(seeded(dnum(t)*7+11)()*4)]};return HOT.s};
+const val=s=>Math.max(1,Math.round(BASEV[CARD[s[0]].r]*PAR[s[1]].m*GRADE[s[2]][1]));
+const worth=s=>Math.round(val(s)*(CARD[s[0]].s===hotSport()?1.25:1));
+const sellFor=s=>Math.max(1,Math.floor(worth(s)*.5));
+const serTxt=s=>s[3]?(s[1]===4?'1/1':pad(s[3])+'/'+PAR[s[1]].s):'';
+const owns=id=>S.slabs.some(s=>s[0]===id);
+const hasObs=id=>S.slabs.some(s=>s[0]===id&&s[1]===4)||S.mk.list.some(l=>l.s[0]===id&&l.s[1]===4);
+const isHit=s=>s[1]>=2||CARD[s[0]].r==='L'||val(s)>=100;
+const hitTier=s=>{const v=val(s);return s[1]===4||v>=1500?4:v>=400?3:v>=100||s[1]>=2?2:v>=30?1:0};
+const lastName=c=>c.n.split(' ').pop();
+const gm=n=>'💎'+Number(n).toLocaleString('en-US');
+/* extra copies: every slab that is not your best one of that legend (never showcased ones or big hits) */
+function extras(){const best={};S.slabs.forEach(s=>{const b=best[s[0]];if(!b||worth(s)>worth(b)||(worth(s)===worth(b)&&s[5]>b[5]))best[s[0]]=s});return S.slabs.filter(s=>best[s[0]]!==s&&!s[5]&&worth(s)<100)}
+const onlyCopy=s=>S.slabs.filter(x=>x[0]===s[0]).length<2;
+const meTier=()=>{const l=levelOf(S.xp);return l>=12?4:l>=8?3:l>=5?2:l>=3?1:0};
+const packCount=()=>S.packs.std+S.packs.pro+S.packs.star+S.packs.gold;
+function wpick(ws){let t=0;for(const w of ws)t+=w;let r=Math.random()*t;for(let i=0;i<ws.length;i++){r-=ws[i];if(r<0)return i}return ws.length-1}
+function mkSlab(id,par,g,r){const n=PAR[par].s;return[id,par,g,n?(n===1?1:1+Math.floor((r||Math.random)()*n)):0,0,0]}
+function pullSlab(kind,hot){
+ const P=PACKS[kind],RK=['C','R','E','L'],ws=RK.map(k=>P.rar[k]);if(hot)ws[0]=0;
+ let pool=CARDS.filter(c=>c.r===RK[wpick(ws)]);const un=pool.filter(c=>!owns(c.id));if(un.length&&Math.random()<.55)pool=un;
+ const c=pick(pool);let par=wpick(P.par);if(hot&&par<2)par=2+wpick([78,20,2]);
+ if(par===4&&hasObs(c.id))par=3;
+ return mkSlab(c.id,par,7+wpick(P.gr));
+}
+function addSlab(s){s=s.slice(0,4);s[4]=++S.sid;s[5]=0;S.slabs.push(s);S.cards[s[0]]=(S.cards[s[0]]||0)+1;return s}
+function dropSlab(u){const i=S.slabs.findIndex(s=>s[4]===u);return i<0?null:S.slabs.splice(i,1)[0]}
+function giveCard(id){const isNew=!S.cards[id];addSlab(mkSlab(id,0,9));return{isNew}}
+/* open one pack: the slabs go straight into the showroom, best one last */
+function ripPack(kind){
+ const P=PACKS[kind],raw=[];S.packs[kind]--;S.st.rips++;bump('rip',1);
+ for(let i=0;i<P.k;i++){const s=pullSlab(kind,S.chase>=HOTAT||(!!P.hit&&i===P.k-1));if(isHit(s))S.chase=0;else S.chase+=P.ch;if(hitTier(s)>=3)S.st.bigHit++;raw.push(s)}
+ raw.sort((a,b)=>val(a)-val(b));
+ return raw.map(s=>{const nw=!owns(s[0]);return{s:addSlab(s),nw}});
+}
+function quickSell(u,quiet){const s=dropSlab(u);if(!s)return 0;const g=sellFor(s);S.coins+=g;S.st.sold++;if(!quiet){SFX.play('coin');toast('💎 Sold for '+g.toLocaleString('en-US')+'.')}saveNow();return g}
+function askSell(s,yes){
+ const only=onlyCopy(s);if(worth(s)<100&&!only)return yes();
+ modal({e:'💎',title:'Sell it?',body:'<b>'+CARD[s[0]].n+'</b> for '+gm(sellFor(s))+'.'+(only?' It is your only one.':'')+' No take-backs.',dismiss:1,btns:[{t:'Sell it',c:'gold',fn:yes},{t:'Keep it',c:'ghost'}]});
+}
+/* saves from before the card shop kept one count per legend: give each one a slab */
+function cardFix(){
+ if(!Array.isArray(S.slabs))S.slabs=[];
+ if(!S.cv){if(!S.slabs.length)Object.keys(S.cards).forEach(id=>{if(CARD[id])S.slabs.push([id,0,9,0,++S.sid,0])});S.cv=1}
+ S.slabs=S.slabs.filter(s=>Array.isArray(s)&&CARD[s[0]]&&PAR[s[1]]&&GRADE[s[2]]);
+ S.mk.list=(S.mk.list||[]).filter(l=>l&&l.s&&CARD[l.s[0]]);S.mk.buy=(S.mk.buy||[]).filter(b=>b&&b.s&&CARD[b.s[0]]);
+ if(S.mk.lot&&!(S.mk.lot.s&&CARD[S.mk.lot.s[0]]))S.mk.lot=null;
+}
+
+/* ---------- market: rival teams list slabs, buy yours, trade and bid ---------- */
+let COMBOS=null;
+function slabIn(lo,hi,o){
+ o=o||{};const r=o.r||Math.random,mp=o.maxp===undefined?4:o.maxp;
+ if(!COMBOS){COMBOS=[];CARDS.forEach(c=>{for(let p=0;p<5;p++)for(let g=7;g<=10;g++)COMBOS.push([c.id,p,g])})}
+ const no=o.not||[];
+ let pool=COMBOS.filter(x=>{if(x[1]>mp||no.includes(x[0])||(x[1]===4&&hasObs(x[0])))return false;const w=worth(x);return w>=lo&&w<=hi});
+ if(!pool.length)return null;
+ if(o.un){const u=pool.filter(x=>!owns(x[0]));if(u.length)pool=u}
+ const x=pool[Math.floor(r()*pool.length)];return mkSlab(x[0],x[1],x[2],r);
+}
+function mkRoll(){
+ const t=today();if(S.mk.d===t)return;
+ S.mk.buy=[[4,22,1],[8,38,1],[30,95,1],[60,170,0],[170,700,0],[800,99999,0]].map(b=>{const s=slabIn(b[0],b[1],{un:b[2]});return s&&{s,p:Math.round(worth(s)*(1.08+Math.random()*.2)),by:rnd(TEAMS.length),x:0}}).filter(Boolean);
+ S.mk.d=t;S.mk.tr=0;S.mk.auc=0;S.mk.lot=null;save();
+}
+/* list a slab: 0 fast and cheap, 1 fair, 2 a dream price that may never sell */
+function listSlab(u,k){
+ if(S.mk.list.length>=3)return false;const s=dropSlab(u);if(!s)return false;
+ const t=now(),H=36e5,p=Math.max(1,Math.round(worth(s)*[.85,1,1.3][k]));
+ const at=k===0?t+(2+Math.random()*4)*6e4:k===1?t+(1+Math.random()*3)*H:Math.random()<.4?t+(8+Math.random()*22)*H:0;
+ S.mk.list.push({s,p,k,q:sellFor(s),at,ex:t+48*H,by:rnd(TEAMS.length)});saveNow();return true;
+}
+function mkTick(){
+ const news=[],keep=[];
+ S.mk.list.forEach(l=>{
+  const c=CARD[l.s[0]],tm=TEAMS[l.by]||TEAMS[0];
+  if(l.at&&now()>=l.at){S.coins+=l.p;S.st.sold++;news.push({e:'💰',title:'SOLD!',body:tm[1]+' '+tm[0]+' bought your <b>'+c.n+'</b> for 💎'+l.p+'.'+(l.p>l.q?'<br>Waiting paid 💎'+(l.p-l.q)+' more than a quick sell.':''),sfx:'coin',burst:50})}
+  else if(now()>=l.ex){S.slabs.push(l.s);news.push({e:'🏷️',title:'No buyer',body:'Nobody paid 💎'+l.p+' for <b>'+c.n+'</b>. It is back in your Showroom. Try a lower price.',sfx:'ok'})}
+  else keep.push(l);
+ });
+ if(news.length){S.mk.list=keep;saveNow()}
+ return news;
+}
+function tradeOffers(s){
+ const r=seeded(s[4]*131+dnum(today())),w=worth(s),not=[s[0]],tms=shuffle(TEAMS.map((t,i)=>i),r);
+ return shuffle([.78+r()*.08,.96+r()*.08,1.06+r()*.12],r).map((k,i)=>{
+  const t=w*k;let o=null;for(const sp of[.07,.14,.28,.6]){o=slabIn(Math.max(1,t*(1-sp)),t*(1+sp),{un:1,not,r});if(o)break}
+  if(o)not.push(o[0]);return o&&{s:o,by:tms[i]};
+ }).filter(Boolean);
+}
+function aucLot(){
+ if(S.mk.auc>=2)return null;
+ if(!S.mk.lot){
+  if(S.coins<25)return null;
+  const c=S.coins,s=slabIn(Math.max(20,c*.45),Math.max(60,c*1.4),{un:1,maxp:3})||slabIn(20,Math.max(60,c*1.4),{maxp:3});
+  if(!s)return null;
+  S.mk.lot={s,by:shuffle(TEAMS.map((t,i)=>i)).slice(0,3)};save();
+ }
+ return S.mk.lot;
+}
+
+/* ---------- drawing ---------- */
+function slabHTML(s,o){
+ o=o||{};const c=CARD[s[0]],g=s[2];
+ return'<div class="slab p'+s[1]+' g'+g+'"><div class="sl-lab"><div class="sl-gr"><b>'+g+'</b><small>'+GRADE[g][0]+'</small></div><div class="sl-in"><b>'+c.n+'</b><small>'+PAR[s[1]].n+(s[3]?' '+serTxt(s):'')+'</small></div><div class="sl-cg"><span>🐐</span><small>CG</small></div></div><div class="sl-win">'+cardHTML(c,s[1],serTxt(s),o.mini)+(o.cover?'<div class="scov"><span>?</span></div>':'')+'</div></div>';
+}
+function meSlabHTML(mini,cover){
+ const lv=levelOf(S.xp),t=meTier(),nm=esc(S.name||'ROOKIE'),st=S.st;
+ return'<div class="slab me p'+t+' g10"><div class="sl-lab"><div class="sl-gr"><b>'+lv+'</b><small>LEVEL</small></div><div class="sl-in"><b>'+nm+'</b><small>Rookie Card 1/1</small></div><div class="sl-cg"><span>🐐</span><small>CG</small></div></div><div class="sl-win"><div class="card r-L sp-'+S.sport+' par'+t+'"><div class="cf"><div class="c-top"><span>'+titleOf(lv)+'</span><span>'+SPE[S.sport]+'</span></div><div class="c-jer">'+jerseySVG()+'<i class="c-ser">1/1</i></div><div class="c-name">'+nm+'</div><div class="c-tag">'+PAR[t].n+' Rookie Card</div></div>'+
+ (mini?'':'<div class="cb"><div class="c-h">The struggle</div><p>'+(st.wrong?'Missed '+st.wrong+' play'+(st.wrong===1?'':'s')+'. Every legend missed more.':'Rookie season. Misses are coming. So what?')+'</p><div class="c-h">The comeback</div><p>'+st.cb+' comeback'+(st.cb===1?'':'s')+'. '+st.flush+' bad plays flushed. '+st.real+' real drill day'+(st.real===1?'':'s')+'.</p><div class="c-sec">Flush it. Next play.</div></div>')+'</div>'+(cover?'<div class="scov"><span>?</span></div>':'')+'</div></div>';
+}
+function packArt(kind,live){
+ const me=kind==='me';
+ return'<div class="pack '+kind+'"'+(live?' id="pk" role="button" tabindex="0" aria-label="Rip the pack open"':'')+'><div class="pk-strip"></div><div class="pk-body"><span>🐐</span><b>'+(me?'ROOKIE<br>CARD':'SLAB<br>PACK')+'</b><em>'+(me?'1 OF 1':PACKS[kind].t)+'</em></div></div>';
+}
+const miniHTML=(s,attr,foot,cls)=>'<button class="smini'+(s[5]?' fav':'')+'" '+attr+'><span class="slabwrap mini">'+slabHTML(s,{mini:1})+'</span><span class="sm-n">'+lastName(CARD[s[0]])+'</span><span class="sm-v'+(cls||'')+'">'+foot+'</span></button>';
+const keyTap=x=>{x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}}};
+const reCards=()=>{const v=$('#view'),y=v?v.scrollTop:0;render();const w=$('#view');if(w)w.scrollTop=y};
+function countUp(node,to,ms){
+ if(!node)return;if(ms<=0){node.textContent=to.toLocaleString('en-US');return}
+ const t0=performance.now();let last=-1,ts=0;
+ const f=()=>{if(!node.isConnected)return;const n=performance.now(),p=clamp((n-t0)/ms,0,1),v=Math.round(to*(1-Math.pow(1-p,3)));if(v!==last){node.textContent=v.toLocaleString('en-US');last=v;if(n-ts>55){ts=n;SFX.play('cnt')}}if(p<1)requestAnimationFrame(f)};f();
+}
+/* flipping a card to its back: the story is the point */
+function readStory(id){
+ bump('story',1);
+ if(id==='me')return save();
+ const c=CARD[id];say(c.n+'. '+c.x+' '+c.y);
+ if(!S.read[id]){S.read[id]=1;S.coins+=2;toast('📖 Scouting report read. +2 💎')}
+ save();
+}
+
+/* ---------- ripping a pack ---------- */
+function openPack(kind){
+ const me=kind==='me';if(!me&&!(S.packs[kind]>0))return render();
+ const P=me?{n:'Your Rookie Card'}:PACKS[kind];
+ const m=el('<div class="modal packm"><div class="rp"><div class="pk-title">'+P.n+'</div><div class="rp-stage" id="rps">'+packArt(kind,1)+'</div><div class="rp-foot" id="rpf"><div class="hint">Swipe across the top to rip it open.</div><button class="btn ghost" id="pkx">Later</button></div></div></div>');
+ document.body.appendChild(m);
+ const pk=$('#pk',m),stage=$('#rps',m),foot=$('#rpf',m),T=ms=>reduceMotion()?0:ms/FAST;
+ let prog=0,drag=null,done=false,pulls=[];
+ const set=p=>{prog=clamp(p,0,1);pk.style.setProperty('--r',prog);pk.classList.add('go')};
+ const close=()=>{
+  m.remove();
+  if(me){S.me=meTier()+1;S.packs.std++;saveNow();render();
+   return modal({e:'🎁',title:'One on the house',body:'A free Rookie Pack. Every pack holds a graded slab of a legend.',cls:'cele',sfx:'coin',btns:[{t:'Rip it',fn:()=>openPack('std')}]})}
+  saveNow();celebrate(badgeCele(newBadges()),render);
+ };
+ const result=(i,it)=>{
+  if(!m.isConnected)return;
+  const s=it.s,t=it.me?4:hitTier(s),w=it.me?0:worth(s),last=i===pulls.length-1;
+  const tags=it.me?'<span>It levels up when you do</span>':(it.nw?'<span class="new">New legend</span>':'')+(s[3]?'<span>#'+serTxt(s)+'</span>':'')+(CARD[s[0]].s===hotSport()?'<span>🔥 Hot today</span>':'');
+  foot.innerHTML='<div class="rv-res t'+t+'"><div class="rv-ban">'+(it.me?'1 OF 1':t?HITBAN[t]:pick(BASEPULL))+'</div><div class="rv-val">'+(it.me?'Priceless':'💎 <b id="rvn">0</b>')+'</div><div class="rv-tags">'+tags+'</div><div class="rv-btns">'+(it.me?'<button class="btn go wide" id="rvk">Mine forever</button>':'<button class="btn go" id="rvk">Keep</button><button class="btn gold" id="rvq">Sell '+gm(sellFor(s))+'</button>')+'</div><div class="hint">Tap the slab to read the story.</div></div>';
+  if(t>=4){SFX.play('level');SFX.play('cheer');FX.burst(160);FX.rain(90);buzz([40,60,40,60,120])}
+  else if(t===3){SFX.play('level');FX.burst(130);buzz([40,50,80])}
+  else if(t===2){SFX.play('win');FX.burst(70);buzz([30,40,30])}
+  else SFX.play(t?'shine':'ok');
+  countUp($('#rvn',m),w,T(650));
+  const next=()=>{if(last)return close();reveal(i+1)};
+  $('#rvk',m).onclick=()=>{SFX.play('tap');next()};
+  const q=$('#rvq',m);
+  if(q)q.onclick=()=>{
+   askSell(s,()=>{quickSell(s[4]);next()});
+  };
+ };
+ const reveal=i=>{
+  if(!m.isConnected)return;
+  const it=pulls[i],s=it.s;let st=0;
+  stage.innerHTML='<div class="rv p'+(it.me?meTier():s[1])+'" id="rv"><div class="beam"></div><div class="slabwrap rvs" id="rvs" role="button" tabindex="0">'+(it.me?meSlabHTML(0,1):slabHTML(s,{cover:1}))+'</div></div>';
+  foot.innerHTML='<div class="hint big">'+(pulls.length>1?'Slab '+(i+1)+' of '+pulls.length+'. ':'')+'Tap the slab!</div>';
+  SFX.play('whoosh');
+  const rv=$('#rv',m),sw=$('#rvs',m);keyTap(sw);
+  sw.onclick=()=>{
+   if(st===0){
+    st=1;rv.classList.add('s1');SFX.play('tick');foot.innerHTML='';
+    setTimeout(()=>{rv.classList.add('s2');SFX.play('slam');buzz(25)},T(430));
+    setTimeout(()=>{rv.classList.add('s3');SFX.play('flip')},T(900));
+    setTimeout(()=>{st=2;result(i,it)},T(1300));
+   }else if(st===2){sw.classList.toggle('flip');SFX.play('flip');if(sw.classList.contains('flip'))readStory(it.me?'me':s[0])}
+  };
+ };
+ const finish=()=>{
+  if(done)return;done=true;set(1);SFX.play('rip');buzz(40);pk.classList.add('open');foot.innerHTML='';
+  pulls=me?[{me:1}]:ripPack(kind);saveNow();
+  setTimeout(()=>reveal(0),T(560));
+ };
+ pk.addEventListener('pointerdown',e=>{if(done)return;drag={x:e.clientX,p:prog,mv:false};try{pk.setPointerCapture(e.pointerId)}catch(_){}});
+ pk.addEventListener('pointermove',e=>{
+  if(!drag||done)return;const dx=Math.abs(e.clientX-drag.x);if(dx<6)return;drag.mv=true;
+  const np=drag.p+dx/(pk.offsetWidth*.8);if(Math.floor(np*4)>Math.floor(prog*4)){SFX.play('rip');buzz(8)}
+  set(np);if(prog>=1)finish();
+ });
+ pk.addEventListener('pointerup',()=>{
+  if(!drag||done){drag=null;return}const d=drag;drag=null;
+  if(!d.mv){set(prog+.34);SFX.play('rip');buzz(12);if(prog>=.99)finish()}else if(prog>=.6)finish();
+ });
+ pk.addEventListener('pointercancel',()=>{drag=null});
+ pk.addEventListener('keydown',e=>{if(done||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();set(prog+.34);SFX.play('rip');if(prog>=.99)finish()});
+ $('#pkx',m).onclick=()=>{SFX.play('tap');m.remove();render()};
+}
+
+/* ---------- looking at one slab ---------- */
+function viewSlab(s,o){
+ o=o||{};const c=CARD[s[0]],w=worth(s);let dirty=false;SFX.play('flip');
+ const m=el('<div class="modal slm"><div class="slm-in"><div class="slabwrap big" id="vs" role="button" tabindex="0">'+slabHTML(s)+'</div><div class="slm-v">Worth '+gm(w)+(c.s===hotSport()?' 🔥':'')+'</div><div class="hint">Tap the slab to flip it.</div><div class="slm-b" id="vb"></div><button class="btn ghost wide" id="vx">Close</button></div></div>');
+ document.body.appendChild(m);
+ const vs=$('#vs',m),vb=$('#vb',m),close=()=>{m.remove();if(dirty)reCards()},gone=()=>{m.remove();reCards()};
+ keyTap(vs);vs.onclick=()=>{vs.classList.toggle('flip');SFX.play('flip');if(vs.classList.contains('flip')){readStory(s[0]);dirty=true}};
+ $('#vx',m).onclick=()=>{SFX.play('tap');close()};m.addEventListener('click',e=>{if(e.target===m)close()});
+ const draw=()=>{
+  if(o.buy){
+   const b=o.buy,no=S.coins<b.p;
+   vb.innerHTML='<button class="btn gold wide" id="vbuy"'+(no?' disabled':'')+'>'+(no?'You need '+gm(b.p):'Buy for '+gm(b.p))+'</button>';
+   $('#vbuy',m).onclick=()=>{
+    if(b.x||S.coins<b.p)return;S.coins-=b.p;b.x=1;addSlab(s);S.st.bought++;saveNow();SFX.play('coin');FX.burst(40);m.remove();
+    toast('🃏 '+c.n+' is in your Showroom.');celebrate(badgeCele(newBadges()),reCards);
+   };
+   return;
+  }
+  if(o.ro){vb.innerHTML='';return}
+  vb.innerHTML='<button class="btn sky'+(s[5]?' wide':'')+'" id="vst">'+(s[5]?'★ Showcased':'☆ Showcase')+'</button>'+(s[5]?'<p class="note">Showcased slabs can\'t be sold or traded.</p>':'<button class="btn gold" id="vq">Sell '+gm(sellFor(s))+'</button><button class="btn clay" id="vl">List it</button><button class="btn go" id="vt">Trade</button>');
+  $('#vst',m).onclick=()=>{s[5]=s[5]?0:1;dirty=true;SFX.play('tap');save();draw()};
+  if(s[5])return;
+  $('#vq',m).onclick=()=>{
+   askSell(s,()=>{quickSell(s[4]);gone()});
+  };
+  $('#vl',m).onclick=()=>{SFX.play('tap');listUI(s,gone)};
+  $('#vt',m).onclick=()=>{SFX.play('tap');tradeUI(s,gone)};
+ };
+ draw();
+}
+function viewMe(){
+ const nx=MENEXT[meTier()];SFX.play('flip');
+ const m=el('<div class="modal slm"><div class="slm-in"><div class="slabwrap big" id="vs" role="button" tabindex="0">'+meSlabHTML()+'</div><div class="slm-v">Priceless</div><div class="hint">1 of 1. Not for sale.<br>'+(nx?'Next finish: '+nx[1]+' at level '+nx[0]+'.':'Top finish. You earned it.')+'</div><button class="btn ghost wide" id="vx">Close</button></div></div>');
+ document.body.appendChild(m);const vs=$('#vs',m);keyTap(vs);
+ vs.onclick=()=>{vs.classList.toggle('flip');SFX.play('flip');if(vs.classList.contains('flip'))readStory('me')};
+ $('#vx',m).onclick=()=>{SFX.play('tap');m.remove()};m.addEventListener('click',e=>{if(e.target===m)m.remove()});
+}
+function listUI(s,done){
+ if(S.mk.list.length>=3)return toast('🏷️ 3 listings max. Wait for one to sell.');
+ const w=worth(s),ps=[.85,1,1.3].map(k=>Math.max(1,Math.round(w*k)));
+ const m=modal({e:'🏷️',title:'List it for sale',body:'A quick sell pays 💎'+sellFor(s)+' right now. A listing pays more, but you wait.<div class="lst">'+[['Fast','Sells in minutes'],['Fair','Sells in a few hours'],['Dream','Might sell. Might not.']].map((x,i)=>'<button data-k="'+i+'"><b>'+x[0]+'</b><em>💎'+ps[i]+'</em><small>'+x[1]+'</small></button>').join('')+'</div>',dismiss:1,btns:[{t:'Never mind',c:'ghost'}]});
+ $$('.lst button',m).forEach(x=>x.onclick=()=>{const k=+x.dataset.k;if(!listSlab(s[4],k))return;m.remove();SFX.play('ok');toast('🏷️ Listed for 💎'+ps[k]+'. Check back later.');done&&done()});
+}
+function tradeUI(s,done){
+ if(S.mk.tr>=3)return toast('🤝 3 trades a day. More tomorrow.');
+ const of=tradeOffers(s),w=worth(s);
+ if(!of.length)return toast('No offers for this one today.');
+ const m=el('<div class="modal"><div class="mcard trm"><h3>Trade offers</h3><div class="tr-you"><span class="slabwrap xs">'+slabHTML(s,{mini:1})+'</span><div><small>You give</small><b>'+CARD[s[0]].n+'</b><em>'+PAR[s[1]].n+' '+s[2]+'. <span>💎'+w+'</span></em></div></div><div class="tr-list">'+
+  of.map((o,i)=>{const ow=worth(o.s),d=ow-w,tm=TEAMS[o.by];return'<div class="tr-row"><button class="slabwrap xs" data-v="'+i+'" aria-label="Look at this slab">'+slabHTML(o.s,{mini:1})+'</button><div><small>'+tm[1]+' '+tm[0]+'</small><b>'+CARD[o.s[0]].n+'</b><em>'+PAR[o.s[1]].n+' '+o.s[2]+'</em><em><span>💎'+ow+'</span> <i class="'+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'▲ +'+d:d<0?'▼ '+d:'even')+'</i></em></div><button class="btn go" data-t="'+i+'">Trade</button></div>'}).join('')+
+  '</div><button class="btn ghost wide" id="trx">No thanks</button></div></div>');
+ document.body.appendChild(m);
+ $('#trx',m).onclick=()=>{SFX.play('tap');m.remove()};
+ $$('[data-v]',m).forEach(x=>x.onclick=()=>viewSlab(of[+x.dataset.v].s,{ro:1}));
+ $$('[data-t]',m).forEach(x=>x.onclick=()=>{
+  const o=of[+x.dataset.t],ow=worth(o.s),tm=TEAMS[o.by];
+  const go=()=>{
+   if(!dropSlab(s[4]))return m.remove();
+   addSlab(o.s);S.mk.tr++;S.st.trades++;saveNow();m.remove();
+   celebrate([{e:'🤝',title:'Trade done!',body:tm[1]+' '+tm[0]+': “GG! Nice trade.”<br><b>'+CARD[o.s[0]].n+'</b> is in your Showroom.',sfx:'ok',burst:40,btn:'GG'}].concat(badgeCele(newBadges())),()=>done&&done());
+  };
+  if(ow<w*.85)modal({e:'🤔',title:'Check the deal',body:'Their slab is worth 💎'+(w-ow)+' less than yours.',dismiss:1,btns:[{t:'Keep mine',c:'ghost'},{t:'Trade anyway',c:'clay',fn:go}]});else go();
+ });
+}
+function checklist(sp){
+ const rows=CARDS.filter(c=>c.s===sp).map(c=>{
+  const mine=S.slabs.filter(s=>s[0]===c.id),best=mine.reduce((a,s)=>Math.max(a,s[1]),0);
+  return'<li class="'+(mine.length?'on':'')+'"><i class="r-'+c.r+'"></i><b>'+c.n+'</b><small>'+(mine.length?PAR[best].n+(mine.length>1?' +'+(mine.length-1):''):RAR[c.r].n)+'</small><em>'+(mine.length?'✓':'')+'</em></li>';
+ }).join('');
+ modal({title:SPE[sp]+' '+SPN[sp]+' set',body:'<ul class="ckl">'+rows+'</ul>',dismiss:1,btns:[{t:'Close',c:'ghost'}]});
+}
+function oddsHTML(k){
+ const P=PACKS[k],pc=x=>x+'%';
+ return'<div class="odds"><b>Legend</b>'+['C','R','E','L'].filter(r=>P.rar[r]).map(r=>'<span>'+RAR[r].n+' '+pc(P.rar[r])+'</span>').join('')+'<b>Finish</b>'+PAR.map((p,i)=>'<span>'+p.n+' '+pc(P.par[i])+'</span>').join('')+'<b>Grade</b>'+[10,9,8,7].map(g=>'<span>Grade '+g+': '+pc(P.gr[g-7])+'</span>').join('')+'</div><p class="odds-n">A hot pack is always Gold or better.<br>The pull is luck. How many packs you earn is up to you.</p>';
+}
+
+/* ---------- auction: bid against three rival teams ---------- */
+function aucUI(){
+ const lot=S.mk.lot;if(!lot)return;
+ const s=lot.s,c=CARD[s[0]],V=worth(s),inc=Math.max(1,Math.round(V*.06)),tm=lot.by.map(i=>TEAMS[i]||TEAMS[0]);
+ const caps=[.45+Math.random()*.25,.6+Math.random()*.25,.7+Math.random()*.4].map(k=>Math.round(V*k));
+ let cur=Math.max(2,Math.round(V*.3)),high=0,T=10,mine=0,over=false,nb=1+Math.random()*1.2,iv=0;
+ const m=el('<div class="modal aucm"><div class="mcard"><h3>🔨 Auction</h3><div class="au-top"><span class="slabwrap sm2" id="aus">'+slabHTML(s,{mini:1})+'</span><div><b>'+c.n+'</b><small>'+PAR[s[1]].n+'. Grade '+s[2]+'.</small><em>Worth 💎'+V+'</em></div></div><div class="au-bid"><small id="auw"></small><b id="aup"></b></div><div class="au-t"><i id="aut"></i></div><div class="au-feed" id="auf"></div><div class="m-btns"><button class="btn go wide big" id="aub"></button><button class="btn ghost wide" id="auo">I\'m out</button></div></div></div>');
+ document.body.appendChild(m);
+ const W=$('#auw',m),P=$('#aup',m),B=$('#aut',m),F=$('#auf',m),bid=$('#aub',m),out=$('#auo',m);
+ const upd=()=>{
+  const me=high==='me',nx=cur+inc;
+  W.textContent=me?'You are winning':tm[high][1]+' '+tm[high][0]+' is winning';
+  P.textContent='💎'+cur;P.className=cur>V?'over':'';
+  B.style.width=clamp(T/10,0,1)*100+'%';B.className=T<3?'low':'';
+  bid.disabled=me||S.coins<nx;bid.textContent=me?'High bid is yours':S.coins<nx?'Not enough 💎':'Bid 💎'+nx;
+  out.disabled=me;
+ };
+ const botBid=()=>{const cd=[0,1,2].filter(i=>i!==high&&caps[i]>=cur+inc);if(!cd.length)return false;high=pick(cd);cur+=inc;T=Math.max(T,5);return true};
+ const end=()=>{
+  if(over)return;over=true;clearInterval(iv);S.mk.auc++;S.mk.lot=null;m.remove();SFX.play('gavel');
+  if(high==='me'){
+   S.coins-=cur;addSlab(s);S.st.aucW++;saveNow();
+   celebrate([{e:'🔨',title:'Sold! To you!',body:'You paid 💎'+cur+' for a slab worth 💎'+V+'.'+(cur<=V?' Smart bidding.':' Bidding wars cost extra.'),sfx:'win',burst:90}].concat(badgeCele(newBadges())),reCards);
+  }else{
+   const hi=cur>V,w=tm[high],cool=hi&&mine>0;if(cool){S.st.walk++;S.coins+=3}saveNow();
+   celebrate([{e:cool?'🧊':'🔨',title:cool?'Cool head':'Sold!',body:w[1]+' '+w[0]+' paid 💎'+cur+'.'+(hi?' It is only worth 💎'+V+'.'+(cool?' You let it go. Pro move. +3 💎':''):' There is always another one.'),sfx:'ok',btn:'GG 🤝'}].concat(badgeCele(newBadges())),reCards);
+  }
+ };
+ iv=setInterval(()=>{
+  if(!m.isConnected){clearInterval(iv);return}
+  if(over)return;
+  const dt=.1*FAST;T-=dt;nb-=dt;
+  if(nb<=0){if(botBid()){F.textContent=tm[high][1]+' '+tm[high][0]+' bid 💎'+cur;SFX.play('tick')}nb=.9+Math.random()*1.8}
+  if(T<=0)return end();
+  upd();
+ },100);
+ bid.onclick=()=>{if(over||high==='me'||S.coins<cur+inc)return;cur+=inc;high='me';mine++;T=Math.max(T,5);nb=Math.min(nb,.8+Math.random()*1.4);F.textContent='You bid 💎'+cur;SFX.play('coin');buzz(15);upd()};
+ out.onclick=()=>{if(over||high==='me')return;SFX.play('tap');while(botBid()){}end()};
+ $('#aus',m).onclick=()=>viewSlab(s,{ro:1});
+ F.textContent='Bidding starts at 💎'+cur+'.';upd();
+}
+
+/* ---------- the Cards tab ---------- */
+const cseg=()=>'<div class="seg s3">'+[['rip','Rip'],['show','Showroom'],['mkt','Market']].map(x=>'<button class="segb'+(CSUB===x[0]?' on':'')+'" data-c="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+function vCards(){
+ const v=$('#view');mkRoll();
+ if(!S.me){
+  v.innerHTML='<div class="pg ci"><div class="pg-h"><h2>The Card Shop is open</h2><p>Rip packs. Collect graded slabs. Sell and trade.</p></div><div class="ci-p">'+packArt('me')+'</div><p class="note">Your first rip is a 1 of 1. Nobody else has it.</p><button class="btn go wide big" id="cigo">Rip it</button></div>';
+  $('#cigo',v).onclick=()=>{SFX.play('tap');openPack('me')};return;
+ }
+ ({rip:vRip,show:vShow,mkt:vMkt})[CSUB](v);
+ $$('.seg.s3 .segb',v).forEach(x=>x.onclick=()=>{if(CSUB===x.dataset.c)return;CSUB=x.dataset.c;SHOWN=30;SFX.play('tap');render();$('#view').scrollTop=0});
+ const news=mkTick(),up=meTier()+1;
+ if(up>S.me){S.me=up;save();news.push({e:'⬆️',title:'Your card leveled up!',body:'Your rookie card is <b>'+PAR[up-1].n+'</b> now. You earned that.',sfx:'level',burst:80})}
+ if(news.length)celebrate(news,reCards);
+}
+function vRip(v){
+ const hot=S.chase>=HOTAT,need=3-(S.st.real%3),mine=['gold','star','pro','std'].filter(k=>S.packs[k]>0);
+ let h='<div class="pg">'+cseg()+'<div class="pg-h"><h2>Rip packs</h2><p>Every pack holds a graded slab.</p></div>';
+ h+='<div class="chase'+(hot?' hot':'')+'"><span>🔥</span><div><b>'+(hot?'Hot pack! Next rip is Gold or better.':'Hot meter')+'</b><div class="qb"><i style="width:'+clamp(S.chase/HOTAT,0,1)*100+'%"></i></div>'+(hot?'':'<small>Every rip fills it. Bigger packs fill it faster.</small>')+'</div></div>';
+ if(mine.length)h+='<h3 class="sec">Your packs</h3>'+mine.map(k=>'<div class="si"><span class="pth '+k+'"></span><div><b>'+PACKS[k].n+' x'+S.packs[k]+'</b><small>'+PACKS[k].d+'</small></div><button class="btn go" data-rip="'+k+'">Rip</button></div>').join('');
+ h+='<h3 class="sec">Pack shop. You have 💎'+S.coins+'</h3>'+PKORDER.map(k=>{const P=PACKS[k];return'<div class="si"><span class="pth '+k+'"></span><div><b>'+P.n+'</b><small>'+P.d+' <button class="lnk" data-odds="'+k+'">Odds</button></small></div><button class="btn gold" data-buyp="'+k+'"'+(S.coins<P.p?' disabled':'')+'>💎 '+P.p+'</button></div>'}).join('');
+ h+='<h3 class="sec">Coach\'s Pack</h3><div class="hintbox cpk"><span class="pth gold"></span><div><b>3 slabs. One is Gold or better.</b><p>You can\'t buy it. Earn it with real drills: '+need+' more day'+(need>1?'s':'')+'. <button class="lnk" data-odds="gold">Odds</button></p><div class="hw-dots">'+[0,1,2].map(i=>'<i class="'+(i<S.st.real%3?'on':'')+'"></i>').join('')+'</div></div></div></div>';
+ v.innerHTML=h;
+ $$('[data-rip]',v).forEach(x=>x.onclick=()=>{SFX.play('tap');openPack(x.dataset.rip)});
+ $$('[data-buyp]',v).forEach(x=>x.onclick=()=>{const k=x.dataset.buyp,P=PACKS[k];if(S.coins<P.p)return;S.coins-=P.p;S.packs[k]++;SFX.play('coin');saveNow();render();openPack(k)});
+ $$('[data-odds]',v).forEach(x=>x.onclick=()=>{SFX.play('tap');modal({title:PACKS[x.dataset.odds].n+' odds',body:oddsHTML(x.dataset.odds),dismiss:1})});
+}
+function vShow(v){
+ const sl=S.slabs.slice(),tot=sl.reduce((a,s)=>a+worth(s),0),ord={b:0,f:1,k:2,s:3},ex=extras();
+ sl.sort((a,b)=>(b[5]-a[5])||(SSORT==='n'?b[4]-a[4]:SSORT==='s'?(ord[CARD[a[0]].s]-ord[CARD[b[0]].s])||(worth(b)-worth(a)):worth(b)-worth(a))||(b[4]-a[4]));
+ let h='<div class="pg">'+cseg()+'<div class="pg-h"><h2>Showroom</h2><p>'+sl.length+' slab'+(sl.length===1?'':'s')+'. Worth '+gm(tot)+' today.<br>1 of 1s found: '+sl.filter(s=>s[1]===4).length+' of '+CARDS.length+'.</p></div>';
+ h+='<button class="mecard" id="mec"><span class="slabwrap xs">'+meSlabHTML(1)+'</span><div><b>Your rookie card</b><small>1 of 1. Not for sale.<br>It levels up when you do.</small></div></button>';
+ h+='<h3 class="sec">Sets</h3>'+['b','f','k','s'].map(sp=>{const all=CARDS.filter(c=>c.s===sp),have=all.filter(c=>owns(c.id)).length,cl=have===all.length&&!S.sets[sp];
+  return'<button class="setrow'+(cl?' claim':'')+'" data-set="'+sp+'"><span>'+SPE[sp]+'</span><div><b>'+SPN[sp]+' set'+(S.sets[sp]?' ✓':'')+'</b><div class="qb"><i style="width:'+have/all.length*100+'%"></i></div></div><em>'+(cl?'🎁 Claim':have+'/'+all.length)+'</em></button>'}).join('');
+ h+='<h3 class="sec">My slabs</h3>';
+ if(sl.length)h+='<div class="chips srt">'+[['v','Worth'],['n','Newest'],['s','Sport']].map(x=>'<button class="chipb'+(SSORT===x[0]?' on':'')+'" data-srt="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="grid">'+sl.slice(0,SHOWN).map(s=>miniHTML(s,'data-u="'+s[4]+'" aria-label="'+CARD[s[0]].n+'"',gm(worth(s)))).join('')+'</div>'+(sl.length>SHOWN?'<button class="btn ghost wide" id="more" style="margin-top:14px">Show '+Math.min(30,sl.length-SHOWN)+' more</button>':'')+(ex.length>1?'<button class="btn gold wide" id="sx" style="margin-top:14px">Sell '+ex.length+' extras for '+gm(ex.reduce((a,s)=>a+sellFor(s),0))+'</button><p class="note">Extras are copies of a legend you already have. Your best one stays.</p>':'');
+ else h+='<div class="hintbox">No slabs yet. Rip a pack!</div>';
+ v.innerHTML=h+'</div>';
+ $('#mec',v).onclick=viewMe;
+ const mo=$('#more',v);if(mo)mo.onclick=()=>{SHOWN+=30;SFX.play('tap');reCards()};
+ const sx=$('#sx',v);if(sx)sx.onclick=()=>{SFX.play('tap');const list=extras(),g=list.reduce((a,s)=>a+sellFor(s),0);
+  modal({e:'💎',title:'Sell '+list.length+' extras?',body:'You get '+gm(g)+'. Your best copy of every legend stays. No take-backs.',dismiss:1,btns:[{t:'Sell them',c:'gold',fn:()=>{list.forEach(s=>quickSell(s[4],1));SFX.play('coin');toast('💎 Sold '+list.length+' extras for '+g.toLocaleString('en-US')+'.');celebrate(badgeCele(newBadges()),reCards)}},{t:'Keep them',c:'ghost'}]})};
+ $$('[data-u]',v).forEach(x=>x.onclick=()=>{const s=S.slabs.find(z=>z[4]===+x.dataset.u);if(s)viewSlab(s)});
+ $$('[data-srt]',v).forEach(x=>x.onclick=()=>{SSORT=x.dataset.srt;SFX.play('tap');reCards()});
+ $$('[data-set]',v).forEach(x=>x.onclick=()=>{
+  const sp=x.dataset.set;SFX.play('tap');
+  if(!x.classList.contains('claim'))return checklist(sp);
+  S.sets[sp]=1;S.coins+=300;S.packs.star++;S.inv.trophy=(S.inv.trophy||0)+1;saveNow();
+  celebrate([{e:'🗂️',title:SPN[sp]+' set complete!',body:'Every '+SPN[sp].toLowerCase()+' legend is in your Showroom.<br>+300 💎, an All-Star Pack, and a trophy block for your park.',sfx:'level',burst:140}].concat(badgeCele(newBadges())),render);
+ });
+}
+function vMkt(v){
+ const hs=hotSport(),lot=aucLot();
+ let h='<div class="pg">'+cseg()+'<div class="pg-h"><h2>Market</h2><p>Buy, sell and bid with the other teams.</p></div>';
+ h+='<div class="hotbar">🔥 Hot today: '+SPE[hs]+' '+SPN[hs]+' slabs are worth 25% more.</div>';
+ h+='<h3 class="sec">Auction</h3>'+(lot?'<button class="auc" id="auc"><span class="slabwrap sm2">'+slabHTML(lot.s,{mini:1})+'</span><div><b>'+CARD[lot.s[0]].n+'</b><small>'+PAR[lot.s[1]].n+'. Grade '+lot.s[2]+'. Worth '+gm(worth(lot.s))+'</small><span class="btn go">Join 🔨</span></div></button>':'<div class="hintbox">'+(S.mk.auc>=2?'Both auctions are done for today. New ones tomorrow.':'Earn 25 💎 to join an auction.')+'</div>');
+ h+='<h3 class="sec">For sale today. You have 💎'+S.coins+'</h3><div class="grid">'+S.mk.buy.map((b,i)=>b.x?'<div class="smini sold"><span>SOLD</span></div>':miniHTML(b.s,'data-b="'+i+'" aria-label="'+CARD[b.s[0]].n+'"',gm(b.p),S.coins<b.p?' no':'')).join('')+'</div><p class="note">New slabs every day.</p>';
+ h+='<h3 class="sec">My listings: '+S.mk.list.length+' of 3</h3>'+(S.mk.list.length?S.mk.list.map((l,i)=>'<div class="si"><span class="slabwrap xs">'+slabHTML(l.s,{mini:1})+'</span><div><b>'+CARD[l.s[0]].n+'</b><small>Listed for 💎'+l.p+'. '+['Should sell in minutes.','Should sell in a few hours.','Might sell. Might not.'][l.k]+'</small></div><button class="btn ghost" data-unl="'+i+'">Take back</button></div>').join(''):'<div class="hintbox">To sell or trade, tap a slab in your Showroom.</div>');
+ v.innerHTML=h+'</div>';
+ const a=$('#auc',v);if(a)a.onclick=()=>{SFX.play('tap');aucUI()};
+ $$('[data-b]',v).forEach(x=>x.onclick=()=>{const b=S.mk.buy[+x.dataset.b];if(b&&!b.x)viewSlab(b.s,{buy:b})});
+ $$('[data-unl]',v).forEach(x=>x.onclick=()=>{const l=S.mk.list.splice(+x.dataset.unl,1)[0];if(l){S.slabs.push(l.s);saveNow();SFX.play('tap');toast('Back in your Showroom.')}reCards()});
+}
+
 /* ================= MAIN: screens, building, onboarding, packs, grown-ups page ================= */
 let TAB='path',pathScroll=true,QSUB='q',TOOL='dig';
 const TABS=[['path','🗺️','Path'],['build','🧱','Build'],['cards','🃏','Cards'],['quests','🎯','Quests'],['me','👕','Locker']];
@@ -1974,9 +2486,9 @@ function render(){
  if(!S.on)return onboard();
  document.body.classList.remove('onb');
  const lv=levelOf(S.xp),a=levelAt(lv),b=levelAt(lv+1);
- $('#top').innerHTML='<div class="sb"><button class="sbc" data-go="quests"><small>Streak</small><b>🔥'+S.streak.n+'</b></button><button class="sbc" data-go="build"><small>Gems</small><b>💎'+S.coins+'</b></button><div class="sbc"><small>Hearts</small><b>❤️'+S.hearts+'</b></div><button class="sbc" data-go="me"><small class="lv">Level '+lv+'</small><div class="xpb"><i style="width:'+clamp((S.xp-a)/(b-a),0,1)*100+'%"></i></div></button></div>';
+ $('#top').innerHTML='<div class="sb"><button class="sbc" data-go="quests"><small>Streak</small><b>🔥'+S.streak.n+'</b></button><button class="sbc" data-go="build"><small>Gems</small><b>💎'+(S.coins>=10000?(S.coins/1000).toFixed(1)+'k':S.coins)+'</b></button><div class="sbc"><small>Hearts</small><b>❤️'+S.hearts+'</b></div><button class="sbc" data-go="me"><small class="lv">Level '+lv+'</small><div class="xpb"><i style="width:'+clamp((S.xp-a)/(b-a),0,1)*100+'%"></i></div></button></div>';
  $$('#top [data-go]').forEach(x=>x.onclick=()=>{if(x.dataset.go==='quests')QSUB='q';go(x.dataset.go)});
- const dot={cards:S.packs.std+S.packs.gold>0,quests:S.day.q.length>0&&S.day.q.every(q=>q.done)&&!S.day.chest};
+ const dot={cards:!S.me||packCount()>0||S.mk.list.some(l=>l.at&&now()>=l.at),quests:S.day.q.length>0&&S.day.q.every(q=>q.done)&&!S.day.chest};
  $('#nav').innerHTML=TABS.map(t=>'<button class="nb'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'"><span>'+t[1]+'</span><small>'+t[2]+'</small>'+(dot[t[0]]?'<i></i>':'')+'</button>').join('');
  $$('#nav .nb').forEach(x=>x.onclick=()=>go(x.dataset.t));
  const v=$('#view');v.className=TAB==='path'?'field':'';
@@ -2025,7 +2537,7 @@ function playNode(n){
 }
 function openChest(n){
  const lt=loot(6,1);S.coins+=40;S.packs.std++;S.done[n.id]=3;checkSeason();saveNow();SFX.play('coin');FX.burst(70);
- modal({e:'🎁',title:'Bonus chest!',body:'+40 💎, a Legend Pack, and blocks:<br><span class="res-loot" style="color:#33333d;margin-top:8px">'+lootHTML(lt)+'</span>',cls:'cele',btns:[{t:'Open the pack',fn:()=>openPack('std')},{t:'Later',c:'ghost',fn:render}]});
+ modal({e:'🎁',title:'Bonus chest!',body:'+40 💎, a Rookie Pack, and blocks:<br><span class="res-loot" style="color:#33333d;margin-top:8px">'+lootHTML(lt)+'</span>',cls:'cele',btns:[{t:'Rip the pack',fn:()=>openPack('std')},{t:'Later',c:'ghost',fn:render}]});
 }
 
 /* ---------- build: my park ---------- */
@@ -2054,43 +2566,6 @@ function vBuild(){
  $$('[data-buy]',v).forEach(x=>x.onclick=()=>{const b=BLK[x.dataset.buy];if(S.coins<b.p)return;S.coins-=b.p;S.inv[b.id]=(S.inv[b.id]||0)+1;TOOL=b.id;SFX.play('coin');save();re()});
 }
 
-/* ---------- cards ---------- */
-function vCards(){
- const own=Object.keys(S.cards).length,pk=S.packs.std,gp=S.packs.gold;
- let h='<div class="pg"><div class="pg-h"><h2>Legends</h2><p>'+own+' of '+CARDS.length+' collected. Every legend struggled first.</p></div>';
- if(pk||gp)h+='<div class="packs">'+(gp?'<button class="packbtn gold" data-k="gold"><span>🏅</span><b>Open a Gold Pack</b><small>'+gp+' waiting. Rare cards or better.</small></button>':'')+(pk?'<button class="packbtn" data-k="std"><span>🃏</span><b>Open a Legend Pack</b><small>'+pk+' waiting</small></button>':'')+'</div>';
- else h+='<div class="hintbox">Win packs from bosses, chests and quests, or buy one in your Locker. Gold Packs come from real-life drills.</div>';
- ['b','f','k','s'].forEach(sp=>{h+='<h3 class="sec">'+SPE[sp]+' '+SPN[sp]+'</h3><div class="grid">'+CARDS.filter(c=>c.s===sp).map(c=>S.cards[c.id]?'<button class="cmini" data-id="'+c.id+'" aria-label="'+c.n+'">'+cardHTML(c)+'</button>':'<div class="cmini lockd"><span>?</span></div>').join('')+'</div>'});
- h+='</div>';const v=$('#view');v.innerHTML=h;
- $$('.packbtn',v).forEach(x=>x.onclick=()=>openPack(x.dataset.k));
- $$('button.cmini',v).forEach(x=>x.onclick=()=>viewCard(x.dataset.id));
-}
-function viewCard(id){
- const c=CARD[id];SFX.play('flip');
- const m=el('<div class="modal"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="cardwrap big" id="vc">'+cardHTML(c)+'</div><div class="hint">Tap the card to flip it.</div><button class="btn ghost" id="vx">Close</button></div></div>');
- document.body.appendChild(m);$('#vc',m).onclick=()=>{$('#vc',m).classList.toggle('flip');SFX.play('flip')};$('#vx',m).onclick=()=>m.remove();
- m.addEventListener('click',e=>{if(e.target===m)m.remove()});
-}
-function openPack(kind){
- if(!S.packs[kind])return render();S.packs[kind]--;const cards=drawPack(kind),res=cards.map(c=>giveCard(c.id));saveNow();
- const m=el('<div class="modal packm"><div class="pk-stage"><div class="pk-title">'+(kind==='gold'?'Gold Pack':'Legend Pack')+'</div><button class="pk '+kind+'" id="pk"><span>LEGENDS</span><small>Tap to rip it open</small></button><div class="pk-cards" id="pkc" hidden></div><div class="hint" id="pkh" hidden>Tap each card.</div><button class="btn go wide" id="pkd" hidden>Collect</button></div></div>');
- document.body.appendChild(m);
- $('#pk',m).onclick=()=>{
-  SFX.play('rip');buzz(30);$('#pk',m).classList.add('rip');
-  setTimeout(()=>{
-   $('#pk',m).remove();const box=$('#pkc',m);box.hidden=false;$('#pkh',m).hidden=false;let left=cards.length;
-   box.innerHTML=cards.map((c,i)=>'<div class="pkc"><div class="cardwrap" data-i="'+i+'">'+cardHTML(c)+'<div class="cback r-'+c.r+'"><span>?</span></div></div><div class="pk-l" id="pkl'+i+'"></div></div>').join('');
-   $$('.cardwrap',box).forEach(w=>w.onclick=()=>{
-    const i=+w.dataset.i,c=cards[i];if(w.classList.contains('shown'))return viewCard(c.id);
-    w.classList.add('shown');SFX.play(c.r==='L'||c.r==='E'?'shine':'flip');if(c.r==='L'){FX.burst(110);buzz([30,40,30])}
-    $('#pkl'+i,m).innerHTML=res[i].isNew?'<b class="new">New!</b>':'Double. +'+res[i].coins+' 💎';
-    if(--left===0){$('#pkd',m).hidden=false;$('#pkh',m).textContent='Tap a card to read its story.'}
-   });
-  },430);
- };
- $('#pkd',m).onclick=()=>{m.remove();const bs=newBadges();saveNow();celebrate(badgeCele(bs),render)};
-}
-
 /* ---------- quests and league ---------- */
 function holdBtn(btn,ms,fn){
  let t0=0,raf=0,held=false;
@@ -2109,14 +2584,14 @@ function vQuests(){
  let h='<div class="pg">'+segHTML()+'<div class="streak"><div class="fl">🔥</div><div><div class="st-n">'+S.streak.n+'-day streak</div><small>Best: '+S.streak.best+'. Streak freezes: '+(S.streak.fr?'🧊'.repeat(S.streak.fr):'none')+'</small></div></div><div class="week">'+days.join('')+'</div>';
  h+='<h3 class="sec">Today\'s quests</h3>'+q.map(x=>'<div class="quest'+(x.done?' done':'')+'"><span>'+QDEF[x.k].e+'</span><div><b>'+QDEF[x.k].t(x.g)+'</b><div class="qb"><i style="width:'+x.p/x.g*100+'%"></i></div></div><em>'+(x.done?'✓':x.p+'/'+x.g)+'</em></div>').join('');
  h+='<button class="btn gold wide" id="chest"'+(all&&!S.day.chest?'':' disabled')+'>'+(S.day.chest?'Chest opened ✓':all?'🎁 Open your quest chest':'🎁 Finish both for a chest')+'</button>';
- h+='<h3 class="sec">Coach\'s homework</h3><div class="hw"><div class="hw-t">Did your real drills today?</div><p>The ones your coach gave you. In real life.</p><div class="hw-dots">'+hw.join('')+'</div><button class="btn clay wide hold" id="hw"'+(S.day.real?' disabled':'')+'><span>'+(S.day.real?'Checked in today ✓':'Hold to check in')+'</span></button><small>'+toGold+' more day'+(toGold>1?'s':'')+' for a Gold Pack. Pros don\'t fake reps.</small></div>';
+ h+='<h3 class="sec">Coach\'s homework</h3><div class="hw"><div class="hw-t">Did your real drills today?</div><p>The ones your coach gave you. In real life.</p><div class="hw-dots">'+hw.join('')+'</div><button class="btn clay wide hold" id="hw"'+(S.day.real?' disabled':'')+'><span>'+(S.day.real?'Checked in today ✓':'Hold to check in')+'</span></button><small>'+toGold+' more day'+(toGold>1?'s':'')+' for a Coach\'s Pack. Pros don\'t fake reps.</small></div>';
  h+='<h3 class="sec">Badges</h3><div class="badges">'+BADGES.map(b=>'<div class="bdg'+(S.badges[b.id]?' on':'')+'"><span>'+b.e+'</span><b>'+b.n+'</b><small>'+b.d+'</small></div>').join('')+'</div></div>';
  const v=$('#view');v.innerHTML=h;segBind(v);
- const ch=$('#chest');if(all&&!S.day.chest)ch.onclick=()=>{const lt=loot(4,1);S.day.chest=true;S.coins+=30;S.packs.std++;saveNow();SFX.play('coin');FX.burst(70);modal({e:'🎁',title:'Quest chest!',body:'+30 💎, a Legend Pack, and blocks:<br><span class="res-loot" style="color:#33333d;margin-top:8px">'+lootHTML(lt)+'</span>',cls:'cele',btns:[{t:'Open the pack',fn:()=>openPack('std')},{t:'Later',c:'ghost',fn:render}]})};
+ const ch=$('#chest');if(all&&!S.day.chest)ch.onclick=()=>{const lt=loot(4,1);S.day.chest=true;S.coins+=30;S.packs.std++;saveNow();SFX.play('coin');FX.burst(70);modal({e:'🎁',title:'Quest chest!',body:'+30 💎, a Rookie Pack, and blocks:<br><span class="res-loot" style="color:#33333d;margin-top:8px">'+lootHTML(lt)+'</span>',cls:'cele',btns:[{t:'Rip the pack',fn:()=>openPack('std')},{t:'Later',c:'ghost',fn:render}]})};
  const hb=$('#hw');if(!S.day.real)holdBtn(hb,1300,()=>{
   rollDay();S.day.real=true;S.st.real++;S.st.realLog.push(today());if(S.st.realLog.length>150)S.st.realLog.shift();
   const lt=loot(5,1),ax=addXP(30),up=markActive(),cele=[{e:'📋',title:'Real reps logged!',body:'+30 XP and blocks: <span class="res-loot" style="color:#33333d;display:inline-flex">'+lootHTML(lt)+'</span><br>That work shows up on game day.',sfx:'win',burst:60}];
-  if(S.st.real%3===0){S.packs.gold++;cele.push({e:'🏅',title:'Gold Pack earned!',body:'Three days of real drills. Open it in Cards.',sfx:'shine',burst:80})}
+  if(S.st.real%3===0){S.packs.gold++;cele.push({e:'🏅',title:'Coach\'s Pack earned!',body:'Three days of real drills. Three slabs, and one is Gold or better. Rip it in Cards.',sfx:'shine',burst:80})}
   if(up)cele.push({e:'🔥',title:S.streak.n+'-day streak!',body:'Real work counts toward your streak too.',sfx:'combo'});
   if(ax.lvl)cele.push({e:'⭐',title:'Level '+ax.lvl+'!',body:'You are now a <b>'+titleOf(ax.lvl)+'</b>. +20 💎',sfx:'level'});
   cele.push.apply(cele,badgeCele(newBadges()));saveNow();celebrate(cele,render);
@@ -2149,8 +2624,8 @@ function vMe(){
  h+='<h3 class="sec">Trophy case</h3><div class="troph">'+BOSSORDER.map(id=>'<div class="'+(S.bossWon[id]?'on':'')+'"><span>'+(S.bossWon[id]?BOSSES[id].e:'❔')+'</span><small>'+(S.bossWon[id]?BOSSES[id].n:'Not yet')+'</small></div>').join('')+'</div>';
  h+='<h3 class="sec">My jersey</h3><div class="fld"><label for="nm">Name</label><input id="nm" maxlength="10" value="'+esc(S.name)+'" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="fld"><label for="nn">Number</label><input id="nn" inputmode="numeric" maxlength="2" value="'+esc(S.num)+'"></div><div class="fld"><label>Color</label><div class="sw">'+sw('colA')+'</div></div><div class="fld"><label>Trim</label><div class="sw">'+sw('colB')+'</div></div>';
  h+='<div class="fld"><label>Style</label><div class="chips">'+styles.map(s=>'<button class="chipb'+(S.jersey===s[0]?' on':'')+'" data-j="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div><div class="fld"><label>Sport</label><div class="chips">'+['b','f','k','s'].map(s=>'<button class="chipb'+(S.sport===s?' on':'')+'" data-sp="'+s+'">'+SPE[s]+' '+SPN[s]+'</button>').join('')+'</div></div><div class="fld"><label>Party</label><div class="chips">'+fxs.map(s=>'<button class="chipb'+(S.fx===s[0]?' on':'')+'" data-fx="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div>';
- h+='<h3 class="sec">Shop. You have 💎'+S.coins+'</h3>'+SHOP.filter(s=>s.id==='pack'||s.id==='freeze'||!own(s.id)).map(s=>{const full=s.id==='freeze'&&S.streak.fr>=2;return'<div class="si"><span>'+s.e+'</span><div><b>'+s.n+'</b><small>'+(full?'You have 2. That is the max.':s.d)+'</small></div><button class="btn gold" data-buy="'+s.id+'"'+(S.coins<s.p||full?' disabled':'')+'>💎 '+s.p+'</button></div>'}).join('');
- h+='<h3 class="sec">Settings</h3><button class="tog'+(S.set.snd?' on':'')+'" data-set="snd"><span>🔊 Sound</span><i></i></button><button class="tog'+(S.set.say?' on':'')+'" data-set="say"><span>🗣️ Read questions out loud</span><i></i></button></div>';
+ h+='<h3 class="sec">Shop. You have 💎'+S.coins+'</h3>'+SHOP.filter(s=>s.id==='freeze'||!own(s.id)).map(s=>{const full=s.id==='freeze'&&S.streak.fr>=2;return'<div class="si"><span>'+s.e+'</span><div><b>'+s.n+'</b><small>'+(full?'You have 2. That is the max.':s.d)+'</small></div><button class="btn gold" data-buy="'+s.id+'"'+(S.coins<s.p||full?' disabled':'')+'>💎 '+s.p+'</button></div>'}).join('');
+ h+='<p class="note" style="text-align:left">Card packs are in the Cards tab now.</p><h3 class="sec">Settings</h3><button class="tog'+(S.set.snd?' on':'')+'" data-set="snd"><span>🔊 Sound</span><i></i></button><button class="tog'+(S.set.say?' on':'')+'" data-set="say"><span>🗣️ Read questions out loud</span><i></i></button></div>';
  const v=$('#view');v.innerHTML=h;
  const rj=()=>{$('#mej').innerHTML=jerseySVG();save()};
  $('#nm').oninput=e=>{S.name=e.target.value.replace(/[^A-Za-z0-9 .'-]/g,'').toUpperCase().slice(0,10);rj()};
@@ -2163,7 +2638,6 @@ function vMe(){
  $$('[data-set]',v).forEach(x=>x.onclick=()=>{const k=x.dataset.set;S.set[k]=!S.set[k];if(k==='say'&&S.set.say)say('Okay. I will read to you.');SFX.play('tap');re()});
  $$('[data-buy]',v).forEach(x=>x.onclick=()=>{
   const s=SHOP.find(z=>z.id===x.dataset.buy);if(!s||S.coins<s.p)return;S.coins-=s.p;SFX.play('coin');
-  if(s.id==='pack'){S.packs.std++;saveNow();return openPack('std')}
   if(s.id==='freeze'){S.streak.fr=Math.min(2,S.streak.fr+1);toast('🧊 Streak Freeze ready.')}
   else{S.own[s.id]=1;if(s.id.indexOf('j:')===0)S.jersey=s.id.slice(2);else{S.fx=s.id.slice(3);FX.burst(60)}toast(s.e+' '+s.n+' is yours.')}
   re();
@@ -2202,7 +2676,10 @@ function afterOpen(){
  if(S.streak.lost){list.push({e:'💪',title:'Welcome back',body:'You missed a day and your '+S.streak.lost+'-day streak reset. So what? Pros miss days too. What matters is the comeback.<br><br><b>Comeback bonus: double XP on your next game.</b>',sfx:'ok',btn:'Start a new one'});S.streak.lost=0}
  if(S.streak.froze){list.push({e:'🧊',title:'Streak saved',body:'A Streak Freeze covered the day you missed. Your '+S.streak.n+'-day streak is safe.',sfx:'ok'});S.streak.froze=0}
  if(S.lg.res){const r=S.lg.res;list.push(r.up?{e:'📈',title:'Called up!',body:'You finished #'+r.rank+' in '+TIERS[r.tier]+'. Welcome to <b>'+TIERS[r.tier+1]+'</b>. +100 💎',sfx:'level',burst:120}:{e:'🤝',title:'Season over',body:'You finished #'+r.rank+' in '+TIERS[r.tier]+'. The '+esc(r.champ)+' took it. Tip your cap. New week, new shot.',sfx:'ok',btn:'Good game'});S.lg.res=null}
- if(list.length){save();celebrate(list,render)}
+ mkTick().forEach(x=>list.push(x));
+ let shop=false;
+ if(S.nw<1){S.nw=1;if(!S.me&&S.st.lessons>0){shop=true;list.push({e:'🃏',title:'New: the Card Shop',body:'Rip packs. Collect graded slabs of the legends. Sell, trade and bid.<br><br>Your first rip is free.',sfx:'level',burst:80,btn:'Show me'})}}
+ if(list.length){save();celebrate(list,()=>{if(shop){TAB='cards';CSUB='rip'}render()})}
 }
 
 /* ---------- grown-ups page (athlete-path.netlify.app/#parents) ---------- */
@@ -2211,11 +2688,12 @@ function vParents(){
  for(let i=13;i>=0;i--){const d=dstr(now()-i*864e5);days.push('<i class="'+(st.realLog.includes(d)?'on':'')+'" title="'+d+'"></i>')}
  const cons=Object.keys(CON).filter(c=>S.con[c]).map(c=>'<div class="pbar"><span>'+CON[c].e+' '+CON[c].n+'</span><div><i style="width:'+S.con[c].s*20+'%"></i></div><small>'+Math.round(100*S.con[c].r/Math.max(1,S.con[c].n))+'%</small></div>').join('')||'<p>No games played yet.</p>';
  const p=el('<div class="par"><div class="par-in"><h1>Athlete Path: for grown-ups</h1><p>This page is not linked anywhere in the game. Nothing here leaves this device.</p>'+
- '<h2>How it is going</h2><div class="pgrid">'+[[S.act.length,'Days played'],[S.streak.n,'Current streak'],[st.lessons,'Lessons finished'],[mins+' min','Time in the game'],[acc+'%','Answers right'],[bb+'%','Bounce-back rate'],[st.flush,'Bad plays flushed'],[st.breath,'Reset breaths'],[st.boss,'Bosses beaten'],[st.real,'Real drill days']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>'+
+ '<h2>How it is going</h2><div class="pgrid">'+[[S.act.length,'Days played'],[S.streak.n,'Current streak'],[st.lessons,'Lessons finished'],[mins+' min','Time in the game'],[acc+'%','Answers right'],[bb+'%','Bounce-back rate'],[st.flush,'Bad plays flushed'],[st.breath,'Reset breaths'],[st.boss,'Bosses beaten'],[st.real,'Real drill days'],[st.rips,'Packs ripped'],[Object.keys(S.read).length,'Card stories read']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>'+
  '<p style="margin-top:10px"><b>Bounce-back rate</b> is how often a miss is followed by a right answer. It is the number this game is built to raise.</p>'+
- '<h2>Real drills, last 14 days</h2><div class="hw-dots">'+days.join('')+'</div><p>The “Coach\'s homework” check-in on the Quests tab is honor-system. Each check-in pays XP and building blocks, and every third one earns a Gold Pack, the best cards in the game.</p>'+
+ '<h2>Real drills, last 14 days</h2><div class="hw-dots">'+days.join('')+'</div><p>The “Coach\'s homework” check-in on the Quests tab is honor-system. Each check-in pays XP and building blocks, and every third one earns a Coach\'s Pack: three slabs, one of them Gold or better. It cannot be bought with gems.</p>'+
  '<h2>Skills so far</h2>'+cons+
  '<h2>How the game teaches</h2><ul><li>Every miss is followed by a flush and a “bounce back” chance. A comeback pays the same as never missing.</li><li>In the sports games, a failed play leads to “What\'s your response?” The pro response earns gems, a calmer and easier next try, and a second chance.</li><li>Holding the blue button to breathe makes the target bigger. He feels that calm works before anyone tells him.</li></ul>'+
+ '<h2>The Card Shop</h2><p>Packs cost gems, and gems only come from playing. There is no real money anywhere in the game.</p><ul><li>Every slab has a legend\'s struggle and comeback on the back. Reading a new one pays a small bonus.</li><li>His own rookie card is a 1 of 1 that cannot be sold. Its back shows his misses and his comebacks, in the same words as the legends\' cards.</li><li>Selling: a quick sell pays less now, a listing pays more later. Waiting is rewarded.</li><li>Auctions: when the price climbs past what a slab is worth and he lets it go, the game calls that the pro move.</li><li>Trades show both values first, and a lopsided one asks him to check the deal.</li><li>The odds are posted on every pack. The pull is luck; how many packs he earns is up to him.</li></ul>'+
  '<h2>The words the game teaches</h2><p>They work best when the same words show up in real life, said calmly and briefly.</p><ul><li><b>“Flush it.”</b> After any mistake.</li><li><b>“Next play.” / “Next pitch.”</b> The only one that matters.</li><li><b>“What\'s your response?”</b> The question the game asks after every failed play.</li><li><b>“Not yet.”</b> The answer to “I can\'t.”</li><li><b>“Breathe. Target. Throw.”</b> The reset.</li><li><b>“Control what you can.”</b> For umps, bad hops and lag.</li><li><b>“I got you.”</b> What teammates say after an error.</li><li><b>“GG.”</b> Win or lose.</li></ul>'+
  '<h2>What tends to help</h2><ul><li>Praise the work, not the talent: “Your drills are paying off” lands better than “You\'re a natural.”</li><li>Right after a game, “I love watching you play” is enough. Coaching can wait.</li><li>When he says “I stink,” skip the argument. Try: “Tough one. What would you tell a teammate?”</li><li>Let him see you flush one of your own mistakes.</li><li>The villains in the game are the voices: The Meltdown, Doubt, The Blamer, The Heckler. “Sounds like The Heckler talking” separates him from the thought.</li></ul>'+
  '<h2>Settings</h2><p>Daily training goal</p><select id="pg"><option value="50">50 XP (about one lesson)</option><option value="100">100 XP (about two lessons)</option><option value="150">150 XP (about three lessons)</option></select>'+
