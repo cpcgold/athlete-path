@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athlete Path</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f172a;color:white;margin:0;padding:20px;text-align:center}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin:10px auto;max-width:400px}
+button{background:#22c55e;color:white;border:none;padding:14px 20px;margin:6px;border-radius:12px;font-size:16px;width:80%;cursor:pointer}
+button:hover{background:#16a34a}
+.progress{background:#334155;height:8px;border-radius:4px;margin:10px 0}
+.bar{background:#22c55e;height:100%;border-radius:4px;width:0%}
+h1{font-size:28px;margin:10px 0}
+.scenario{font-size:18px;margin:15px 0}
+.feedback{font-size:16px;color:#86efac;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>🏈 Athlete Path</h1>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="card">
+<div class="scenario" id="scenario">You miss a big pitch.</div>
+<div id="choices">
+<button onclick="choose(1)">Next pitch</button>
+<button onclick="choose(0)">I'm done</button>
+</div>
+<div class="feedback" id="feedback"></div>
+</div>
+<script>
+const lessons = [
+{ s: "You miss a big pitch.", opts: ["Next pitch ⚾️", "I suck"], good: 0, fb: "Pros focus on the next one." },
+{ s: "Coach gives you drills.", opts: ["Do the drills", "Skip them"], good: 0, fb: "Homework makes you better." },
+{ s: "You lose in Madden.", opts: ["Play again", "Rage quit"], good: 0, fb: "Next game, new chance." },
+{ s: "Teammate drops a ball.", opts: ["You got this", "Why did you do that"], good: 0, fb: "Good teammates lift each other." },
+{ s: "You strike out.", opts: ["Next at-bat", "I'm bad"], good: 0, fb: "Every pro strikes out." }
+];
+let i = 0, xp = 0;
+function show() {
+  if (i >= lessons.length) {
+    document.getElementById('scenario').innerText = "Training complete! You're building grit.";
+    document.getElementById('choices').innerHTML = "";
+    document.getElementById('bar').style.width = "100%";
+    return;
+  }
+  const l = lessons[i];
+  document.getElementById('scenario').innerText = l.s;
+  document.getElementById('choices').innerHTML = l.opts.map((o,idx) => `<button onclick="choose(${idx})">${o}</button>`).join('');
+  document.getElementById('feedback').innerText = "";
+  document.getElementById('bar').style.width = (i / lessons.length * 100) + "%";
+}
+function choose(idx) {
+  const l = lessons[i];
+  document.getElementById('feedback').innerText = l.fb;
+  if (idx === l.good) xp += 10;
+  setTimeout(() => { i++; show(); }, 1200);
+}
+show();
+</script>
+</body>
+</html>
