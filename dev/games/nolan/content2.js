@@ -209,3 +209,6 @@ const BLANKS=[
 ["Hard doesn't mean I'm bad. Hard means I'm ___.","GROWING","DONE","DOOMED","Hard is where better happens.","YET"],
 ["One bad pitch? Win the ___ one.","NEXT","LAST","EASY","The next pitch is the only one you control.","NEXT"]
 ];
+
+/* which sort game and which match game a skill leans toward */
+const SORTMAP={CONTROL:'ctrl',VOICE:'voice',REPS:'reps',YET:'reps',COACH:'reps'},MATCHVOICE=['VOICE','YET'];

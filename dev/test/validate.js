@@ -1,14 +1,15 @@
 const fs=require('fs'),vm=require('vm');
-const src=['content1.js','content2.js','content3.js','core.js','engine.js','ui_play.js','cards.js','ui_main.js'].map(f=>fs.readFileSync(require('path').join(__dirname,'..','src',f),'utf8')).join('\n').replace(/\ninit\(\);\s*$/,'\n');
+const NAME=process.argv[2]||'nolan',path=require('path');
+const src=['config.js','content1.js','content2.js','content3.js'].map(f=>fs.readFileSync(path.join(__dirname,'..','games',NAME,f),'utf8')).concat(['core.js','engine.js','ui_play.js','cards.js','ui_main.js'].map(f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8'))).join('\n').replace(/\ninit\(\);\s*$/,'\n');
 const ctx={console,Math,Date,JSON,setTimeout,clearTimeout,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},document:{querySelector:()=>null,querySelectorAll:()=>[]},window:{},navigator:{},performance:{now:()=>0}};
 vm.createContext(ctx);
-vm.runInContext(src+`;this.X={SEEDS,RAW,TALK,HECK,GOODACT,SELFOK,IQ,TF,SORTS,PAIRS,BUILDS,BLANKS,CARDS,CARD,BOSSES,TIPS,PATH,MIX,CON,QDEF,BADGES,SHOP,TEAMS,BOSSORDER,ENDSLOTS,BLOCKS,BLK,LOOTC,LOOTR,loot,lootHTML,GAME,buildLesson,buildLegend,drawItem,mkCx,allUnits,allNodes,seasonUnit,unlockedCons,pullSlab,ripPack,mkRoll,mkTick,listSlab,tradeOffers,aucLot,slabIn,val,worth,sellFor,hitTier,isHit,PACKS,PAR,GRADE,RAR,cardFix,addSlab,dropSlab,giveCard,slabHTML,meSlabHTML,oddsHTML,packArt,hotSport,owns,meTier,setClock:v=>{clockOff=v},lgTable,rollWeek,rollDay,makeQuests,levelOf,levelAt,getS:()=>S,setS:v=>{S=v},DEF,jerseySVG,newBadges};`,ctx);
+vm.runInContext(src+`;this.X={CFG,SORTMAP,MATCHVOICE,SPE,SPN,TMGOOD,TMBAD,TMBAD2,SEEDS,RAW,TALK,HECK,GOODACT,SELFOK,IQ,TF,SORTS,PAIRS,BUILDS,BLANKS,CARDS,CARD,BOSSES,TIPS,PATH,MIX,CON,QDEF,BADGES,SHOP,TEAMS,BOSSORDER,ENDSLOTS,BLOCKS,BLK,LOOTC,LOOTR,loot,lootHTML,GAME,buildLesson,buildLegend,drawItem,mkCx,allUnits,allNodes,seasonUnit,unlockedCons,pullSlab,ripPack,mkRoll,mkTick,listSlab,tradeOffers,aucLot,slabIn,val,worth,sellFor,hitTier,isHit,PACKS,PAR,GRADE,RAR,cardFix,addSlab,dropSlab,giveCard,slabHTML,meSlabHTML,oddsHTML,packArt,hotSport,owns,meTier,setClock:v=>{clockOff=v},lgTable,rollWeek,rollDay,makeQuests,levelOf,levelAt,getS:()=>S,setS:v=>{S=v},DEF,jerseySVG,newBadges};`,ctx);
 const X=ctx.X;let errs=0;const E=(...a)=>{errs++;console.log('ERR',...a)};const W=(...a)=>console.log('warn',...a);
 // seeds
 let maxQ=0,maxO=0;
 X.SEEDS.forEach(s=>{
  if(!X.CON[s.c])E('seed concept',s.id);
- if(!'bfksgl'.includes(s.s))E('seed sport',s.id);
+ if(!X.CFG.sports.concat(['g','l']).includes(s.s))E('seed sport',s.id,s.s);if(!X.SPE[s.s])E('seed sport emoji',s.id);
  if(s.q.length>58)W('long q',s.id,s.q.length,s.q);
  [s.a,...s.w].forEach(o=>{if(o.length>42)W('long opt',s.id,o.length,o)});
  if(s.y.length>52)W('long why',s.id,s.y.length,s.y);
@@ -72,7 +73,7 @@ console.log('seeds',X.SEEDS.length,'iq',X.IQ.length,'tf',X.TF.length,'builds',X.
 console.log('distinct question ids generated:',seen.size,'| items checked:',total,'| nodes:',X.PATH.reduce((a,u)=>a+u.n.length,0),'| maxQ',maxQ,'maxOpt',maxO);
 console.log(errs?('FAILED '+errs):'ALL CHECKS PASSED');
 // blocks + loot
-{const S=X.DEF();X.setS(S);let bad=0;X.LOOTC.concat(X.LOOTR).forEach(k=>{if(!X.BLK[k])bad++});if(bad)console.log('ERR loot ids',bad);const lt=X.loot(5,1);if(!X.lootHTML(lt).includes('bk'))console.log('ERR lootHTML');if(Object.values(S.inv).reduce((a,b)=>a+b,0)!==6)console.log('ERR loot count');['b','f','k','s'].forEach(s=>{if(!X.GAME[s]||X.GAME[s].pro.length<2||X.GAME[s].bad.length<3)console.log('ERR game',s)});console.log('blocks',X.BLOCKS.length,'ok')}
+{const S=X.DEF();X.setS(S);let bad=0;X.LOOTC.concat(X.LOOTR).forEach(k=>{if(!X.BLK[k])bad++});if(bad)console.log('ERR loot ids',bad);const lt=X.loot(5,1);if(!X.lootHTML(lt).includes('bk'))console.log('ERR lootHTML');if(Object.values(S.inv).reduce((a,b)=>a+b,0)!==6)console.log('ERR loot count');X.CFG.sports.forEach(s=>{const g=X.GAME[s];if(!g||g.pro.length<2||g.bad.length<3||!X.SPE[s]||!X.SPN[s]||!['count','drive','shots'].includes(g.kind)||(g.kind==='count'&&(typeof g.hit!=='function'||!g.lm))||(g.kind==='shots'&&(!g.bull||!g.hit||(!g.corners&&!g.miss)))||(g.kind!=='drive'&&!g.tg))console.log('ERR game',s)});console.log('blocks',X.BLOCKS.length,'ok')}
 
 // ---------- card shop ----------
 {
@@ -80,7 +81,7 @@ console.log(errs?('FAILED '+errs):'ALL CHECKS PASSED');
  // odds tables add up
  Object.entries(X.PACKS).forEach(([k,P])=>{const r=Object.values(P.rar).reduce((a,b)=>a+b,0),pp=P.par.reduce((a,b)=>a+b,0),g=P.gr.reduce((a,b)=>a+b,0);if(Math.abs(r-100)>.01||Math.abs(pp-100)>.01||Math.abs(g-100)>.01)EE('odds sum',k,r,pp,g);if(!X.oddsHTML(k).includes('odds'))EE('oddsHTML',k);if(!X.packArt(k).includes('pack '+k))EE('packArt',k)});
  // values rise with rarity, finish and grade
- const ids={C:'piazza',R:'jeter',E:'ruth',L:'ryan'};
+ const ids={};X.CARDS.forEach(c=>{if(!ids[c.r])ids[c.r]=c.id;if(!X.CFG.sets.includes(c.s))EE('card set',c.id,c.s)});X.CFG.sets.forEach(sp=>{const n=X.CARDS.filter(c=>c.s===sp).length;if(n<8)EE('small set',sp,n);if(!X.SPE[sp]||!X.SPN[sp])EE('set name',sp)});['C','R','E','L'].forEach(r=>{if(X.CARDS.filter(c=>c.r===r).length<4)EE('few cards of rarity',r)});
  ['C','R','E','L'].forEach((r,i,a)=>{for(let p=0;p<5;p++)for(let g=7;g<=10;g++){const v=X.val([ids[r],p,g]);if(g>7&&v<=X.val([ids[r],p,g-1]))EE('grade order',r,p,g);if(p>0&&v<=X.val([ids[r],p-1,g]))EE('finish order',r,p,g);if(i>0&&v<=X.val([ids[a[i-1]],p,g]))EE('rarity order',r,p,g)}});
  // money check: what a pack pays back, on average
  const N=40000;
@@ -93,7 +94,7 @@ console.log(errs?('FAILED '+errs):'ALL CHECKS PASSED');
   if(S.st.rips!==N)EE('rip count');
  });
  // a 1 of 1 really is one of one
- {const S=X.DEF();X.setS(S);X.addSlab(['ryan',4,10,1]);for(let i=0;i<4000;i++){S.packs.star=1;const r=X.ripPack('star');r.forEach(x=>{if(x.s[0]==='ryan'&&x.s[1]===4)EE('second 1/1')})}}
+ {const S=X.DEF();X.setS(S);X.addSlab([ids.L,4,10,1]);for(let i=0;i<4000;i++){S.packs.star=1;const r=X.ripPack('star');r.forEach(x=>{if(x.s[0]===ids.L&&x.s[1]===4)EE('second 1/1')})}}
  // market: listings, sales, trades, auctions
  for(let rep=0;rep<60;rep++){
   const S=X.DEF();S.me=1;S.coins=[0,10,40,150,900,6000][rep%6];X.setS(S);X.setClock(rep*864e5*3);
@@ -111,7 +112,31 @@ console.log(errs?('FAILED '+errs):'ALL CHECKS PASSED');
  }
  X.setClock(0);
  // old save: one count per legend becomes one slab each
- {const S=X.DEF();S.cards={ryan:2,kobe:1,nobody:1};X.setS(S);X.cardFix();if(S.slabs.length!==2||S.cv!==1||!X.owns('ryan'))EE('migration');X.cardFix();if(S.slabs.length!==2)EE('migration twice')}
+ {const S=X.DEF();S.cards={[ids.L]:2,[ids.C]:1,nobody:1};X.setS(S);X.cardFix();if(S.slabs.length!==2||S.cv!==1||!X.owns(ids.L))EE('migration');X.cardFix();if(S.slabs.length!==2)EE('migration twice')}
  {const S=X.DEF();S.name='NOLAN';S.xp=700;X.setS(S);if(!X.meSlabHTML().includes('NOLAN')||X.meTier()!==1)EE('me card',X.meTier())}
  console.log(e2?('CARD SHOP FAILED '+e2):'card shop checks passed');
+}
+
+// ---------- game config ----------
+{
+ let e3=0;const EE=(...a)=>{e3++;console.log('ERR',...a)};const C=X.CFG;
+ ['key','title','logoHTML','logo','tag','start','coachIntro','tmWhy','arcadeUn','parTitle','parHTML','finalBoss','leaveE'].forEach(k=>{if(!C[k])EE('cfg',k)});
+ ['btn','e','sfx','tryCard','tryP','stat','pstat','card','secret'].forEach(k=>{if(!C.fl[k])EE('cfg.fl',k)});
+ ['n','e','how','go','lock','quitT','quitB','keep','over','stat','erased','unT','unB'].forEach(k=>{if(!C.end[k])EE('cfg.end',k)});
+ ['t','s','e','more','hof'].forEach(k=>{if(!C.season[k])EE('cfg.season',k)});
+ ['own','mine','sub','first','kit'].forEach(k=>{if(!C.park[k])EE('cfg.park',k)});
+ ['h','q','p','fake','stat','logged','logB','streak','pack','rip','card','ph','pp'].forEach(k=>{if(!C.hw[k])EE('cfg.hw',k)});
+ Object.keys(C.park.kit).forEach(k=>{if(!X.BLK[k])EE('kit block',k)});
+ if(!X.BOSSES[C.finalBoss])EE('final boss');if(X.BOSSORDER[X.BOSSORDER.length-1]!==C.finalBoss)EE('final boss is not last');
+ X.BOSSORDER.forEach(b=>{if(!X.BOSSES[b])EE('boss order',b)});
+ Object.values(X.SORTMAP).forEach(k=>{if(!X.SORTS[k])EE('sortmap',k)});X.MATCHVOICE.forEach(c=>{if(!X.CON[c])EE('matchvoice',c)});
+ ['voice','move','terms'].forEach(k=>{if(!X.PAIRS[k]||X.PAIRS[k].p.length<6)EE('pairs',k)});['ctrl','pro'].forEach(k=>{if(!X.SORTS[k])EE('sorts',k)});
+ Object.values(X.SORTS).forEach(T=>{if(!X.CON[T.c]||T.a.length<6||T.b.length<6)EE('sort theme',T.t)});
+ const ids=X.PATH.flatMap(u=>u.n.map(n=>n.id));['u1-0','u1-1','u1-2'].forEach(id=>{if(!ids.includes(id))EE('path id',id)});
+ if(X.PATH[0].n[2].k!=='C'||!X.PATH[0].n[2].tut)EE('u1-2 must be the tutorial sports game');
+ X.PATH.forEach(u=>u.n.forEach(n=>{if(n.k==='C'&&!X.GAME[n.sp])EE('path game sport',n.id,n.sp);if(n.sp&&!X.CFG.sports.includes(n.sp))EE('path sport',n.id,n.sp)}));
+ Object.keys(X.TALK).concat(Object.keys(X.HECK)).forEach(c=>{if(!X.CON[c])EE('talk/heck concept',c)});
+ X.BADGES.forEach(b=>{try{b.f(X.DEF())}catch(e){EE('badge',b.id,e.message)}});
+ Object.keys(X.QDEF).forEach(k=>{try{X.QDEF[k].t(2)}catch(e){EE('quest',k)}});
+ console.log(e3?('CONFIG FAILED '+e3):'config checks passed ('+NAME+')');
 }

@@ -16,8 +16,8 @@ const weekId=()=>dstr(weekStart().getTime());
 const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- save data (stays on this device only) ---------- */
-const KEY='athletePath.v2';
-const DEF=()=>({v:2,born:now(),on:false,name:'',num:7,colA:'#1c7ed6',colB:'#ffd43b',jersey:'solid',fx:'confetti',sport:'b',
+const KEY=CFG.key;
+const DEF=()=>({v:2,born:now(),on:false,name:'',num:7,colA:'#1c7ed6',colB:'#ffd43b',jersey:'solid',fx:'confetti',sport:CFG.sports[0],
  xp:0,coins:0,hearts:5,
  streak:{n:0,best:0,last:'',fr:1,cb:false,lost:0,froze:0},
  day:{d:'',xp:0,goal:false,chest:false,real:false,gg:false,q:[]},
@@ -32,7 +32,7 @@ let S=DEF(),VET=0;
 function load(){
  try{const r=localStorage.getItem(KEY);
   if(r){const o=JSON.parse(r),d=DEF();for(const k in d){if(o[k]===undefined||o[k]===null)continue;if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.assign(d[k],o[k]);else d[k]=o[k]}S=d}
-  else{S=DEF();const old=parseInt(localStorage.getItem('xp')||'0',10);if(old>0){VET=Math.min(400,old);S.xp=VET}}
+  else{S=DEF();const old=CFG.legacy?parseInt(localStorage.getItem('xp')||'0',10):0;if(old>0){VET=Math.min(400,old);S.xp=VET}}
  }catch(e){S=DEF()}
  cardFix();
 }
@@ -141,6 +141,7 @@ const SFX=(()=>{
   in:t=>{tone(196,t,2.6,'sine',.05,294)},
   out:t=>{tone(294,t,2.4,'sine',.05,165)},
   boss:t=>{tone(98,t,.5,'sawtooth',.14,62);tone(147,t+.12,.5,'sawtooth',.1,92)},
+  own:t=>{tone(392,t,.09,'triangle',.2);tone(587,t+.09,.2,'triangle',.22);noise(t+.02,.18,.06,'highpass',4200)},
   cnt:t=>tone(1500,t,.03,'square',.035),
   slam:t=>{tone(110,t,.22,'square',.22,45);noise(t,.18,.3,'lowpass',700)},
   gavel:t=>{noise(t,.07,.4,'lowpass',1100);tone(210,t,.1,'square',.18,120);noise(t+.16,.07,.4,'lowpass',1100);tone(210,t+.16,.12,'square',.18,110)}

@@ -17,8 +17,8 @@ const HITBAN=['','NICE PULL!','HIT!','MONSTER HIT!','GRAIL!!!'];
 const MENEXT=[[3,'Iron'],[5,'Gold'],[8,'Diamond'],[12,'Obsidian']];
 
 /* ---------- slabs: [legend id, finish 0-4, grade 7-10, serial number, my id, showcased] ---------- */
-let HOT={d:'',s:'b'};
-const hotSport=()=>{const t=today();if(HOT.d!==t)HOT={d:t,s:'bfks'[Math.floor(seeded(dnum(t)*7+11)()*4)]};return HOT.s};
+let HOT={d:'',s:''};
+const hotSport=()=>{const t=today();if(HOT.d!==t)HOT={d:t,s:CFG.sets[Math.floor(seeded(dnum(t)*7+11)()*CFG.sets.length)]};return HOT.s};
 const val=s=>Math.max(1,Math.round(BASEV[CARD[s[0]].r]*PAR[s[1]].m*GRADE[s[2]][1]));
 const worth=s=>Math.round(val(s)*(CARD[s[0]].s===hotSport()?1.25:1));
 const sellFor=s=>Math.max(1,Math.floor(worth(s)*.5));
@@ -127,7 +127,7 @@ function slabHTML(s,o){
 function meSlabHTML(mini,cover){
  const lv=levelOf(S.xp),t=meTier(),nm=esc(S.name||'ROOKIE'),st=S.st;
  return'<div class="slab me p'+t+' g10"><div class="sl-lab"><div class="sl-gr"><b>'+lv+'</b><small>LEVEL</small></div><div class="sl-in"><b>'+nm+'</b><small>Rookie Card 1/1</small></div><div class="sl-cg"><span>🐐</span><small>CG</small></div></div><div class="sl-win"><div class="card r-L sp-'+S.sport+' par'+t+'"><div class="cf"><div class="c-top"><span>'+titleOf(lv)+'</span><span>'+SPE[S.sport]+'</span></div><div class="c-jer">'+jerseySVG()+'<i class="c-ser">1/1</i></div><div class="c-name">'+nm+'</div><div class="c-tag">'+PAR[t].n+' Rookie Card</div></div>'+
- (mini?'':'<div class="cb"><div class="c-h">The struggle</div><p>'+(st.wrong?'Missed '+st.wrong+' play'+(st.wrong===1?'':'s')+'. Every legend missed more.':'Rookie season. Misses are coming. So what?')+'</p><div class="c-h">The comeback</div><p>'+st.cb+' comeback'+(st.cb===1?'':'s')+'. '+st.flush+' bad plays flushed. '+st.real+' real drill day'+(st.real===1?'':'s')+'.</p><div class="c-sec">Flush it. Next play.</div></div>')+'</div>'+(cover?'<div class="scov"><span>?</span></div>':'')+'</div></div>';
+ (mini?'':'<div class="cb"><div class="c-h">The struggle</div><p>'+(st.wrong?'Missed '+st.wrong+' play'+(st.wrong===1?'':'s')+'. Every legend missed more.':'Rookie season. Misses are coming. So what?')+'</p><div class="c-h">The comeback</div><p>'+st.cb+' comeback'+(st.cb===1?'':'s')+'. '+CFG.fl.card(st.flush)+' '+CFG.hw.card(st.real)+'</p><div class="c-sec">'+CFG.fl.secret+'</div></div>')+'</div>'+(cover?'<div class="scov"><span>?</span></div>':'')+'</div></div>';
 }
 function packArt(kind,live){
  const me=kind==='me';
@@ -355,18 +355,18 @@ function vRip(v){
  h+='<div class="chase'+(hot?' hot':'')+'"><span>🔥</span><div><b>'+(hot?'Hot pack! Next rip is Gold or better.':'Hot meter')+'</b><div class="qb"><i style="width:'+clamp(S.chase/HOTAT,0,1)*100+'%"></i></div>'+(hot?'':'<small>Every rip fills it. Bigger packs fill it faster.</small>')+'</div></div>';
  if(mine.length)h+='<h3 class="sec">Your packs</h3>'+mine.map(k=>'<div class="si"><span class="pth '+k+'"></span><div><b>'+PACKS[k].n+' x'+S.packs[k]+'</b><small>'+PACKS[k].d+'</small></div><button class="btn go" data-rip="'+k+'">Rip</button></div>').join('');
  h+='<h3 class="sec">Pack shop. You have 💎'+S.coins+'</h3>'+PKORDER.map(k=>{const P=PACKS[k];return'<div class="si"><span class="pth '+k+'"></span><div><b>'+P.n+'</b><small>'+P.d+' <button class="lnk" data-odds="'+k+'">Odds</button></small></div><button class="btn gold" data-buyp="'+k+'"'+(S.coins<P.p?' disabled':'')+'>💎 '+P.p+'</button></div>'}).join('');
- h+='<h3 class="sec">Coach\'s Pack</h3><div class="hintbox cpk"><span class="pth gold"></span><div><b>3 slabs. One is Gold or better.</b><p>You can\'t buy it. Earn it with real drills: '+need+' more day'+(need>1?'s':'')+'. <button class="lnk" data-odds="gold">Odds</button></p><div class="hw-dots">'+[0,1,2].map(i=>'<i class="'+(i<S.st.real%3?'on':'')+'"></i>').join('')+'</div></div></div></div>';
+ h+='<h3 class="sec">Coach\'s Pack</h3><div class="hintbox cpk"><span class="pth gold"></span><div><b>3 slabs. One is Gold or better.</b><p>You can\'t buy it. '+CFG.hw.rip+need+' more day'+(need>1?'s':'')+'. <button class="lnk" data-odds="gold">Odds</button></p><div class="hw-dots">'+[0,1,2].map(i=>'<i class="'+(i<S.st.real%3?'on':'')+'"></i>').join('')+'</div></div></div></div>';
  v.innerHTML=h;
  $$('[data-rip]',v).forEach(x=>x.onclick=()=>{SFX.play('tap');openPack(x.dataset.rip)});
  $$('[data-buyp]',v).forEach(x=>x.onclick=()=>{const k=x.dataset.buyp,P=PACKS[k];if(S.coins<P.p)return;S.coins-=P.p;S.packs[k]++;SFX.play('coin');saveNow();render();openPack(k)});
  $$('[data-odds]',v).forEach(x=>x.onclick=()=>{SFX.play('tap');modal({title:PACKS[x.dataset.odds].n+' odds',body:oddsHTML(x.dataset.odds),dismiss:1})});
 }
 function vShow(v){
- const sl=S.slabs.slice(),tot=sl.reduce((a,s)=>a+worth(s),0),ord={b:0,f:1,k:2,s:3},ex=extras();
+ const sl=S.slabs.slice(),tot=sl.reduce((a,s)=>a+worth(s),0),ord={},ex=extras();CFG.sets.forEach((x,i)=>ord[x]=i);
  sl.sort((a,b)=>(b[5]-a[5])||(SSORT==='n'?b[4]-a[4]:SSORT==='s'?(ord[CARD[a[0]].s]-ord[CARD[b[0]].s])||(worth(b)-worth(a)):worth(b)-worth(a))||(b[4]-a[4]));
  let h='<div class="pg">'+cseg()+'<div class="pg-h"><h2>Showroom</h2><p>'+sl.length+' slab'+(sl.length===1?'':'s')+'. Worth '+gm(tot)+' today.<br>1 of 1s found: '+sl.filter(s=>s[1]===4).length+' of '+CARDS.length+'.</p></div>';
  h+='<button class="mecard" id="mec"><span class="slabwrap xs">'+meSlabHTML(1)+'</span><div><b>Your rookie card</b><small>1 of 1. Not for sale.<br>It levels up when you do.</small></div></button>';
- h+='<h3 class="sec">Sets</h3>'+['b','f','k','s'].map(sp=>{const all=CARDS.filter(c=>c.s===sp),have=all.filter(c=>owns(c.id)).length,cl=have===all.length&&!S.sets[sp];
+ h+='<h3 class="sec">Sets</h3>'+CFG.sets.map(sp=>{const all=CARDS.filter(c=>c.s===sp),have=all.filter(c=>owns(c.id)).length,cl=have===all.length&&!S.sets[sp];
   return'<button class="setrow'+(cl?' claim':'')+'" data-set="'+sp+'"><span>'+SPE[sp]+'</span><div><b>'+SPN[sp]+' set'+(S.sets[sp]?' ✓':'')+'</b><div class="qb"><i style="width:'+have/all.length*100+'%"></i></div></div><em>'+(cl?'🎁 Claim':have+'/'+all.length)+'</em></button>'}).join('');
  h+='<h3 class="sec">My slabs</h3>';
  if(sl.length)h+='<div class="chips srt">'+[['v','Worth'],['n','Newest'],['s','Sport']].map(x=>'<button class="chipb'+(SSORT===x[0]?' on':'')+'" data-srt="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="grid">'+sl.slice(0,SHOWN).map(s=>miniHTML(s,'data-u="'+s[4]+'" aria-label="'+CARD[s[0]].n+'"',gm(worth(s)))).join('')+'</div>'+(sl.length>SHOWN?'<button class="btn ghost wide" id="more" style="margin-top:14px">Show '+Math.min(30,sl.length-SHOWN)+' more</button>':'')+(ex.length>1?'<button class="btn gold wide" id="sx" style="margin-top:14px">Sell '+ex.length+' extras for '+gm(ex.reduce((a,s)=>a+sellFor(s),0))+'</button><p class="note">Extras are copies of a legend you already have. Your best one stays.</p>':'');

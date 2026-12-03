@@ -21,7 +21,7 @@ function go(t){if(TAB!==t){TAB=t;pathScroll=true;$('#view').scrollTop=0}SFX.play
 function vPath(){
  const units=allUnits(),cur=curNode(),dx=[0,46,74,46,0,-46,-74,-46],RH=100;let gi=0,h='';
  const lock=(t,s)=>'<div class="qk off"><span>🔒</span><div><b>'+t+'</b><small>'+s+'</small></div></div>';
- h+='<div class="quick">'+(S.done['u1-1']?'<button class="qk" id="qd"><span>💥</span><div><b>Home Run Derby</b><small>Best: '+S.st.endless+'</small></div></button>':lock('Home Run Derby','Finish 2 lessons'))+(S.done['u1-2']?'<button class="qk" id="qb"><span>🕹️</span><div><b>Arcade</b><small>Best: '+S.st.clBest+'% on target</small></div></button>':lock('Arcade','Coming up soon'))+'</div>';
+ h+='<div class="quick">'+(S.done['u1-1']?'<button class="qk" id="qd"><span>'+CFG.end.e+'</span><div><b>'+CFG.end.n+'</b><small>Best: '+S.st.endless+'</small></div></button>':lock(CFG.end.n,CFG.end.lock))+(S.done['u1-2']?'<button class="qk" id="qb"><span>🕹️</span><div><b>Arcade</b><small>Best: '+S.st.clBest+'% on target</small></div></button>':lock('Arcade','Coming up soon'))+'</div>';
  h+='<div class="goal"><small>Daily training</small><div class="gb"><i style="width:'+clamp(S.day.xp/S.set.goal,0,1)*100+'%"></i></div><b>'+Math.min(S.day.xp,S.set.goal)+'/'+S.set.goal+'</b></div>';
  units.forEach((u,ui)=>{
   const pts=u.n.map((n,i)=>[dx[(gi+i)%8],i*RH+RH/2]),line=pts.map(p=>p.join(',')).join(' '),H=u.n.length*RH;
@@ -32,13 +32,13 @@ function vPath(){
   });
   h+='</div></section>';gi+=u.n.length;
  });
- if(!pathDone())h+='<div class="more">Beat The Heckler to unlock Extra Innings: new games, forever.</div>';
+ if(!pathDone())h+='<div class="more">'+CFG.season.more+'</div>';
  const v=$('#view');v.innerHTML=h;
  const nodes=allNodes();
  $$('.node',v).forEach(x=>x.onclick=()=>tapNode(nodes.find(n=>n.id===x.dataset.id)));
  const qd=$('#qd'),qb=$('#qb');
- if(qd)qd.onclick=()=>{SFX.play('tap');modal({e:'💥',title:'Home Run Derby',body:'Every right answer is a homer. Three outs and you are done. A comeback erases an out.',dismiss:1,btns:[{t:'Batter up',fn:()=>startRun({kind:'endless'})},{t:'Not now',c:'ghost'}]})};
- if(qb)qb.onclick=()=>{SFX.play('tap');const m=modal({e:'🕹️',title:'Arcade',body:'Three rounds. Win gems and blocks.<div class="spk" style="margin-top:12px">'+['b','f','k','s'].map(s=>'<button data-s="'+s+'"><span>'+SPE[s]+'</span>'+GAME[s].name+'</button>').join('')+'</div>',dismiss:1,btns:[{t:'Not now',c:'ghost'}]});
+ if(qd)qd.onclick=()=>{SFX.play('tap');modal({e:CFG.end.e,title:CFG.end.n,body:CFG.end.how,dismiss:1,btns:[{t:CFG.end.go,fn:()=>startRun({kind:'endless'})},{t:'Not now',c:'ghost'}]})};
+ if(qb)qb.onclick=()=>{SFX.play('tap');const m=modal({e:'🕹️',title:'Arcade',body:'Three rounds. Win gems and blocks.<div class="spk" style="margin-top:12px">'+CFG.sports.map(s=>'<button data-s="'+s+'"><span>'+SPE[s]+'</span>'+GAME[s].name+'</button>').join('')+'</div>',dismiss:1,btns:[{t:'Not now',c:'ghost'}]});
   $$('.spk button',m).forEach(x=>x.onclick=()=>{m.remove();const s=x.dataset.s;startRun({kind:'clutch',sport:s,combine:1,items:[{type:'clutch',c:'RESET',sport:s,rounds:3,lv:2}]})})};
  if(pathScroll){pathScroll=false;const c=$('.node.cur',v);if(c){const r=c.getBoundingClientRect(),vr=v.getBoundingClientRect();v.scrollTop+=r.top-vr.top-vr.height*.42}}
 }
@@ -64,13 +64,13 @@ function openChest(n){
 /* ---------- build: my park ---------- */
 function parkInit(){
  if(!Array.isArray(S.park)||S.park.length!==PW*PH)S.park=new Array(PW*PH).fill('');
- if(!S.kit){S.kit=1;const k={dirt:14,chalk:8,base:4,mound:1,fence:10,seats:6,tree:3};for(const id in k)S.inv[id]=(S.inv[id]||0)+k[id];save();setTimeout(()=>toast('🧱 Starter kit added. Start building!'),300)}
+ if(!S.kit){S.kit=1;const k=CFG.park.kit;for(const id in k)S.inv[id]=(S.inv[id]||0)+k[id];save();setTimeout(()=>toast('🧱 Starter kit added. Start building!'),300)}
 }
 function vBuild(){
  parkInit();
  const owned=BLOCKS.filter(b=>S.inv[b[0]]>0);if(TOOL!=='dig'&&!(S.inv[TOOL]>0))TOOL=owned.length?owned[0][0]:'dig';
  const placed=S.park.filter(x=>x).length;
- let h='<div class="pg"><div class="pg-h"><h2>'+(S.name?esc(S.name)+"'s Park":'My Park')+'</h2><p>Win blocks in games. Build your own ballpark.</p></div>';
+ let h='<div class="pg"><div class="pg-h"><h2>'+(S.name?CFG.park.own(esc(S.name)):CFG.park.mine)+'</h2><p>'+CFG.park.sub+'</p></div>';
  h+='<div class="park" id="park">'+S.park.map((t,i)=>'<button class="pc t-'+t+'" data-i="'+i+'" aria-label="field square">'+(t&&BLK[t]?BLK[t].e:'')+'</button>').join('')+'</div>';
  h+='<div class="hot" id="hot"><button class="slot dig'+(TOOL==='dig'?' on':'')+'" data-t="dig" aria-label="Dig">⛏️</button>'+owned.map(b=>'<button class="slot t-'+b[0]+(TOOL===b[0]?' on':'')+'" data-t="'+b[0]+'" aria-label="'+b[2]+'">'+b[1]+'<em>'+S.inv[b[0]]+'</em></button>').join('')+'</div>';
  h+='<p class="note" style="text-align:left;margin-top:0">'+(TOOL==='dig'?'⛏️ Dig: tap a block to pick it back up.':'Tap the field to place: <b style="color:#fff">'+BLK[TOOL].n+'</b>')+' '+placed+' placed so far.</p>';
@@ -105,15 +105,15 @@ function vQuests(){
  let h='<div class="pg">'+segHTML()+'<div class="streak"><div class="fl">🔥</div><div><div class="st-n">'+S.streak.n+'-day streak</div><small>Best: '+S.streak.best+'. Streak freezes: '+(S.streak.fr?'🧊'.repeat(S.streak.fr):'none')+'</small></div></div><div class="week">'+days.join('')+'</div>';
  h+='<h3 class="sec">Today\'s quests</h3>'+q.map(x=>'<div class="quest'+(x.done?' done':'')+'"><span>'+QDEF[x.k].e+'</span><div><b>'+QDEF[x.k].t(x.g)+'</b><div class="qb"><i style="width:'+x.p/x.g*100+'%"></i></div></div><em>'+(x.done?'✓':x.p+'/'+x.g)+'</em></div>').join('');
  h+='<button class="btn gold wide" id="chest"'+(all&&!S.day.chest?'':' disabled')+'>'+(S.day.chest?'Chest opened ✓':all?'🎁 Open your quest chest':'🎁 Finish both for a chest')+'</button>';
- h+='<h3 class="sec">Coach\'s homework</h3><div class="hw"><div class="hw-t">Did your real drills today?</div><p>The ones your coach gave you. In real life.</p><div class="hw-dots">'+hw.join('')+'</div><button class="btn clay wide hold" id="hw"'+(S.day.real?' disabled':'')+'><span>'+(S.day.real?'Checked in today ✓':'Hold to check in')+'</span></button><small>'+toGold+' more day'+(toGold>1?'s':'')+' for a Coach\'s Pack. Pros don\'t fake reps.</small></div>';
+ h+='<h3 class="sec">'+CFG.hw.h+'</h3><div class="hw"><div class="hw-t">'+CFG.hw.q+'</div><p>'+CFG.hw.p+'</p><div class="hw-dots">'+hw.join('')+'</div><button class="btn clay wide hold" id="hw"'+(S.day.real?' disabled':'')+'><span>'+(S.day.real?'Checked in today ✓':'Hold to check in')+'</span></button><small>'+toGold+' more day'+(toGold>1?'s':'')+' for a Coach\'s Pack. '+CFG.hw.fake+'</small></div>';
  h+='<h3 class="sec">Badges</h3><div class="badges">'+BADGES.map(b=>'<div class="bdg'+(S.badges[b.id]?' on':'')+'"><span>'+b.e+'</span><b>'+b.n+'</b><small>'+b.d+'</small></div>').join('')+'</div></div>';
  const v=$('#view');v.innerHTML=h;segBind(v);
  const ch=$('#chest');if(all&&!S.day.chest)ch.onclick=()=>{const lt=loot(4,1);S.day.chest=true;S.coins+=30;S.packs.std++;saveNow();SFX.play('coin');FX.burst(70);modal({e:'🎁',title:'Quest chest!',body:'+30 💎, a Rookie Pack, and blocks:<br><span class="res-loot" style="color:#33333d;margin-top:8px">'+lootHTML(lt)+'</span>',cls:'cele',btns:[{t:'Rip the pack',fn:()=>openPack('std')},{t:'Later',c:'ghost',fn:render}]})};
  const hb=$('#hw');if(!S.day.real)holdBtn(hb,1300,()=>{
   rollDay();S.day.real=true;S.st.real++;S.st.realLog.push(today());if(S.st.realLog.length>150)S.st.realLog.shift();
-  const lt=loot(5,1),ax=addXP(30),up=markActive(),cele=[{e:'📋',title:'Real reps logged!',body:'+30 XP and blocks: <span class="res-loot" style="color:#33333d;display:inline-flex">'+lootHTML(lt)+'</span><br>That work shows up on game day.',sfx:'win',burst:60}];
-  if(S.st.real%3===0){S.packs.gold++;cele.push({e:'🏅',title:'Coach\'s Pack earned!',body:'Three days of real drills. Three slabs, and one is Gold or better. Rip it in Cards.',sfx:'shine',burst:80})}
-  if(up)cele.push({e:'🔥',title:S.streak.n+'-day streak!',body:'Real work counts toward your streak too.',sfx:'combo'});
+  const lt=loot(5,1),ax=addXP(30),up=markActive(),cele=[{e:'📋',title:CFG.hw.logged,body:'+30 XP and blocks: <span class="res-loot" style="color:#33333d;display:inline-flex">'+lootHTML(lt)+'</span><br>'+CFG.hw.logB,sfx:'win',burst:60}];
+  if(S.st.real%3===0){S.packs.gold++;cele.push({e:'🏅',title:'Coach\'s Pack earned!',body:CFG.hw.pack,sfx:'shine',burst:80})}
+  if(up)cele.push({e:'🔥',title:S.streak.n+'-day streak!',body:CFG.hw.streak,sfx:'combo'});
   if(ax.lvl)cele.push({e:'⭐',title:'Level '+ax.lvl+'!',body:'You are now a <b>'+titleOf(ax.lvl)+'</b>. +20 💎',sfx:'level'});
   cele.push.apply(cele,badgeCele(newBadges()));saveNow();celebrate(cele,render);
  });
@@ -140,11 +140,11 @@ function vMe(){
  const styles=[['solid','Solid']].concat(SHOP.filter(s=>s.id.indexOf('j:')===0&&own(s.id)).map(s=>[s.id.slice(2),s.n]));
  const fxs=[['confetti','Confetti']].concat(SHOP.filter(s=>s.id.indexOf('fx:')===0&&own(s.id)).map(s=>[s.id.slice(3),s.n]));
  let h='<div class="pg"><div class="me-top"><div class="me-j" id="mej">'+jerseySVG()+'</div><div><h2>'+esc(S.name||'Rookie')+'</h2><div class="me-ti">'+titleOf(lv)+'. Level '+lv+'</div><div class="xpb big"><i style="width:'+clamp((S.xp-a)/(b-a),0,1)*100+'%"></i></div><small>'+(S.xp-a)+' / '+(b-a)+' XP to level '+(lv+1)+'</small></div></div>';
- h+='<div class="stats">'+[['⚡',S.st.cb,'Comebacks'],['🚽',S.st.flush,'Flushes'],['🌬️',S.st.breath,'Resets'],['📋',S.st.real,'Real drill days'],['🥊',S.st.boss,'Boss wins'],['🔥',S.streak.best,'Best streak']].map(s=>'<div><span>'+s[0]+'</span><b>'+s[1]+'</b><small>'+s[2]+'</small></div>').join('')+'</div>';
+ h+='<div class="stats">'+[['⚡',S.st.cb,'Comebacks'],[CFG.fl.e,S.st.flush,CFG.fl.stat],['🌬️',S.st.breath,'Resets'],['📋',S.st.real,CFG.hw.stat],['🥊',S.st.boss,'Boss wins'],['🔥',S.streak.best,'Best streak']].map(s=>'<div><span>'+s[0]+'</span><b>'+s[1]+'</b><small>'+s[2]+'</small></div>').join('')+'</div>';
  h+='<h3 class="sec">My growth</h3>'+growth();
  h+='<h3 class="sec">Trophy case</h3><div class="troph">'+BOSSORDER.map(id=>'<div class="'+(S.bossWon[id]?'on':'')+'"><span>'+(S.bossWon[id]?BOSSES[id].e:'❔')+'</span><small>'+(S.bossWon[id]?BOSSES[id].n:'Not yet')+'</small></div>').join('')+'</div>';
  h+='<h3 class="sec">My jersey</h3><div class="fld"><label for="nm">Name</label><input id="nm" maxlength="10" value="'+esc(S.name)+'" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="fld"><label for="nn">Number</label><input id="nn" inputmode="numeric" maxlength="2" value="'+esc(S.num)+'"></div><div class="fld"><label>Color</label><div class="sw">'+sw('colA')+'</div></div><div class="fld"><label>Trim</label><div class="sw">'+sw('colB')+'</div></div>';
- h+='<div class="fld"><label>Style</label><div class="chips">'+styles.map(s=>'<button class="chipb'+(S.jersey===s[0]?' on':'')+'" data-j="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div><div class="fld"><label>Sport</label><div class="chips">'+['b','f','k','s'].map(s=>'<button class="chipb'+(S.sport===s?' on':'')+'" data-sp="'+s+'">'+SPE[s]+' '+SPN[s]+'</button>').join('')+'</div></div><div class="fld"><label>Party</label><div class="chips">'+fxs.map(s=>'<button class="chipb'+(S.fx===s[0]?' on':'')+'" data-fx="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div>';
+ h+='<div class="fld"><label>Style</label><div class="chips">'+styles.map(s=>'<button class="chipb'+(S.jersey===s[0]?' on':'')+'" data-j="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div><div class="fld"><label>Sport</label><div class="chips">'+CFG.sports.map(s=>'<button class="chipb'+(S.sport===s?' on':'')+'" data-sp="'+s+'">'+SPE[s]+' '+SPN[s]+'</button>').join('')+'</div></div><div class="fld"><label>Party</label><div class="chips">'+fxs.map(s=>'<button class="chipb'+(S.fx===s[0]?' on':'')+'" data-fx="'+s[0]+'">'+s[1]+'</button>').join('')+'</div></div>';
  h+='<h3 class="sec">Shop. You have 💎'+S.coins+'</h3>'+SHOP.filter(s=>s.id==='freeze'||!own(s.id)).map(s=>{const full=s.id==='freeze'&&S.streak.fr>=2;return'<div class="si"><span>'+s.e+'</span><div><b>'+s.n+'</b><small>'+(full?'You have 2. That is the max.':s.d)+'</small></div><button class="btn gold" data-buy="'+s.id+'"'+(S.coins<s.p||full?' disabled':'')+'>💎 '+s.p+'</button></div>'}).join('');
  h+='<p class="note" style="text-align:left">Card packs are in the Cards tab now.</p><h3 class="sec">Settings</h3><button class="tog'+(S.set.snd?' on':'')+'" data-set="snd"><span>🔊 Sound</span><i></i></button><button class="tog'+(S.set.say?' on':'')+'" data-set="say"><span>🗣️ Read questions out loud</span><i></i></button></div>';
  const v=$('#view');v.innerHTML=h;
@@ -170,7 +170,7 @@ function onboard(){
  document.body.classList.add('onb');const v=$('#view');v.className='';let step=0;
  const draw=()=>{
   if(step===0){
-   v.innerHTML='<div class="ob"><div class="logo"><div class="base"><span>⚾</span></div><h1>Athlete<br>Path</h1><p>Rookie to legend</p></div><button class="btn go wide big" id="go">Play ball</button></div>';
+   v.innerHTML='<div class="ob"><div class="logo"><div class="base'+(CFG.logoCls?' '+CFG.logoCls:'')+'"><span>'+CFG.logo+'</span></div><h1>'+CFG.logoHTML+'</h1><p>'+CFG.tag+'</p></div><button class="btn go wide big" id="go">'+CFG.start+'</button></div>';
    $('#go').onclick=()=>{SFX.unlock();SFX.play('ok');step=1;draw()};
   }else if(step===1){
    v.innerHTML='<div class="ob plain"><h2>Make your jersey</h2><div class="ob-j" id="obj">'+jerseySVG()+'</div><div class="fld"><label for="nm">Name</label><input id="nm" maxlength="10" placeholder="YOUR NAME" value="'+esc(S.name)+'" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="fld"><label for="nn">Number</label><input id="nn" inputmode="numeric" maxlength="2" value="'+esc(S.num)+'"></div><div class="fld"><label>Color</label><div class="sw" id="swa"></div></div><div class="fld"><label>Trim</label><div class="sw" id="swb"></div></div><div class="sp"></div><button class="btn go wide big" id="go">Next</button></div>';
@@ -181,10 +181,10 @@ function onboard(){
    $('#nn').oninput=e=>{const n=e.target.value.replace(/\D/g,'').slice(0,2);S.num=n===''?0:+n;rj()};
    $('#go').onclick=()=>{SFX.play('ok');S.name=S.name.trim();step=2;draw()};
   }else{
-   v.innerHTML='<div class="ob plain"><h2>What\'s your main sport?</h2><p class="hint">You will play all four.</p><div class="spk">'+['b','f','k','s'].map(s=>'<button data-s="'+s+'"><span>'+SPE[s]+'</span>'+SPN[s]+'</button>').join('')+'</div><div class="sp"></div></div>';
+   v.innerHTML='<div class="ob plain"><h2>What\'s your main sport?</h2><p class="hint">You will play all of them.</p><div class="spk">'+CFG.sports.map(s=>'<button data-s="'+s+'"><span>'+SPE[s]+'</span>'+SPN[s]+'</button>').join('')+'</div><div class="sp"></div></div>';
    $$('.spk button').forEach(x=>x.onclick=()=>{
     S.sport=x.dataset.s;S.on=true;rollDay();rollWeek();saveNow();SFX.play('level');
-    modal({e:'🐐',title:'I\'m Coach G',body:'Pros train two things: the body and the brain. I train the brain.<br><br>Win games. Earn gems and blocks. Build your own ballpark.'+(VET?'<br><br>Your '+VET+' XP came with you.':'')+'<br><br>Ready, rookie?',btns:[{t:'Let\'s go',fn:()=>{render();const n=curNode();if(n)playNode(n)}}]});
+    modal({e:'🐐',title:'I\'m Coach G',body:CFG.coachIntro+(VET?'<br><br>Your '+VET+' XP came with you.':'')+'<br><br>Ready, rookie?',btns:[{t:'Let\'s go',fn:()=>{render();const n=curNode();if(n)playNode(n)}}]});
    });
   }
  };
@@ -203,20 +203,17 @@ function afterOpen(){
  if(list.length){save();celebrate(list,()=>{if(shop){TAB='cards';CSUB='rip'}render()})}
 }
 
-/* ---------- grown-ups page (athlete-path.netlify.app/#parents) ---------- */
+/* ---------- grown-ups page (add #parents to the address) ---------- */
 function vParents(){
  const st=S.st,tot=st.right+st.wrong,acc=tot?Math.round(100*st.right/tot):0,bb=st.wrong?Math.round(100*st.cb/st.wrong):0,mins=Math.round(st.secs/60),days=[];
  for(let i=13;i>=0;i--){const d=dstr(now()-i*864e5);days.push('<i class="'+(st.realLog.includes(d)?'on':'')+'" title="'+d+'"></i>')}
  const cons=Object.keys(CON).filter(c=>S.con[c]).map(c=>'<div class="pbar"><span>'+CON[c].e+' '+CON[c].n+'</span><div><i style="width:'+S.con[c].s*20+'%"></i></div><small>'+Math.round(100*S.con[c].r/Math.max(1,S.con[c].n))+'%</small></div>').join('')||'<p>No games played yet.</p>';
- const p=el('<div class="par"><div class="par-in"><h1>Athlete Path: for grown-ups</h1><p>This page is not linked anywhere in the game. Nothing here leaves this device.</p>'+
- '<h2>How it is going</h2><div class="pgrid">'+[[S.act.length,'Days played'],[S.streak.n,'Current streak'],[st.lessons,'Lessons finished'],[mins+' min','Time in the game'],[acc+'%','Answers right'],[bb+'%','Bounce-back rate'],[st.flush,'Bad plays flushed'],[st.breath,'Reset breaths'],[st.boss,'Bosses beaten'],[st.real,'Real drill days'],[st.rips,'Packs ripped'],[Object.keys(S.read).length,'Card stories read']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>'+
+ const p=el('<div class="par"><div class="par-in"><h1>'+CFG.parTitle+'</h1><p>This page is not linked anywhere in the game. Nothing here leaves this device.</p>'+
+ '<h2>How it is going</h2><div class="pgrid">'+[[S.act.length,'Days played'],[S.streak.n,'Current streak'],[st.lessons,'Lessons finished'],[mins+' min','Time in the game'],[acc+'%','Answers right'],[bb+'%','Bounce-back rate'],[st.flush,CFG.fl.pstat],[st.breath,'Reset breaths'],[st.boss,'Bosses beaten'],[st.real,CFG.hw.stat],[st.rips,'Packs ripped'],[Object.keys(S.read).length,'Card stories read']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>'+
  '<p style="margin-top:10px"><b>Bounce-back rate</b> is how often a miss is followed by a right answer. It is the number this game is built to raise.</p>'+
- '<h2>Real drills, last 14 days</h2><div class="hw-dots">'+days.join('')+'</div><p>The “Coach\'s homework” check-in on the Quests tab is honor-system. Each check-in pays XP and building blocks, and every third one earns a Coach\'s Pack: three slabs, one of them Gold or better. It cannot be bought with gems.</p>'+
+ '<h2>'+CFG.hw.ph+'</h2><div class="hw-dots">'+days.join('')+'</div><p>'+CFG.hw.pp+'</p>'+
  '<h2>Skills so far</h2>'+cons+
- '<h2>How the game teaches</h2><ul><li>Every miss is followed by a flush and a “bounce back” chance. A comeback pays the same as never missing.</li><li>In the sports games, a failed play leads to “What\'s your response?” The pro response earns gems, a calmer and easier next try, and a second chance.</li><li>Holding the blue button to breathe makes the target bigger. He feels that calm works before anyone tells him.</li></ul>'+
- '<h2>The Card Shop</h2><p>Packs cost gems, and gems only come from playing. There is no real money anywhere in the game.</p><ul><li>Every slab has a legend\'s struggle and comeback on the back. Reading a new one pays a small bonus.</li><li>His own rookie card is a 1 of 1 that cannot be sold. Its back shows his misses and his comebacks, in the same words as the legends\' cards.</li><li>Selling: a quick sell pays less now, a listing pays more later. Waiting is rewarded.</li><li>Auctions: when the price climbs past what a slab is worth and he lets it go, the game calls that the pro move.</li><li>Trades show both values first, and a lopsided one asks him to check the deal.</li><li>The odds are posted on every pack. The pull is luck; how many packs he earns is up to him.</li></ul>'+
- '<h2>The words the game teaches</h2><p>They work best when the same words show up in real life, said calmly and briefly.</p><ul><li><b>“Flush it.”</b> After any mistake.</li><li><b>“Next play.” / “Next pitch.”</b> The only one that matters.</li><li><b>“What\'s your response?”</b> The question the game asks after every failed play.</li><li><b>“Not yet.”</b> The answer to “I can\'t.”</li><li><b>“Breathe. Target. Throw.”</b> The reset.</li><li><b>“Control what you can.”</b> For umps, bad hops and lag.</li><li><b>“I got you.”</b> What teammates say after an error.</li><li><b>“GG.”</b> Win or lose.</li></ul>'+
- '<h2>What tends to help</h2><ul><li>Praise the work, not the talent: “Your drills are paying off” lands better than “You\'re a natural.”</li><li>Right after a game, “I love watching you play” is enough. Coaching can wait.</li><li>When he says “I stink,” skip the argument. Try: “Tough one. What would you tell a teammate?”</li><li>Let him see you flush one of your own mistakes.</li><li>The villains in the game are the voices: The Meltdown, Doubt, The Blamer, The Heckler. “Sounds like The Heckler talking” separates him from the thought.</li></ul>'+
+ CFG.parHTML+
  '<h2>Settings</h2><p>Daily training goal</p><select id="pg"><option value="50">50 XP (about one lesson)</option><option value="100">100 XP (about two lessons)</option><option value="150">150 XP (about three lessons)</option></select>'+
  '<p style="margin-top:14px">Move progress to another device: copy this code, open this page there, paste it and press Load.</p><textarea id="px" rows="3" spellcheck="false"></textarea><div><button class="btn sky" id="pc">Copy my code</button><button class="btn clay" id="pl">Load pasted code</button></div>'+
  '<div style="margin-top:18px"><button class="btn go" id="pb">Back to the game</button><button class="btn ghost" id="pr">Erase all progress</button></div></div></div>');
@@ -225,7 +222,7 @@ function vParents(){
  $('#pc').onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#px').value=code;$('#px').select();try{navigator.clipboard.writeText(code)}catch(e){}};
  $('#pl').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#px').value.trim()))));if(!o||o.v!==2)throw 0;localStorage.setItem(KEY,JSON.stringify(o));alert('Loaded. Opening the game.');location.href=location.pathname}catch(e){alert('That code did not work. Copy it again from the other device.')}};
  $('#pb').onclick=()=>{location.href=location.pathname};
- $('#pr').onclick=()=>{if(confirm('Erase all progress on this device? This cannot be undone.')){localStorage.removeItem(KEY);localStorage.removeItem('xp');localStorage.removeItem('streak');location.href=location.pathname}};
+ $('#pr').onclick=()=>{if(confirm('Erase all progress on this device? This cannot be undone.')){localStorage.removeItem(KEY);if(CFG.legacy){localStorage.removeItem('xp');localStorage.removeItem('streak')}location.href=location.pathname}};
 }
 
 /* ---------- boot ---------- */

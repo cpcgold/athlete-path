@@ -3,8 +3,11 @@ from playwright.sync_api import sync_playwright
 import os, pathlib
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 os.makedirs(ROOT/'test'/'shots',exist_ok=True)
-URL=(ROOT/'dist'/'index.html').as_uri()
-SH=str(ROOT/'test'/'shots')+'/'
+GAME=os.environ.get('GAME','nolan');LG=GAME=='legend'
+URL=(ROOT/'dist'/('legend' if LG else '')/'index.html').as_uri()
+SH=str(ROOT/'test'/'shots')+'/'+('lg_' if LG else '')
+NAME='SLOANE' if LG else 'NOLAN'
+BLK=('plank','court','net','seats') if LG else ('dirt','base','mound','seats')
 random.seed(7)
 errors=[]
 shots={}
@@ -114,6 +117,8 @@ def run():
                         elif r=='go':
                             if k==2: shot('game_'+sport)
                             page.wait_for_timeout(random.randint(40,600)); ev("()=>{const g=document.querySelector('#clgo'); if(g&&!g.disabled) g.click()}"); k+=1; page.wait_for_timeout(500)
+                            hm=ev("()=>{const m=document.querySelector('#gmm');return m?Math.round(m.getBoundingClientRect().height):0}")
+                            assert hm<120, 'game message box is covering the screen: %s'%hm
                             if k==2: shot('game_after_'+sport)
                             page.wait_for_timeout(520)
                             if k==6 and page.query_selector('#clr'): hold('#clr',1900)
@@ -125,10 +130,10 @@ def run():
         # ---------- onboarding ----------
         page.goto(URL); page.wait_for_timeout(500); shot('ob0')
         page.click('#go'); page.wait_for_timeout(200)
-        page.fill('#nm','nolan'); page.fill('#nn','17'); page.click('#swa button:nth-child(6)'); page.wait_for_timeout(150); shot('ob1')
-        assert ev("S.name")=='NOLAN' and ev("S.num")==17
+        page.fill('#nm',NAME.lower()); page.fill('#nn','17'); page.click('#swa button:nth-child(6)'); page.wait_for_timeout(150); shot('ob1')
+        assert ev("S.name")==NAME and ev("S.num")==17
         page.click('#go'); page.wait_for_timeout(200); shot('ob2')
-        page.click('.spk button[data-s="b"]'); page.wait_for_timeout(300); shot('ob_coach')
+        page.click('.spk button[data-s="%s"]'%ev("CFG.sports[0]")); page.wait_for_timeout(300); shot('ob_coach')
         modal(); page.wait_for_timeout(400)
         assert st() is not None, 'first lesson did not start'
         play(err=0.35,tag='1')
@@ -175,12 +180,12 @@ def run():
         # build mode
         page.click('#nav .nb[data-t="build"]'); page.wait_for_timeout(500); shot('build0')
         inv0=ev("Object.values(S.inv).reduce((a,b)=>a+b,0)")
-        page.click('.slot[data-t="dirt"]')
+        page.click('.slot[data-t="%s"]'%BLK[0])
         for i in (39,40,41,48,49,50,57,58,59): page.click('.pc[data-i="%d"]'%i)
-        page.click('.slot[data-t="base"]')
+        page.click('.slot[data-t="%s"]'%BLK[1])
         for i in (31,47,51,67): page.click('.pc[data-i="%d"]'%i)
-        page.click('.slot[data-t="mound"]'); page.click('.pc[data-i="49"]')
-        page.click('.slot[data-t="seats"]')
+        page.click('.slot[data-t="%s"]'%BLK[2]); page.click('.pc[data-i="49"]')
+        page.click('.slot[data-t="%s"]'%BLK[3])
         for i in (0,1,2,3): page.click('.pc[data-i="%d"]'%i)
         assert ev("S.park.filter(x=>x).length")==17, ev("S.park.filter(x=>x).length")
         assert ev("Object.values(S.inv).reduce((a,b)=>a+b,0)")==inv0-17+0, 'inventory math'
@@ -202,7 +207,7 @@ def run():
         assert st()['kind']=='endless'
         play(err=0.45,tag='d'); page.wait_for_timeout(200)
         print('derby best',ev("S.st.endless"))
-        page.click('#qb'); page.wait_for_timeout(200); shot('arcade_pick'); page.click('.modal .spk button[data-s="f"]'); page.wait_for_timeout(400)
+        page.click('#qb'); page.wait_for_timeout(200); shot('arcade_pick'); page.click('.modal .spk button[data-s="%s"]'%ev("CFG.sports[1]")); page.wait_for_timeout(400)
         play(tag='b'); page.wait_for_timeout(200)
         assert ev("S.st.combine.length")==1
         # ---------- quit flow ----------
@@ -211,7 +216,7 @@ def run():
         assert st() is None
         # ---------- persistence ----------
         xp=ev("S.xp"); ev("saveNow()"); page.reload(); page.wait_for_timeout(400)
-        assert ev("S.xp")==xp and ev("S.name")=='NOLAN', 'persistence'
+        assert ev("S.xp")==xp and ev("S.name")==NAME, 'persistence'
         # ---------- turbo: whole path + seasons, every render path, no waiting ----------
         res=ev("""()=>{ const log=[]; const _c=gameUI,_b=breathUI,_ce=celebrate,_f=flushFx,_fx=FX.burst;
           gameUI=(root,o,done)=>done({wins:Math.min(2,o.rounds||1),rounds:o.rounds||1,total:o.rounds||1,hits:8,bulls:3,reps:11,resets:1,pros:1,gems:8,comeback:true,acc:72}); breathUI=(root,o,done)=>done(); celebrate=(l,d)=>d&&d(); flushFx=cb=>cb&&cb(); FX.burst=()=>{};
@@ -234,7 +239,7 @@ def run():
         if res.get('err'): raise Exception('turbo: '+res['err'])
         print('turbo:',res['guard'],'nodes, seasons',res['seasons'],'done',res['done'],'cur',res['cur'])
         assert res['seasons']>=3, 'seasons did not advance'
-        assert ev("!!S.bossWon.heckler"), 'heckler not beaten'
+        assert ev("!!S.bossWon[CFG.finalBoss]"), 'final boss not beaten'
         while page.query_selector('.modal'): modal()
         ev("TAB='path';pathScroll=true;render()"); page.wait_for_timeout(300); shot('path_end')
         ev("document.querySelector('#view').scrollTop=0"); page.wait_for_timeout(150); shot('path_top_done')
