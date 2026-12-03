@@ -2,551 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Athlete Path</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 50%, #0f766e 100%);
-    color: #f8fafc;
-    min-height: 100vh;
-    padding: 16px;
-  }
-  .container { max-width: 480px; margin: 0 auto; }
-  .header {
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(15, 23, 42, 0.8); padding: 12px 16px; border-radius: 16px;
-    margin-bottom: 20px; backdrop-filter: blur(10px);
-  }
-  .stats { display: flex; gap: 16px; font-weight: 600; }
-  .stat { display: flex; align-items: center; gap: 4px; }
-  h1 { font-size: 28px; text-align: center; margin-bottom: 8px; background: linear-gradient(90deg, #22d3ee, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .subtitle { text-align: center; color: #94a3b8; margin-bottom: 24px; font-size: 15px; }
-  .path { display: flex; flex-direction: column; gap: 12px; }
-  .lesson-card {
-    background: rgba(30, 41, 59, 0.9); border-radius: 16px; padding: 16px;
-    display: flex; align-items: center; gap: 14px; cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s; border: 2px solid transparent;
-  }
-  .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-  .lesson-card.locked { opacity: 0.5; cursor: not-allowed; }
-  .lesson-card.completed { border-color: #34d399; }
-  .lesson-icon { font-size: 32px; width: 48px; text-align: center; }
-  .lesson-info { flex: 1; }
-  .lesson-title { font-weight: 700; font-size: 17px; }
-  .lesson-desc { font-size: 13px; color: #94a3b8; margin-top: 2px; }
-  .lesson-status { font-size: 20px; }
-  .screen { display: none; }
-  .screen.active { display: block; }
-  .progress-bar { height: 8px; background: #334155; border-radius: 4px; margin: 16px 0; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, #22d3ee, #34d399); width: 0%; transition: width 0.3s; }
-  .question-box {
-    background: rgba(30, 41, 59, 0.95); border-radius: 20px; padding: 24px;
-    margin-bottom: 16px; min-height: 180px;
-  }
-  .question { font-size: 18px; line-height: 1.4; font-weight: 600; margin-bottom: 20px; }
-  .options { display: flex; flex-direction: column; gap: 10px; }
-  .option {
-    background: #1e293b; border: 2px solid #334155; border-radius: 16px;
-    padding: 18px 20px; font-size: 18px; cursor: pointer; text-align: left;
-    transition: all 0.15s; font-weight: 600;
-  }
-  .option:hover { border-color: #22d3ee; background: #0f172a; transform: scale(1.03); }
-  .option:active { transform: scale(0.97); }
-  .option.correct { border-color: #34d399; background: #064e3b; }
-  .option.wrong { border-color: #f87171; background: #7f1d1d; }
-  .feedback {
-    margin-top: 16px; padding: 14px; border-radius: 12px; font-size: 15px;
-    background: rgba(52, 211, 153, 0.15); border: 1px solid #34d399;
-  }
-  .btn {
-    background: linear-gradient(90deg, #22d3ee, #34d399); color: #0f172a;
-    border: none; border-radius: 12px; padding: 14px 24px; font-size: 16px;
-    font-weight: 700; cursor: pointer; width: 100%; margin-top: 12px;
-  }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-secondary { background: #334155; color: #f8fafc; }
-  .celebration { text-align: center; padding: 40px 20px; }
-  .celebration h2 { font-size: 32px; margin-bottom: 12px; }
-  .xp-gain { font-size: 24px; color: #34d399; margin: 16px 0; }
-  .hearts { color: #f87171; }
-  .streak { color: #fbbf24; }
-  @media (max-width: 400px) { .question { font-size: 16px; } }
-  @keyframes fadeOut { 0% { opacity:1; } 70% { opacity:1; } 100% { opacity:0; } }
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0f172a; color: white; margin: 0; padding: 16px; text-align: center; }
+.container { max-width: 420px; margin: 0 auto; }
+h1 { color: #22c55e; margin-bottom: 8px; }
+.xp { font-size: 16px; color: #94a3b8; margin-bottom: 20px; }
+.q { font-size: 22px; margin: 20px 0; line-height: 1.3; }
+.btn { display: block; width: 100%; padding: 22px 12px; margin: 12px 0; background: #1e293b; border: 3px solid #334155; border-radius: 16px; color: white; font-size: 20px; cursor: pointer; transition: transform 0.1s; }
+.btn:active { transform: scale(0.96); }
+.btn.good { background: #166534; border-color: #22c55e; }
+.btn.bad { background: #7f1d1d; border-color: #ef4444; }
+.feedback { margin: 20px 0; padding: 16px; background: #1e293b; border-radius: 16px; font-size: 18px; }
+.next-btn { background: #16a34a; border-color: #22c55e; }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="header">
-    <div class="stats">
-      <div class="stat streak">🔥 <span id="streak">0</span></div>
-      <div class="stat">⭐ <span id="xp">0</span> XP</div>
-    </div>
-    <div class="stat hearts">❤️ <span id="hearts">5</span></div>
-  </div>
-
-  <div id="home" class="screen active">
-    <h1>Athlete Path</h1>
-    <p class="subtitle">Train like a pro. Build your legend.</p>
-    <div class="path" id="path"></div>
-  </div>
-
-  <div id="lesson" class="screen">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <button class="btn btn-secondary" style="width:auto; padding:8px 16px;" onclick="goHome()">← Back</button>
-      <div id="lessonTitle" style="font-weight:700;"></div>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="question-box">
-      <div class="question" id="questionText"></div>
-      <div class="options" id="options"></div>
-      <div class="feedback" id="feedback" style="display:none;"></div>
-    </div>
-    <button class="btn" id="nextBtn" style="display:none;" onclick="nextExercise()">Continue</button>
-  </div>
-
-  <div id="complete" class="screen">
-    <div class="celebration">
-      <div style="font-size:64px;">🏆</div>
-      <h2>Session Complete!</h2>
-      <div class="xp-gain" id="xpGained"></div>
-      <p id="completeMessage" style="color:#94a3b8; margin-bottom:24px;"></p>
-      <button class="btn" onclick="goHome()">Back to Path</button>
-    </div>
-  </div>
+<h1>Athlete Path ⚾</h1>
+<div class="xp" id="xp">XP: 0 | Streak: 0</div>
+<div id="game"></div>
 </div>
-
 <script>
-const lessons = [
-  {
-    id: 1,
-    title: "Football Focus",
-    icon: "🏈",
-    desc: "Next play",
-    exercises: [
-      {
-        q: "Team is down late. Best players...",
-        options: [
-          "Get mad and stop trying",
-          "Focus on the next play",
-          "Yell at the refs"
-        ],
-        correct: 1,
-        feedback: "Pros stay locked on the next play. That's how comebacks happen."
-      },
-      {
-        q: "You drop a pass. What now?",
-        options: [
-          "Think you suck",
-          "Shake it off and get ready",
-          "Ask to come out"
-        ],
-        correct: 1,
-        feedback: "Even pros drop passes. The best ones bounce back fast."
-      },
-      {
-        q: "After a tough loss, winners...",
-        options: [
-          "Say the other team was lucky",
-          "Look at what they can fix",
-          "Quit for a while"
-        ],
-        correct: 1,
-        feedback: "Winners get better for next time."
-      }
-    ]
-  },
-  {
-    id: 2,
-    title: "Pitching Power",
-    icon: "⚾",
-    desc: "Coach drills",
-    exercises: [
-      {
-        q: "Coach gives you homework drills. The best players...",
-        options: [
-          "Skip them",
-          "Do every drill the coach assigned",
-          "Only do them sometimes"
-        ],
-        correct: 1,
-        feedback: "Coach homework is how you get better faster. Do the drills!"
-      },
-      {
-        q: "You walk a batter. What do pros do?",
-        options: [
-          "Get mad at themselves",
-          "Reset and attack the next pitch",
-          "Blame someone else"
-        ],
-        correct: 1,
-        feedback: "Great pitchers forget the last pitch and focus on the next one."
-      },
-      {
-        q: "Coach shows you a fix. You...",
-        options: [
-          "Ignore it",
-          "Practice the drill until it sticks",
-          "Only try it in games"
-        ],
-        correct: 1,
-        feedback: "Doing the coach's drills turns tips into real velocity and control."
-      },
-      {
-        q: "Tough inning on the mound. Champions...",
-        options: [
-          "Think they suck",
-          "Stick to their routine, one pitch at a time",
-          "Ask to come out"
-        ],
-        correct: 1,
-        feedback: "Your coach trained you for this. Stay in the fight."
-      },
-      {
-        q: "Coach wants you to do long toss. You...",
-        options: [
-          "Skip it",
-          "Do the long toss drills",
-          "Only do it if you feel perfect"
-        ],
-        correct: 1,
-        feedback: "Long toss builds arm strength. Do the coach's drills!"
-      },
-      {
-        q: "Catcher calls a pitch you don't love. Pros...",
-        options: [
-          "Shake him off and get mad",
-          "Trust the catcher and throw it",
-          "Ask for a different pitch every time"
-        ],
-        correct: 1,
-        feedback: "Trust the process. Your coach and catcher know the plan."
-      }
-    ]
-  },
-  {
-    id: 3,
-    title: "Diamond Grit",
-    icon: "⚾",
-    desc: "At the plate",
-    exercises: [
-      {
-        q: "You strike out with the bases loaded. Pros...",
-        options: [
-          "Throw the bat and get mad",
-          "Jog back and focus on the next at-bat",
-          "Blame the umpire"
-        ],
-        correct: 1,
-        feedback: "Even great hitters strike out. Stay ready for the next one."
-      },
-      {
-        q: "Teammate is struggling. You...",
-        options: [
-          "Look at him like he messed up",
-          "Say 'we got you' and stay ready",
-          "Ask the coach to pull him"
-        ],
-        correct: 1,
-        feedback: "Good teammates lift each other up."
-      }
-    ]
-  },
-  {
-    id: 4,
-    title: "Court Confidence",
-    icon: "🏀",
-    desc: "Basketball",
-    exercises: [
-      {
-        q: "You miss free throws. Next time you...",
-        options: [
-          "Already know you'll miss",
-          "Take a breath and shoot your routine",
-          "Rush the shots"
-        ],
-        correct: 1,
-        feedback: "Best shooters treat every free throw the same."
-      },
-      {
-        q: "Down big with little time left. You...",
-        options: [
-          "Give up",
-          "Play one stop, one bucket at a time",
-          "Blame the defense"
-        ],
-        correct: 1,
-        feedback: "Anything can happen. Stay in the fight."
-      }
-    ]
-  },
-  {
-    id: 5,
-    title: "Soccer Skills",
-    icon: "⚽",
-    desc: "Next play",
-    exercises: [
-      {
-        q: "You miss an open shot. Best move...",
-        options: [
-          "Hang your head",
-          "Get back and stay ready",
-          "Blame the pass"
-        ],
-        correct: 1,
-        feedback: "Soccer is fast. Pros recover and focus on the next play."
-      },
-      {
-        q: "Your team gives up a goal. You...",
-        options: [
-          "Get mad at teammates",
-          "Reset and focus on the next kickoff",
-          "Think the game is over"
-        ],
-        correct: 1,
-        feedback: "Bounce back right away. Next play is what matters."
-      }
-    ]
-  },
-  {
-    id: 6,
-    title: "Coach's Homework",
-    icon: "📋",
-    desc: "Do the drills",
-    exercises: [
-      {
-        q: "Coach assigns homework drills. Elite players...",
-        options: [
-          "Skip them",
-          "Do every single rep",
-          "Only do them if they feel like it"
-        ],
-        correct: 1,
-        feedback: "The coach's drills are your secret weapon. Do them!"
-      },
-      {
-        q: "You don't feel like doing pitching drills. You...",
-        options: [
-          "Skip them",
-          "Do the drills anyway",
-          "Only do them if someone is watching"
-        ],
-        correct: 1,
-        feedback: "Showing up for the drills is how you get better."
-      },
-      {
-        q: "After a lesson with your coach, you...",
-        options: [
-          "Forget the tips",
-          "Practice the new drill",
-          "Only try it before the next game"
-        ],
-        correct: 1,
-        feedback: "The real gains happen when you do the homework."
-      }
-    ]
-  },
-  {
-    id: 7,
-    title: "Championship Habits",
-    icon: "🏆",
-    desc: "What winners do",
-    exercises: [
-      {
-        q: "What makes great athletes great?",
-        options: [
-          "They never make mistakes",
-          "How they bounce back + do their coach's work",
-          "They only play when they feel perfect"
-        ],
-        correct: 1,
-        feedback: "Talent starts it. Coach work and bouncing back finish it."
-      },
-      {
-        q: "Tough practice. Champions...",
-        options: [
-          "Think they're not good enough",
-          "Show up again tomorrow ready to work",
-          "Skip the next one"
-        ],
-        correct: 1,
-        feedback: "Consistency wins. Keep doing the drills."
-      }
-    ]
-  }
+const scenarios = [
+  { q: "Missed a pitch. 😱", opts: ["Next pitch 🎯", "Get mad 😠", "Ask coach 💪"], good: 0, fb: "Next one! Trust it." },
+  { q: "Teammate messes up. 🤔", opts: ["Encourage 👍", "Blame them 👎", "Stay quiet 🤫"], good: 0, fb: "Lift them up." },
+  { q: "Coach gives drill. 📝", opts: ["Do it now 🔥", "Skip it 😴", "Maybe later 🤷"], good: 0, fb: "Drills = more velo!" },
+  { q: "Lost the game. 🎮", opts: ["Play again 🔄", "Rage quit 😤", "Blame refs 🙄"], good: 0, fb: "Next game. Stay ready." },
+  { q: "Free throw miss. 🏀", opts: ["Reset & shoot 🎯", "Pout 😢", "Blame the rim 🙄"], good: 0, fb: "Reset. Next shot." },
+  { q: "Ball is outside. ⚾", opts: ["Trust catcher 👍", "Shake him off 👎", "Get frustrated 😠"], good: 0, fb: "Trust the call." },
+  { q: "Long toss day. 💪", opts: ["Do the full reps 🔥", "Cut it short 😴", "Skip it 🚫"], good: 0, fb: "Full reps build arm." },
+  { q: "Tough batter up. 😤", opts: ["Focus next pitch 🎯", "Think about last 😞", "Rush it 🏃"], good: 0, fb: "One pitch at a time." },
+  { q: "Soccer pass missed. ⚽", opts: ["Next play ➡️", "Blame teammate 👎", "Stop trying 😔"], good: 0, fb: "Next play. Stay in it." },
+  { q: "Football drop. 🏈", opts: ["Run the next route 🏃", "Get mad 😠", "Quit the play 🚫"], good: 0, fb: "Next play. Let's go." },
+  { q: "Pitch walked a guy. 🚶", opts: ["Attack the next 🔥", "Overthink it 🤔", "Blame ump 🙄"], good: 0, fb: "Attack the next one." },
+  { q: "Coach video review. 📹", opts: ["Watch and learn 👀", "Skip it 😴", "Get defensive 😠"], good: 0, fb: "Film makes you better." }
 ];
 
-let state = {
-  xp: 0,
-  streak: 0,
-  hearts: 5,
-  completed: [],
-  lastPlayed: null,
-  currentLesson: null,
-  currentExercise: 0,
-  lessonXP: 0
-};
+let xp = parseInt(localStorage.getItem('xp') || 0);
+let streak = parseInt(localStorage.getItem('streak') || 0);
+let current = null;
 
-function loadState() {
-  const saved = localStorage.getItem('athletePath');
-  if (saved) {
-    const parsed = JSON.parse(saved);
-    state.xp = parsed.xp || 0;
-    state.streak = parsed.streak || 0;
-    state.hearts = parsed.hearts ?? 5;
-    state.completed = parsed.completed || [];
-    state.lastPlayed = parsed.lastPlayed || null;
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-  updateHeader();
-  renderPath();
-  if (state.xp > 0) {
-    setTimeout(() => {
-      const welcome = document.createElement('div');
-      welcome.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#34d399;color:#0f172a;padding:12px 20px;border-radius:12px;font-weight:700;z-index:1000;animation:fadeOut 3s forwards;';
-      welcome.textContent = 'Welcome back! Ready for the next rep? 💪';
-      document.body.appendChild(welcome);
-      setTimeout(() => welcome.remove(), 3000);
-    }, 500);
-  }
+  return arr;
 }
 
-function saveState() {
-  localStorage.setItem('athletePath', JSON.stringify({
-    xp: state.xp,
-    streak: state.streak,
-    hearts: state.hearts,
-    completed: state.completed,
-    lastPlayed: new Date().toDateString()
-  }));
+function nextScenario() {
+  current = scenarios[Math.floor(Math.random() * scenarios.length)];
+  const opts = current.opts.map((text, i) => ({ text, isGood: i === current.good }));
+  shuffle(opts);
+  current.shuffled = opts;
+
+  let html = `<div class="q">${current.q}</div>`;
+  opts.forEach((o, idx) => {
+    html += `<button class="btn" onclick="choose(${idx})">${o.text}</button>`;
+  });
+  document.getElementById('game').innerHTML = html;
+  updateXP();
 }
 
-function updateHeader() {
-  document.getElementById('xp').textContent = state.xp;
-  document.getElementById('streak').textContent = state.streak;
-  document.getElementById('hearts').textContent = state.hearts;
-}
+function choose(idx) {
+  const chosen = current.shuffled[idx];
+  const good = chosen.isGood;
+  xp += good ? 10 : 5;
+  if (good) streak++;
+  localStorage.setItem('xp', xp);
+  localStorage.setItem('streak', streak);
 
-function renderPath() {
-  const path = document.getElementById('path');
-  path.innerHTML = '';
-  lessons.forEach((lesson, index) => {
-    const isCompleted = state.completed.includes(lesson.id);
-    const isLocked = index > 0 && !state.completed.includes(lessons[index - 1].id);
-    const card = document.createElement('div');
-    card.className = `lesson-card ${isLocked ? 'locked' : ''} ${isCompleted ? 'completed' : ''}`;
-    card.innerHTML = `
-      <div class="lesson-icon">${lesson.icon}</div>
-      <div class="lesson-info">
-        <div class="lesson-title">${lesson.title}</div>
-        <div class="lesson-desc">${lesson.desc}</div>
-      </div>
-      <div class="lesson-status">${isCompleted ? '✅' : isLocked ? '🔒' : '▶️'}</div>
+  const buttons = document.querySelectorAll('.btn');
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (current.shuffled[i].isGood) b.classList.add('good');
+    else if (i === idx) b.classList.add('bad');
+  });
+
+  setTimeout(() => {
+    document.getElementById('game').innerHTML = `
+      <div class="feedback">${current.fb}</div>
+      <button class="btn next-btn" onclick="nextScenario()">Next Rep ➡️</button>
     `;
-    if (!isLocked) {
-      card.onclick = () => startLesson(lesson.id);
-    }
-    path.appendChild(card);
-  });
+    updateXP();
+  }, 600);
 }
 
-function startLesson(id) {
-  const lesson = lessons.find(l => l.id === id);
-  if (!lesson) return;
-  state.currentLesson = lesson;
-  state.currentExercise = 0;
-  state.lessonXP = 0;
-  state.hearts = Math.min(5, state.hearts + 1);
-  document.getElementById('lessonTitle').textContent = lesson.title;
-  showScreen('lesson');
-  renderExercise();
+function updateXP() {
+  document.getElementById('xp').textContent = `XP: ${xp} | Streak: ${streak}`;
 }
 
-function renderExercise() {
-  const lesson = state.currentLesson;
-  const ex = lesson.exercises[state.currentExercise];
-  const progress = ((state.currentExercise) / lesson.exercises.length) * 100;
-  document.getElementById('progressFill').style.width = progress + '%';
-  document.getElementById('questionText').textContent = ex.q;
-  const optionsEl = document.getElementById('options');
-  optionsEl.innerHTML = '';
-  document.getElementById('feedback').style.display = 'none';
-  document.getElementById('nextBtn').style.display = 'none';
-
-  ex.options.forEach((opt, i) => {
-    const btn = document.createElement('div');
-    btn.className = 'option';
-    btn.textContent = opt;
-    btn.onclick = () => selectOption(i);
-    optionsEl.appendChild(btn);
-  });
-}
-
-function selectOption(index) {
-  const lesson = state.currentLesson;
-  const ex = lesson.exercises[state.currentExercise];
-  const options = document.querySelectorAll('.option');
-  options.forEach(o => o.onclick = null);
-
-  if (index === ex.correct) {
-    options[index].classList.add('correct');
-    state.lessonXP += 20;
-    state.xp += 20;
-  } else {
-    options[index].classList.add('wrong');
-    options[ex.correct].classList.add('correct');
-    state.hearts = Math.max(0, state.hearts - 1);
-    state.lessonXP += 5;
-    state.xp += 5;
-  }
-
-  const feedback = document.getElementById('feedback');
-  feedback.textContent = ex.feedback;
-  feedback.style.display = 'block';
-  document.getElementById('nextBtn').style.display = 'block';
-  updateHeader();
-  saveState();
-}
-
-function nextExercise() {
-  state.currentExercise++;
-  const lesson = state.currentLesson;
-  if (state.currentExercise >= lesson.exercises.length) {
-    finishLesson();
-  } else {
-    renderExercise();
-  }
-}
-
-function finishLesson() {
-  if (!state.completed.includes(state.currentLesson.id)) {
-    state.completed.push(state.currentLesson.id);
-    state.streak += 1;
-  }
-  document.getElementById('xpGained').textContent = `+${state.lessonXP} XP`;
-  const messages = [
-    "You showed real focus today. That's how pros train.",
-    "Bouncing back like that is what builds champions.",
-    "Great session. Consistency is your superpower.",
-    "You stayed in the fight. That's the real win."
-  ];
-  document.getElementById('completeMessage').textContent = messages[Math.floor(Math.random() * messages.length)];
-  saveState();
-  showScreen('complete');
-}
-
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-function goHome() {
-  showScreen('home');
-  renderPath();
-  updateHeader();
-}
-
-loadState();
+nextScenario();
 </script>
 </body>
 </html>
