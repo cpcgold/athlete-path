@@ -1,0 +1,37 @@
+/* ================= GAME CONFIG: Athlete Path ================= */
+/* Everything that makes this game its own: name, sports, wording, mini-games. The engine in src/ reads it. */
+const CFG={
+ key:'athletePath.v2',legacy:true,
+ title:'Athlete Path',logoHTML:'Athlete<br>Path',logo:'⚾',tag:'Rookie to legend',start:'Play ball',
+ sports:['b','f','k','s'],sets:['b','f','k','s'],finalBoss:'heckler',leaveE:'🧢',
+ coachIntro:'Pros train two things: the body and the brain. I train the brain.<br><br>Win games. Earn gems and blocks. Build your own ballpark.',
+ /* the mistake ritual */
+ fl:{btn:'🚽 Flush it',e:'🚽',sfx:'flush',tryCard:'You just struck out.',tryP:"Don't carry it. Send it away.",stat:'Flushes',pstat:'Bad plays flushed',card:n=>n+' bad plays flushed.',secret:'Flush it. Next play.'},
+ trap:{tag:'One of these is bush league. Which one?',yes:'Bush league! The pro move: ',no:"That one's a pro move. The bush-league one: "},
+ tmWhy:"Pick him up. He'll pick you up later.",
+ /* the endless mode */
+ end:{n:'Home Run Derby',e:'💥',how:'Every right answer is a homer. Three outs and you are done. A comeback erases an out.',go:'Batter up',lock:'Finish 2 lessons',quitT:'End your Derby?',quitB:n=>'You keep your '+n+' homers.',keep:'Keep swinging',over:'Derby over!',stat:'Homers',erased:'⚡ Comeback! Out erased.',unT:'Home Run Derby unlocked!',unB:'It is on the Path screen now. How many can you hit?'},
+ season:{t:'Extra Innings',s:'New games. Tougher rivals.',e:'🏟️',more:'Beat The Heckler to unlock Extra Innings: new games, forever.',hof:'You beat The Heckler. He has nothing left to say. Extra Innings are open now: new games, forever.'},
+ arcadeUn:'Strikeouts, first downs, free throws and shootouts. Play anytime from the Path screen.',
+ park:{own:n=>n+"'s Park",mine:'My Park',sub:'Win blocks in games. Build your own ballpark.',first:'Every game drops blocks. Use them in the Build tab to make your own ballpark.',kit:{dirt:14,chalk:8,base:4,mound:1,fence:10,seats:6,tree:3}},
+ /* the real-life check-in */
+ hw:{h:"Coach's homework",q:'Did your real drills today?',p:'The ones your coach gave you. In real life.',fake:"Pros don't fake reps.",stat:'Real drill days',logged:'Real reps logged!',logB:'That work shows up on game day.',streak:'Real work counts toward your streak too.',pack:'Three days of real drills. Three slabs, and one is Gold or better. Rip it in Cards.',rip:'Earn it with real drills: ',card:n=>n+' real drill day'+(n===1?'':'s')+'.',ph:'Real drills, last 14 days',
+  pp:'The “Coach\'s homework” check-in on the Quests tab is honor-system. Each check-in pays XP and building blocks, and every third one earns a Coach\'s Pack: three slabs, one of them Gold or better. It cannot be bought with gems.'},
+ parTitle:'Athlete Path: for grown-ups',
+ parHTML:
+ '<h2>How the game teaches</h2><ul><li>Every miss is followed by a flush and a “bounce back” chance. A comeback pays the same as never missing.</li><li>In the sports games, a failed play leads to “What\'s your response?” The pro response earns gems, a calmer and easier next try, and a second chance.</li><li>Holding the blue button to breathe makes the target bigger. He feels that calm works before anyone tells him.</li></ul>'+
+ '<h2>The Card Shop</h2><p>Packs cost gems, and gems only come from playing. There is no real money anywhere in the game.</p><ul><li>Every slab has a legend\'s struggle and comeback on the back. Reading a new one pays a small bonus.</li><li>His own rookie card is a 1 of 1 that cannot be sold. Its back shows his misses and his comebacks, in the same words as the legends\' cards.</li><li>Selling: a quick sell pays less now, a listing pays more later. Waiting is rewarded.</li><li>Auctions: when the price climbs past what a slab is worth and he lets it go, the game calls that the pro move.</li><li>Trades show both values first, and a lopsided one asks him to check the deal.</li><li>The odds are posted on every pack. The pull is luck; how many packs he earns is up to him.</li></ul>'+
+ '<h2>The words the game teaches</h2><p>They work best when the same words show up in real life, said calmly and briefly.</p><ul><li><b>“Flush it.”</b> After any mistake.</li><li><b>“Next play.” / “Next pitch.”</b> The only one that matters.</li><li><b>“What\'s your response?”</b> The question the game asks after every failed play.</li><li><b>“Not yet.”</b> The answer to “I can\'t.”</li><li><b>“Breathe. Target. Throw.”</b> The reset.</li><li><b>“Control what you can.”</b> For umps, bad hops and lag.</li><li><b>“I got you.”</b> What teammates say after an error.</li><li><b>“GG.”</b> Win or lose.</li></ul>'+
+ '<h2>What tends to help</h2><ul><li>Praise the work, not the talent: “Your drills are paying off” lands better than “You\'re a natural.”</li><li>Right after a game, “I love watching you play” is enough. Coaching can wait.</li><li>When he says “I stink,” skip the argument. Try: “Tough one. What would you tell a teammate?”</li><li>Let him see you flush one of your own mistakes.</li><li>The villains in the game are the voices: The Meltdown, Doubt, The Blamer, The Heckler. “Sounds like The Heckler talking” separates him from the thought.</li></ul>'
+};
+/* sports mini-games. kind 'count': land `need` before `max` misses. 'drive': 10 yards in 4 downs. 'shots': make 2 of 3. */
+const GAME={
+ b:{kind:'count',need:3,max:4,rnd:1,lm:['Strike','Ball'],hit:(n,g)=>n>=3?'Strike three!':(g===2?'Painted the corner! ':'')+'Strike '+['one','two'][n-1]+'!',miss:n=>n>=4?'Ball four.':'Ball '+['one','two','three'][n-1]+'.',tg:'<div class="tg mitt">🧤</div>',tut:'Green is a strike. The gold stripe is a perfect pitch: bonus gem.',
+  ball:'⚾',verb:'Pitch',name:'Strike Him Out',goal:'Get 3 strikes before 4 balls.',tip:'Tap Pitch when the ball is in the green.',who:'🧢',win:['Struck him out!','Strike three! Sit down!'],lose:['Ball four. He walks.'],next:'Next batter.',pro:['Deep breath. Next batter.','Flush it. Attack the next guy.'],bad:['Kick the dirt.','Blame the ump.','Throw my glove.']},
+ f:{kind:'drive',
+  ball:'🏈',verb:'Throw',name:'First Down',goal:'Gain 10 yards in 4 downs.',tip:'Throw when the ball lines up with the green.',who:'',win:['First down!','Move the chains!'],lose:['Turnover on downs.'],next:'New series. 1st and 10.',pro:['Clap it up. Next series.','Flush it. Get the ball back.'],bad:['Blame my receiver.','Stomp off the field.','Stop trying.']},
+ k:{kind:'shots',zf:.9,tg:'<div class="tg hoop"><i></i><b></b></div>',bull:['Swish! 🎯','Nothing but net! 🎯'],hit:['Bucket!','Good!'],miss:['Clank.','Off the rim.'],
+  ball:'🏀',verb:'Shoot',name:'Free Throws',goal:'Make 2 out of 3.',tip:'Same routine every time. Tap Shoot in the green.',who:'⛹️',win:['Money from the line!','Two for the good guys!'],lose:['Rough trip to the line.'],next:'Back to the line.',pro:['Next shot. Shooters shoot.','Hustle back on defense.'],bad:['Punch the ball.','Never shoot again.','Blame the rim.']},
+ s:{kind:'shots',corners:1,tg:'<div class="tg sgoal"><span>🧤</span></div>',bull:['Top corner! 🎯','Unstoppable! 🎯'],hit:['Goal!','Back of the net!'],
+  ball:'⚽',verb:'Kick',name:'Shootout',goal:'Score 2 out of 3.',tip:'Aim for the corners. The keeper owns the middle.',who:'🦶',win:['Shootout winner!','Back of the net!'],lose:['The keeper wins this one.'],next:'Next round.',pro:['Head up. Next kick.','Flush it. Win the ball back.'],bad:['Kick the goalpost.','Lie down on the grass.','Blame the grass.']}
+};

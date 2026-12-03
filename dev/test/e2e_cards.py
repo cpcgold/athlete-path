@@ -9,17 +9,20 @@ class Q(http.server.SimpleHTTPRequestHandler):
 socketserver.TCPServer.allow_reuse_address=True
 srv=socketserver.TCPServer(('127.0.0.1',8765),functools.partial(Q,directory=str(ROOT/'dist')))
 threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL='http://127.0.0.1:8765/index.html'
-SH=str(ROOT/'test'/'shots')+'/'
+LG=os.environ.get('GAME','nolan')=='legend'
+URL='http://127.0.0.1:8765/'+('legend/' if LG else '')+'index.html'
+GAME=os.environ.get('GAME','nolan');LG=GAME=='legend'
+SH=str(ROOT/'test'/'shots')+'/'+('lg_' if LG else '')
+K=dict(key='legendMode.v1',own=['serena','kobe','curry'],hit='messi',base='kane',grail='king',dup=['kane','modric'],setsp='t',chk='s',sport='s',name='SLOANE') if LG else dict(key='athletePath.v2',own=['ryan','kobe','curry'],hit='ohtani',base='piazza',grail='jackie',dup=['piazza','muncy'],setsp='s',chk='b',sport='b',name='NOLAN')
 errors=[]
 # a save written by the version before the card shop existed
-OLD={"v":2,"born":1,"on":True,"name":"NOLAN","num":17,"colA":"#1c7ed6","colB":"#ffd43b","jersey":"solid","fx":"confetti","sport":"b",
+OLD={"v":2,"born":1,"on":True,"name":K["name"],"num":17,"colA":"#1c7ed6","colB":"#ffd43b","jersey":"solid","fx":"confetti","sport":K["sport"],
  "xp":350,"coins":500,"hearts":5,"streak":{"n":2,"best":2,"last":"","fr":1,"cb":False,"lost":0,"froze":0},
  "day":{"d":"","xp":0,"goal":False,"chest":False,"real":False,"gg":False,"q":[]},"act":[],"done":{"u1-0":3,"u1-1":2,"u1-2":3},"seasons":0,"tips":{},"con":{},"seen":{},"tick":0,
- "cards":{"ryan":1,"kobe":2,"curry":1},"packs":{"std":1,"gold":1},
+ "cards":{K["own"][0]:1,K["own"][1]:2,K["own"][2]:1},"packs":{"std":1,"gold":1},
  "st":{"right":40,"wrong":12,"cb":9,"flush":12,"breath":4,"boss":0,"lessons":3,"reps":20,"hits":11,"real":2,"realLog":[],"gg":0,"endless":0,"clBest":0,"combine":[],"secs":600,"combo":5,"promos":0,"aces":0},
  "lg":{"w":"","tier":0,"xp":0,"seed":1,"res":None},"badges":{},"own":{},"bossWon":{},"park":[],"inv":{},"kit":0,"set":{"snd":True,"say":False,"goal":100}}
-INIT="if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('athletePath.v2',%s)}" % json.dumps(json.dumps(OLD))
+INIT="if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('%s',%s)}" % (K['key'],json.dumps(json.dumps(OLD)))
 
 def session(p,w,h):
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
@@ -77,12 +80,12 @@ def main():
         assert ev("S.me")>=1 and ev("S.packs.std")==2, ev("JSON.stringify(S.packs)")
         shot('free_pack'); gen(); w(300)
         # ---- a rookie pack, three taps, a forced monster hit ----
-        ev("window._ps=pullSlab;pullSlab=()=>mkSlab('ohtani',3,10);1")
+        ev("window._ps=pullSlab;pullSlab=()=>mkSlab('%s',3,10);1"%K['hit'])
         shot('pack_std')
         for _ in range(3): page.click('#pk'); w(60)
         w(350); assert page.query_selector('#rvs'); page.click('#rvs'); w(120); shot('rv_s1'); w(500); shot('rv_hit')
-        assert ev("S.slabs.length")==4 and ev("S.slabs[3][0]")=='ohtani' and ev("S.st.rips")==1 and ev("S.st.bigHit")==1
-        assert ev("S.cards.ohtani")==1 and ev("S.chase")==0
+        assert ev("S.slabs.length")==4 and ev("S.slabs[3][0]")==K['hit'] and ev("S.st.rips")==1 and ev("S.st.bigHit")==1
+        assert ev("S.cards['%s']"%K['hit'])==1 and ev("S.chase")==0
         vis('#rvk',844); vis('#rvq',844)
         page.click('#rvq'); w(200); shot('sell_confirm')      # worth a lot: asks first
         assert page.query_selector('.modal .m-btns'), 'confirm for a big sale'
@@ -97,14 +100,14 @@ def main():
         page.click('[data-odds="std"]'); w(200); shot('odds'); gen()
         # ---- buy a pro pack, rip it, quick-sell the pull ----
         c0=ev("S.coins"); n0=ev("S.slabs.length")
-        ev("pullSlab=()=>mkSlab('piazza',0,8);1")
+        ev("pullSlab=()=>mkSlab('%s',0,8);1"%K['base'])
         page.click('[data-buyp="pro"]'); w(300)
         assert ev("S.coins")==c0-75
         drag(1.0); w(400); page.click('#rvs'); w(500); shot('rv_base')
         page.click('#rvq'); w(250); shot('sell_only')
         assert ev("S.slabs.length")==n0+1, 'only copy: asks first'
         ev("()=>{[...document.querySelectorAll('.modal .m-btns .btn')].find(b=>b.textContent==='Sell it').click()}"); w(250)
-        assert ev("S.slabs.length")==n0 and ev("S.coins")==c0-75+ev("Math.max(1,Math.floor(worth(['piazza',0,8])*.5))") and ev("S.st.sold")==1
+        assert ev("S.slabs.length")==n0 and ev("S.coins")==c0-75+ev("Math.max(1,Math.floor(worth(['%s',0,8])*.5))"%K['base']) and ev("S.st.sold")==1
         while page.query_selector('.modal'): gen()
         ev("pullSlab=window._ps;1")
         # ---- coach's pack: three slabs, the last is gold or better ----
@@ -124,18 +127,18 @@ def main():
         assert len(page.query_selector_all('.smini[data-u]'))==ev("S.slabs.length")
         page.click('[data-srt="n"]'); w(120); page.click('[data-srt="s"]'); w(120); page.click('[data-srt="v"]'); w(120)
         page.click('#mec'); w(250); shot('me_view'); page.click('#vs'); w(600); shot('me_back'); page.click('#vx'); w(150)
-        page.click('[data-set="b"]'); w(200); shot('checklist'); gen()
+        page.click('[data-set="%s"]'%K['chk']); w(200); shot('checklist'); gen()
         # showcase protects a slab
-        u=ev("S.slabs.find(s=>s[0]==='ohtani')[4]")
+        u=ev("S.slabs.find(s=>s[0]==='%s')[4]"%K['hit'])
         page.click('.smini[data-u="%d"]'%u); w(300); shot('viewer'); vis('#vx',844)
         page.click('#vst'); w(150)
         assert ev("S.slabs.find(s=>s[4]===%d)[5]"%u)==1 and not page.query_selector('#vq')
         shot('viewer_star'); page.click('#vx'); w(200)
         assert page.query_selector('.smini.fav')
         # ---- list a slab, take it back, list again, wait, get paid ----
-        u2=ev("S.slabs.find(s=>s[0]==='kobe')[4]")
+        u2=ev("S.slabs.find(s=>s[0]==='%s')[4]"%K['own'][1])
         page.click('.smini[data-u="%d"]'%u2); w(300); page.click('#vs'); w(500)
-        assert ev("S.read.kobe")==1, 'story read'
+        assert ev("S.read['%s']"%K['own'][1])==1, 'story read'
         page.click('#vl'); w(200); shot('list'); page.click('.lst button[data-k="0"]'); w(250)
         assert ev("S.mk.list.length")==1 and not ev("S.slabs.some(s=>s[4]===%d)"%u2)
         page.click('.segb[data-c="mkt"]'); w(250); shot('market')
@@ -147,7 +150,7 @@ def main():
         while page.query_selector('.modal'): gen()
         assert ev("S.coins")==c0+price and ev("S.mk.list.length")==0, (ev("S.coins"),c0,price)
         # ---- trade: the lowball asks you to check, a fair one goes through ----
-        u3=ev("S.slabs.find(s=>s[0]==='ryan')[4]"); n0=ev("S.slabs.length")
+        u3=ev("S.slabs.find(s=>s[0]==='%s')[4]"%K['own'][0]); n0=ev("S.slabs.length")
         page.click('.smini[data-u="%d"]'%u3); w(300); page.click('#vt'); w(250); shot('trade')
         offs=ev("tradeOffers(S.slabs.find(s=>s[4]===%d)).map(o=>worth(o.s))"%u3); mine=ev("worth(S.slabs.find(s=>s[4]===%d))"%u3)
         low=min(range(len(offs)),key=lambda i:offs[i]); best=max(range(len(offs)),key=lambda i:offs[i])
@@ -198,26 +201,26 @@ def main():
         while page.query_selector('.modal'): gen()
         w(150); assert not page.query_selector('#auc'), 'two auctions a day'
         # ---- extras: sell the spare copies in one go, keep the best of each ----
-        e0=ev("S.slabs=S.slabs.filter(s=>s[0]!=='piazza'&&s[0]!=='muncy');extras().length")
-        ev("['piazza','piazza','muncy','muncy','muncy'].forEach((id,i)=>addSlab(mkSlab(id,0,7+i%3)));CSUB='show';render()"); w(250)
+        e0=ev("S.slabs=S.slabs.filter(s=>s[0]!=='%s'&&s[0]!=='%s');extras().length"%tuple(K['dup']))
+        ev("['%s','%s','%s','%s','%s'].forEach((id,i)=>addSlab(mkSlab(id,0,7+i%%3)));CSUB='show';render()"%(K['dup'][0],K['dup'][0],K['dup'][1],K['dup'][1],K['dup'][1])); w(250)
         n0=ev("S.slabs.length"); ex=ev("extras().length"); c0=ev("S.coins"); g=ev("extras().reduce((a,s)=>a+sellFor(s),0)")
         assert ex==e0+3, (ex,e0)
         page.evaluate("document.querySelector('#sx').scrollIntoView()"); w(120); shot('extras')
         page.click('#sx'); w(200); gen(); w(250)
         while page.query_selector('.modal'): gen()
-        assert ev("S.slabs.length")==n0-ex and ev("S.coins")==c0+g and ev("owns('piazza')&&owns('muncy')") and ev("extras().length")==0
+        assert ev("S.slabs.length")==n0-ex and ev("S.coins")==c0+g and ev("owns('%s')&&owns('%s')"%tuple(K['dup'])) and ev("extras().length")==0
         # a big showroom pages itself
-        ev("for(let i=0;i<45;i++)addSlab(mkSlab(CARDS[i].id,0,8));render()"); w(250)
+        ev("for(let i=0;i<45;i++)addSlab(mkSlab(CARDS[i%CARDS.length].id,0,8));render()"); w(250)
         assert len(page.query_selector_all('.smini[data-u]'))==30 and page.query_selector('#more')
         page.evaluate("document.querySelector('#more').scrollIntoView()"); page.click('#more'); w(250)
         assert len(page.query_selector_all('.smini[data-u]'))==min(60,ev("S.slabs.length"))
         ev("S.slabs=S.slabs.filter(s=>s[4]<=%d);render()"%ev("S.sid-45")); w(200)
         # ---- finish a set ----
-        ev("CARDS.filter(c=>c.s==='s').forEach(c=>{if(!owns(c.id))addSlab(mkSlab(c.id,0,9))});CSUB='show';render()"); w(250)
+        ev("CARDS.filter(c=>c.s==='%s').forEach(c=>{if(!owns(c.id))addSlab(mkSlab(c.id,0,9))});CSUB='show';render()"%K['setsp']); w(250)
         c0=ev("S.coins"); assert page.query_selector('.setrow.claim'); shot('set_claim')
         page.click('.setrow.claim'); w(250); shot('set_done')
         while page.query_selector('.modal'): gen()
-        assert ev("S.sets.s")==1 and ev("S.coins")==c0+300 and ev("S.packs.star")==1 and ev("S.inv.trophy")>=1
+        assert ev("S.sets['%s']"%K['setsp'])==1 and ev("S.coins")==c0+300 and ev("S.packs.star")==1 and ev("S.inv.trophy")>=1
         assert ev("!!S.badges.set1")
         # ---- the rookie card levels up with the player ----
         ev("S.xp=1100;render()"); w(250); shot('me_up')
@@ -262,13 +265,13 @@ def main():
             page.click('#cigo'); w(300); shot('pack'); vis('#pk',H); vis('#pkx',H)
             drag(1.0); w(400); vis('#rvs',H); page.click('#rvs'); w(500); shot('reveal'); vis('#rvk',H); vis('#rvs',H)
             page.click('#rvk'); w(250); gen(); w(300)
-            ev("pullSlab=()=>mkSlab('jackie',4,10);1")
+            ev("pullSlab=()=>mkSlab('%s',4,10);1"%K['grail'])
             for _ in range(3): page.click('#pk'); w(60)
             w(350); page.click('#rvs'); w(520); shot('grail'); vis('#rvk',H); vis('#rvq',H)
             page.click('#rvk'); w(250)
             while page.query_selector('.modal'): gen()
             page.click('.segb[data-c="show"]'); w(250); shot('showroom')
-            u=ev("S.slabs.find(s=>s[0]==='jackie')[4]"); page.click('.smini[data-u="%d"]'%u); w(300); shot('viewer')
+            u=ev("S.slabs.find(s=>s[0]==='%s')[4]"%K['grail']); page.click('.smini[data-u="%d"]'%u); w(300); shot('viewer')
             vis('#vs',H); vis('#vx',H); vis('#vt',H)
             page.click('#vt'); w(250); shot('trade'); vis('#trx',H); page.click('#trx'); w(120); page.click('#vx'); w(120)
             page.click('.segb[data-c="mkt"]'); w(250); shot('market')

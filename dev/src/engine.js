@@ -2,11 +2,11 @@
 function conUp(c,ok){if(!c)return;const o=S.con[c]||(S.con[c]={s:2,n:0,r:0});o.n++;if(ok){o.r++;o.s=Math.min(5,o.s+1)}else o.s=Math.max(0,o.s-1)}
 function pathDone(){return PATH.every(u=>u.n.every(n=>S.done[n.id]))}
 function seasonUnit(n){
- const cols=['#2f9e44','#1c7ed6','#7048e8','#e8590c','#0c8599','#c2255c','#e03131','#f08c00'],sps=['b','f','k','s'],bid=BOSSORDER[(n-1)%BOSSORDER.length],B=BOSSES[bid];
- const u={id:'x'+n,t:'Extra Innings '+n,s:'New games. Tougher rivals.',e:'🏟️',col:cols[n%cols.length],gen:n,n:[
-  {k:'L',t:'Game 1',i:'🏟️',c:null,mix:'mixed'},{k:'L',t:'Game 2',i:'🏟️',c:null,mix:'mixed'},
-  {k:'C',t:'Skills Challenge',i:'🎯',sp:sps[n%4],lv:Math.min(5,3+Math.floor(n/3))},
-  {k:'L',t:'Game 3',i:'🏟️',c:null,mix:'mixed'},{k:'X',t:'Bonus Chest',i:'🎁'},
+ const cols=['#2f9e44','#1c7ed6','#7048e8','#e8590c','#0c8599','#c2255c','#e03131','#f08c00'],sps=CFG.sports,bid=BOSSORDER[(n-1)%BOSSORDER.length],B=BOSSES[bid];
+ const u={id:'x'+n,t:CFG.season.t+' '+n,s:CFG.season.s,e:CFG.season.e,col:cols[n%cols.length],gen:n,n:[
+  {k:'L',t:'Game 1',i:CFG.season.e,c:null,mix:'mixed'},{k:'L',t:'Game 2',i:CFG.season.e,c:null,mix:'mixed'},
+  {k:'C',t:'Skills Challenge',i:'🎯',sp:sps[n%sps.length],lv:Math.min(5,3+Math.floor(n/3))},
+  {k:'L',t:'Game 3',i:CFG.season.e,c:null,mix:'mixed'},{k:'X',t:'Bonus Chest',i:'🎁'},
   {k:'B',t:B.n+' Returns',i:B.e,boss:bid,plus:1+Math.floor((n-1)/BOSSORDER.length)}]};
  u.n.forEach((x,i)=>x.id=u.id+'-'+i);return u;
 }
@@ -22,9 +22,9 @@ const idx=a=>a.map((r,i)=>({r,i}));
 function mkSit(sd,fr){
  const b={type:'choice',c:sd.c,s:sd.s,emo:SPE[sd.s],id:sd.id+'/'+fr};
  if(fr==='self')return Object.assign(b,{tag:'What do you tell yourself?',prompt:sd.q,opts:[{t:"'"+pick(TALK[sd.c])+"'",ok:1}].concat(shuffle(HECK[sd.c]).slice(0,2).map(t=>({t:"'"+t+"'"}))),why:sd.y});
- if(fr==='tm')return Object.assign(b,{emo:'🤝',tag:'Your teammate needs you. What do you say?',prompt:sd.t,opts:[{t:pick(TMGOOD),ok:1},{t:pick(TMBAD)},{t:pick(TMBAD2)}],why:"Pick him up. He'll pick you up later."});
+ if(fr==='tm')return Object.assign(b,{emo:'🤝',tag:'Your teammate needs you. What do you say?',prompt:sd.t,opts:[{t:pick(TMGOOD),ok:1},{t:pick(TMBAD)},{t:pick(TMBAD2)}],why:CFG.tmWhy});
  if(fr==='trap'){const bad=pick(sd.w),g2=pick(GOODACT[sd.c].filter(x=>x!==sd.a));
-  return Object.assign(b,{trap:1,tag:'One of these is bush league. Which one?',prompt:sd.q,opts:[{t:bad,ok:1},{t:sd.a},{t:g2}],why:'Bush league! The pro move: '+sd.a,whyNo:"That one's a pro move. The bush-league one: "+bad})}
+  return Object.assign(b,{trap:1,tag:CFG.trap.tag,prompt:sd.q,opts:[{t:bad,ok:1},{t:sd.a},{t:g2}],why:CFG.trap.yes+sd.a,whyNo:CFG.trap.no+bad})}
  return Object.assign(b,{tag:"What's the pro move?",prompt:sd.q,opts:[{t:sd.a,ok:1},{t:sd.w[0]},{t:sd.w[1]}],why:sd.y});
 }
 function drawSit(fr,cx){
@@ -44,7 +44,7 @@ function drawSit(fr,cx){
 function drawIQ(pitch,cx){
  let p=idx(IQ).filter(x=>!cx.used.has('iq'+x.i));
  if(pitch){const pp=p.filter(x=>x.r[1]);if(pp.length)p=pp}
- else{const sp=cx.sp||(Math.random()<.5?S.sport:pick(['b','f','k','s'])),pp=p.filter(x=>x.r[0]===sp);if(pp.length)p=pp}
+ else{const sp=cx.sp||(Math.random()<.5?S.sport:pick(CFG.sports)),pp=p.filter(x=>x.r[0]===sp);if(pp.length)p=pp}
  if(!p.length)p=idx(IQ);
  const x=fresh(p,y=>'iq'+y.i),r=x.r;cx.used.add('iq'+x.i);see('iq'+x.i);
  return{type:'choice',id:'iq'+x.i,c:'IQ',s:r[0],emo:SPE[r[0]],tag:'Sports IQ',prompt:r[2],opts:[{t:r[3],ok:1},{t:r[4]},{t:r[5]}],why:r[6]};
@@ -57,7 +57,7 @@ function drawTF(cx){
  return{type:'tf',id:'tf'+x.i,c:r[3],prompt:r[0],fact:!!r[1],why:r[2]};
 }
 function drawSort(cx){
- const map={CONTROL:'ctrl',VOICE:'voice',REPS:'reps',YET:'reps',COACH:'reps'};let k=null;
+ const map=SORTMAP;let k=null;
  if(cx.cs)for(const c of cx.cs)if(map[c]){k=map[c];break}
  if(!k)k=cx.cs&&cx.cs.length>1?'pro':pick(cx.cs?['pro','pro','ctrl']:Object.keys(SORTS));
  if(cx.sortK===k)k=k==='pro'?'ctrl':'pro';cx.sortK=k;
@@ -67,7 +67,7 @@ function drawSort(cx){
 function drawMatch(cx){
  let k;
  if(!cx.cs)k=pick(['voice','move','terms']);
- else if(cx.cs.includes('VOICE')||cx.cs.includes('YET'))k='voice';
+ else if(cx.cs.some(c=>MATCHVOICE.includes(c)))k='voice';
  else k=cx.matchK==='move'?'voice':'move';
  if(Math.random()<.18)k='terms';
  cx.matchK=k;
@@ -106,7 +106,7 @@ function drawItem(slot,cx){
  else if(k==='build')it=drawBuild(cx);
  else if(k==='blank')it=drawBlank(cx);
  else if(k==='card')it=drawCardQ(cx)||drawIQ(false,cx);
- else if(k==='clutch')it=S.done['u1-2']?{type:'clutch',id:'clutch',c:'RESET',sport:cx.sp||(Math.random()<.5?S.sport:pick(['b','f','k','s'])),rounds:1,lv:clutchLevel()}:drawSit('move',cx);
+ else if(k==='clutch')it=S.done['u1-2']?{type:'clutch',id:'clutch',c:'RESET',sport:cx.sp||(Math.random()<.5?S.sport:pick(CFG.sports)),rounds:1,lv:clutchLevel()}:drawSit('move',cx);
  return it||drawSit('move',cx);
 }
 const clutchLevel=()=>clamp(Math.floor(Object.keys(S.done).length/9),0,4);

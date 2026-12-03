@@ -13,8 +13,8 @@ function startRun(cfg){
 }
 function askQuit(){
  if(!L||L.fin)return;SFX.play('tap');
- if(L.kind==='endless'&&L.score>0)return modal({e:'💥',title:'End your Derby?',body:'You keep your '+L.score+' homers.',btns:[{t:'Keep swinging'},{t:'End it',c:'ghost',fn:finishRun}]});
- modal({e:'🧢',title:'Leave the game?',body:'Pros finish what they start. If you leave, this game does not count.',btns:[{t:'Keep playing'},{t:'Leave',c:'ghost',fn:closeStage}]});
+ if(L.kind==='endless'&&L.score>0)return modal({e:CFG.end.e,title:CFG.end.quitT,body:CFG.end.quitB(L.score),btns:[{t:CFG.end.keep},{t:'End it',c:'ghost',fn:finishRun}]});
+ modal({e:CFG.leaveE,title:'Leave the game?',body:'Pros finish what they start. If you leave, this game does not count.',btns:[{t:'Keep playing'},{t:'Leave',c:'ghost',fn:closeStage}]});
 }
 function closeStage(){
  L=null;const st=$('#stage');st.hidden=true;st.innerHTML='';document.body.classList.remove('playing');
@@ -23,7 +23,7 @@ function closeStage(){
 }
 function updHUD(after){
  const R=L;if(!R)return;const h=$('#sth'),hud=$('#hud');if(!h)return;
- if(R.kind==='endless'){h.innerHTML='<span class="outs">'+[0,1,2].map(i=>'<i class="'+(i<R.outs?'on':'')+'"></i>').join('')+'</span>';$('#stbar').innerHTML='<b class="derby">💥 '+R.score+'</b>'}
+ if(R.kind==='endless'){h.innerHTML='<span class="outs">'+[0,1,2].map(i=>'<i class="'+(i<R.outs?'on':'')+'"></i>').join('')+'</span>';$('#stbar').innerHTML='<b class="derby">'+CFG.end.e+' '+R.score+'</b>'}
  else{h.innerHTML='❤️<b>'+S.hearts+'</b>';
   let p;if(R.kind==='boss')p=(R.hp0-R.hp)/R.hp0;else{const done=R.n-(after&&R.lastOk?0:1);p=done/Math.max(1,R.n+R.q.length)}
   const bar=$('#stp');if(bar)bar.style.width=clamp(p,0,1)*100+'%'}
@@ -57,7 +57,7 @@ function answer(ok,o){
   let gain=o.gain||XPOK,title=o.title||pick(PRAISE),cls='ok';
   if(R.bounce){
    R.bounce=false;R.cb++;S.st.cb++;gain+=XPOK;if(S.hearts<5)S.hearts++;title='⚡ Comeback!';cls='ok cb';SFX.play('cb');FX.burst(34,innerWidth/2,innerHeight*.6);
-   if(R.kind==='endless'&&R.outs>0&&R.lastOut){R.outs--;title='⚡ Comeback! Out erased.'}
+   if(R.kind==='endless'&&R.outs>0&&R.lastOut){R.outs--;title=CFG.end.erased}
   }else SFX.play(R.combo>=3?'combo':'ok');
   R.lastOut=false;
   if([3,5,8,12,20,30].includes(R.combo)){gain+=R.combo;toast('🔥 '+R.combo+' in a row! +'+R.combo+' XP')}
@@ -73,7 +73,7 @@ function answer(ok,o){
    SFX.play('no');buzz(40);
    if(R.kind==='lesson'&&REQ[it.type]&&!it.again&&R.requeued<3){R.requeued++;R.q.push(Object.assign({},it,{again:1}))}
    if(R.kind==='boss'&&it.taunt)bossFx('laugh','boss');
-   sheet('no',pick(NOTYET),o.why||'','🚽 Flush it',()=>flushFx(afterMiss));
+   sheet('no',pick(NOTYET),o.why||'',CFG.fl.btn,()=>flushFx(afterMiss));
   }
  }
  updHUD(true);save();
@@ -91,8 +91,8 @@ function sheet(cls,title,body,btn,fn,gain){
 }
 function hideSheet(){const s=$('#sheet');if(s){s.className='sheet';s.innerHTML=''}}
 function flushFx(cb){
- S.st.flush++;SFX.play('flush');hideSheet();
- const f=el('<div class="flushfx"><div class="fl-bowl">🚽</div><div class="fl-bad">😖</div><div class="fl-txt">'+pick(FLUSHED)+'</div></div>');
+ S.st.flush++;SFX.play(CFG.fl.sfx);hideSheet();
+ const f=el('<div class="flushfx"><div class="fl-bowl">'+CFG.fl.e+'</div><div class="fl-bad">😖</div><div class="fl-txt">'+pick(FLUSHED)+'</div></div>');
  $('#stage').appendChild(f);setTimeout(()=>{f.remove();cb&&cb()},reduceMotion()?450:1050);
 }
 const bbTag=()=>L&&L.bounce?'<div class="bb">⚡ Bounce back! Get this one.</div>':'';
@@ -172,7 +172,7 @@ RENDER.tip=(it,b)=>{
  $('#ok',b).onclick=()=>{SFX.play('tap');nextItem()};say(T.h+'. '+T.p);
 };
 RENDER.flush=(it,b)=>{
- b.innerHTML='<div class="tip"><div class="tip-k">Try it</div><div class="bad-card">😖<span>You just struck out.</span></div><div class="tip-p">Don\'t carry it. Send it away.</div></div><div style="flex:1"></div><button class="btn clay wide big" id="fl">🚽 Flush it</button>';
+ b.innerHTML='<div class="tip"><div class="tip-k">Try it</div><div class="bad-card">😖<span>'+CFG.fl.tryCard+'</span></div><div class="tip-p">'+CFG.fl.tryP+'</div></div><div style="flex:1"></div><button class="btn clay wide big" id="fl">'+CFG.fl.btn+'</button>';
  $('#fl',b).onclick=()=>flushFx(nextItem);
 };
 function breathUI(root,o,done){
@@ -212,15 +212,9 @@ RENDER.story=(it,b)=>{
 };
 
 /* ---------- sports mini-games: a real play, a real result, and then your response ---------- */
-const GAME={
- b:{ball:'⚾',verb:'Pitch',name:'Strike Him Out',goal:'Get 3 strikes before 4 balls.',tip:'Tap Pitch when the ball is in the green.',who:'🧢',win:['Struck him out!','Strike three! Sit down!'],lose:['Ball four. He walks.'],next:'Next batter.',pro:['Deep breath. Next batter.','Flush it. Attack the next guy.'],bad:['Kick the dirt.','Blame the ump.','Throw my glove.']},
- f:{ball:'🏈',verb:'Throw',name:'First Down',goal:'Gain 10 yards in 4 downs.',tip:'Throw when the ball lines up with the green.',who:'',win:['First down!','Move the chains!'],lose:['Turnover on downs.'],next:'New series. 1st and 10.',pro:['Clap it up. Next series.','Flush it. Get the ball back.'],bad:['Blame my receiver.','Stomp off the field.','Stop trying.']},
- k:{ball:'🏀',verb:'Shoot',name:'Free Throws',goal:'Make 2 out of 3.',tip:'Same routine every time. Tap Shoot in the green.',who:'⛹️',win:['Money from the line!','Two for the good guys!'],lose:['Rough trip to the line.'],next:'Back to the line.',pro:['Next shot. Shooters shoot.','Hustle back on defense.'],bad:['Punch the ball.','Never shoot again.','Blame the rim.']},
- s:{ball:'⚽',verb:'Kick',name:'Shootout',goal:'Score 2 out of 3.',tip:'Aim for the corners. The keeper owns the middle.',who:'🦶',win:['Shootout winner!','Back of the net!'],lose:['The keeper wins this one.'],next:'Next round.',pro:['Head up. Next kick.','Flush it. Win the ball back.'],bad:['Kick the goalpost.','Lie down on the grass.','Blame the grass.']}
-};
 const ORD=['1st','2nd','3rd','4th'];
 function gameUI(root,o,done){
- const sp=GAME[o.sport]?o.sport:'b',G=GAME[sp],lv=o.lv||0,speed0=.5+.08*lv,zone0=(.26-.022*lv)*(sp==='k'?.9:1),E=.03;
+ const sp=GAME[o.sport]?o.sport:CFG.sports[0],G=GAME[sp],K=G.kind,lv=o.lv||0,speed0=.5+.08*lv,zone0=(.26-.022*lv)*(G.zf||1),E=.03;
  root.innerHTML='<div class="gm"><div class="gm-head"><div><b>'+(o.title||G.name)+'</b><small>'+G.goal+'</small></div><span class="gm-gem">💎 <i id="gmg">0</i></span></div><div class="gm-scene sc-'+sp+'" id="gms"></div><div class="gm-msg" id="gmm">'+G.tip+'</div><div class="gm-coach" id="gmc" hidden></div><div class="cl-focus"><span>Focus</span><div class="fbar"><i id="clf"></i></div></div><div class="cl-track" id="clt"><div class="zone" id="clz"></div><div class="zone" id="clz2" hidden></div><div class="bull" id="clb"></div><div class="bull" id="clb2" hidden></div><div class="keeper" id="clkp" hidden>🧤</div><div class="mk" id="clk">'+G.ball+'</div></div><div class="cl-btns"><button class="btn sky" id="clr"><span>🌬️ Hold to reset</span></button><button class="btn go big" id="clgo">'+G.verb+'</button></div><div class="gm-resp" id="gmr" hidden></div></div>';
  const q=s=>$(s,root),mk=q('#clk'),z=q('#clz'),z2=q('#clz2'),bl=q('#clb'),bl2=q('#clb2'),msg=q('#gmm'),coach=q('#gmc'),goB=q('#clgo'),rsB=q('#clr'),trk=q('#clt'),fb=q('#clf'),gemEl=q('#gmg');
  let pos=Math.random(),dir=1,cur=pos,focus=1,lock=false,zc=.5,zw=zone0,wait=false,paused=false,last=0,tm=0,needReset=false,tutDone=false,holdT=0,holding=false,alive=true;
@@ -231,39 +225,37 @@ function gameUI(root,o,done){
  function coachSay(t){if(!t){coach.hidden=true;return}coach.hidden=false;coach.innerHTML='<span class="goat">🐐</span><div class="bub">'+t+'</div>'}
  function scene(fly){
   const more=total>1?'<span class="r">Wins</span>'+lamp(wins,total,'g'):'';
-  if(sp==='f'){
+  if(K==='drive'){
    const info='<span>'+(st.end?(st.end>0?'First down!':'Turnover'):ORD[Math.min(3,st.down-1)]+' and '+Math.max(1,10-st.yds))+'</span>'+more,x=10+Math.min(10,st.yds)*7.5+'%',fbl=q('.fball');
    if(fbl){fbl.style.left=x;q('#gms .lamps').innerHTML=info}
-   else q('#gms').innerHTML='<div class="ffield"><i class="yl" style="left:10%"></i><i class="yl fd" style="left:85%"></i><span class="fball" style="left:'+x+'">🏈</span></div><div class="lamps">'+info+'</div>';
+   else q('#gms').innerHTML='<div class="ffield"><i class="yl" style="left:10%"></i><i class="yl fd" style="left:85%"></i><span class="fball" style="left:'+x+'">'+G.ball+'</span></div><div class="lamps">'+info+'</div>';
    return;
   }
-  const tg=sp==='b'?'<div class="tg mitt">🧤</div>':sp==='k'?'<div class="tg hoop"><i></i><b></b></div>':'<div class="tg sgoal"><span>🧤</span></div>';
-  q('#gms').innerHTML='<div class="thr"><span class="who">'+G.who+'</span><span class="fly'+(fly?' '+fly:'')+'">'+G.ball+'</span>'+tg+'</div><div class="lamps">'+(sp==='b'?'<span>Ball</span>'+lamp(st.b,3,'r')+'<span>Strike</span>'+lamp(st.s,2,''):'<span>Made</span>'+lamp(st.makes,2,'g')+'<span>Missed</span>'+lamp(st.shots-st.makes,2,'r'))+more+'</div>';
+  q('#gms').innerHTML='<div class="thr"><span class="who">'+G.who+'</span><span class="fly'+(fly?' '+fly:'')+'">'+G.ball+'</span>'+G.tg+'</div><div class="lamps">'+(K==='count'?'<span>'+G.lm[1]+'</span>'+lamp(st.b,G.max-1,'r')+'<span>'+G.lm[0]+'</span>'+lamp(st.s,G.need-1,''):'<span>Made</span>'+lamp(st.makes,2,'g')+'<span>Missed</span>'+lamp(st.shots-st.makes,2,'r'))+more+'</div>';
  }
  function layout(){
   zw=zone0*(.78+.22*focus)*(lock?1.3:1);
-  if(sp==='s'){z.style.left=pc(E);z.style.width=pc(zw);z2.hidden=false;z2.style.left=pc(1-E-zw);z2.style.width=pc(zw);bl.style.left=pc(E);bl.style.width=pc(zw*.45);bl2.hidden=false;bl2.style.left=pc(1-E-zw*.45);bl2.style.width=pc(zw*.45);q('#clkp').hidden=false}
+  if(G.corners){z.style.left=pc(E);z.style.width=pc(zw);z2.hidden=false;z2.style.left=pc(1-E-zw);z2.style.width=pc(zw);bl.style.left=pc(E);bl.style.width=pc(zw*.45);bl2.hidden=false;bl2.style.left=pc(1-E-zw*.45);bl2.style.width=pc(zw*.45);q('#clkp').hidden=false}
   else{z.style.left=pc(zc-zw/2);z.style.width=pc(zw);bl.style.left=pc(zc-zw/6);bl.style.width=pc(zw/3)}
   fb.style.width=pc(focus);fb.className=focus<.5?'low':focus<.85?'mid':'';trk.classList.toggle('rat',focus<.6);trk.classList.toggle('lock',lock);rsB.classList.toggle('pulse',focus<.6);
  }
- function newZone(){if(sp==='b')zc=.2+Math.random()*.6;layout()}
- function newRound(){st={b:0,s:0,down:1,yds:0,shots:0,makes:0,end:0};if(sp==='f')q('#gms').innerHTML='';scene();newZone()}
+ function newZone(){if(G.rnd)zc=.2+Math.random()*.6;layout()}
+ function newRound(){st={b:0,s:0,down:1,yds:0,shots:0,makes:0,end:0};if(K==='drive')q('#gms').innerHTML='';scene();newZone()}
  function grade(p){
-  if(sp==='s'){const inL=p>=E&&p<=E+zw,inR=p<=1-E&&p>=1-E-zw;if(!inL&&!inR)return 0;const d=inL?p-E:1-E-p;return d<=zw*.45?2:1}
+  if(G.corners){const inL=p>=E&&p<=E+zw,inR=p<=1-E&&p>=1-E-zw;if(!inL&&!inR)return 0;const d=inL?p-E:1-E-p;return d<=zw*.45?2:1}
   const d=Math.abs(p-zc);return d<=zw/2?(d<=zw/6?2:1):0;
  }
  function attempt(g){
   let m,end=0;
-  if(sp==='b'){
-   if(g){st.s++;m=st.s>=3?'Strike three!':(g===2?'Painted the corner! ':'')+'Strike '+['one','two'][st.s-1]+'!'}
-   else{st.b++;m=st.b>=4?'Ball four.':'Ball '+['one','two','three'][st.b-1]+'.'}
-   end=st.s>=3?1:st.b>=4?-1:0;
-  }else if(sp==='f'){
+  if(K==='count'){
+   if(g){st.s++;m=G.hit(st.s,g)}else{st.b++;m=G.miss(st.b)}
+   end=st.s>=G.need?1:st.b>=G.max?-1:0;
+  }else if(K==='drive'){
    st.yds+=g===2?10:g===1?5:0;st.down++;m=g===2?'Big gain! 10 yards!':g===1?'Caught for 5.':'Incomplete.';
    end=st.yds>=10?1:st.down>4?-1:0;
   }else{
    st.shots++;if(g)st.makes++;
-   m=g===2?pick(sp==='k'?['Swish! 🎯','Nothing but net! 🎯']:['Top corner! 🎯','Unstoppable! 🎯']):g?pick(sp==='k'?['Bucket!','Good!']:['Goal!','Back of the net!']):sp==='k'?pick(['Clank.','Off the rim.']):(cur<E||cur>1-E)?'Wide!':'Saved!';
+   m=g===2?pick(G.bull):g?pick(G.hit):G.corners?((cur<E||cur>1-E)?'Wide!':'Saved!'):pick(G.miss);
    end=st.makes>=2?1:st.shots-st.makes>=2?-1:0;
   }
   return{m,end};
@@ -273,7 +265,7 @@ function gameUI(root,o,done){
   const dt=Math.min(.05,(t-last)/1000);last=t;
   if(holding){const p=clamp((t-holdT)/1700,0,1);rsB.style.setProperty('--p',p);if(p>=1)finishReset()}
   if(!paused&&!wait){tm+=dt;const v=speed0*(1+(1-focus)*.9);pos+=dir*v*dt;if(pos>1){pos=2-pos;dir=-1}if(pos<0){pos=-pos;dir=1}
-   if(sp==='f'){zc=.5+.27*Math.sin(tm*.9);layout()}
+   if(K==='drive'){zc=.5+.27*Math.sin(tm*.9);layout()}
    cur=clamp(pos+(focus<.6?(1-focus)*.022*Math.sin(tm*47):0),0,1);mk.style.left=pc(cur)}
   requestAnimationFrame(frame);
  }
@@ -288,7 +280,7 @@ function gameUI(root,o,done){
   setTimeout(()=>{if(!alive)return;newZone();wait=false},850);
  }
  function endRound(win){
-  if(!alive)return;played++;left--;st.end=win?1:-1;if(sp==='f')scene();
+  if(!alive)return;played++;left--;st.end=win?1:-1;if(K==='drive')scene();
   if(win){
    wins++;gems+=3;if(lost)comeback=true;say1(pick(G.win)+' +3 💎','bull');SFX.play('win');FX.burst(36,innerWidth/2,innerHeight*.35);gemEl.textContent=gems;
    coachSay(comeback&&played===total+(second?1:0)?'That is a comeback. Pros answer back.':'');
@@ -323,7 +315,7 @@ function gameUI(root,o,done){
  }
  goB.onclick=shoot;
  rsB.addEventListener('pointerdown',startHold);['pointerup','pointercancel','pointerleave'].forEach(ev=>rsB.addEventListener(ev,endHold));rsB.addEventListener('contextmenu',e=>e.preventDefault());
- if(o.tut)coachSay('Green is a strike. The gold stripe is a perfect pitch: bonus gem.');
+ if(o.tut)coachSay(G.tut||'Green is good. The gold stripe is perfect: bonus gem.');
  newRound();requestAnimationFrame(t=>{last=t;frame(t)});
 }
 function logCombine(p){const t=today(),c=S.st.combine,l=c[c.length-1];if(l&&l[0]===t)l[1]=Math.max(l[1],p);else c.push([t,p]);if(c.length>40)c.shift()}
@@ -340,7 +332,7 @@ RENDER.clutch=(it,b)=>{
   }
   const ok=res.wins>0;
   if(R.kind==='boss'&&ok){R.hp--;bossFx('hit','hit')}
-  answer(ok,{soft:1,gain:Math.max(2,res.hits*2+res.wins*4),title:ok?(res.comeback?'⚡ Comeback win!':R.kind==='boss'?'Stunned him!':pick(GAME[it.sport]?GAME[it.sport].win:PRAISE)):'Tough one.',
+  answer(ok,{soft:1,gain:Math.max(2,res.hits*2+res.wins*4),title:ok?(res.comeback?'⚡ Comeback win!':R.kind==='boss'?'Stunned!':pick(GAME[it.sport]?GAME[it.sport].win:PRAISE)):'Tough one.',
    why:(res.gems?'<b>+'+res.gems+' 💎</b> ':'')+(ok?(res.comeback?'You failed, reset, and came back. That is the whole game.':'Calm plus a target. That is how it is done.'):'It happens to every pro. What matters is your response.')});
  });
 };
@@ -358,7 +350,7 @@ function bossNext(){
 }
 RENDER.bossintro=(it,b)=>{
  const B=L.cfg.boss;SFX.play('boss');
- b.innerHTML='<div class="bossin"><div class="bi-k">Boss battle</div><div class="bi-e">'+B.e+'</div><h2>'+B.n+'</h2><div class="bub big">'+B.intro+'</div><p class="bi-p">Shut him down with the right comeback. Land '+L.hp0+' to win.</p></div><button class="btn clay wide big" id="bf">Fight!</button>';
+ b.innerHTML='<div class="bossin"><div class="bi-k">Boss battle</div><div class="bi-e">'+B.e+'</div><h2>'+B.n+'</h2><div class="bub big">'+B.intro+'</div><p class="bi-p">Shut it down with the right comeback. Land '+L.hp0+' to win.</p></div><button class="btn clay wide big" id="bf">Fight!</button>';
  $('#bf',b).onclick=()=>{SFX.play('tap');nextItem()};say(B.n+' says: '+B.intro);
 };
 RENDER.bossout=(it,b)=>{
@@ -374,7 +366,7 @@ function finishRun(){
  if(k==='lesson'){xp+=10;gems=5+(R.cb?2:0);S.st.lessons++;bump('lessons',1);lt=loot(3)}
  else if(k==='boss'){xp+=30;gems=25;S.st.boss++;const id=R.cfg.boss.id;S.bossWon[id]=(S.bossWon[id]||0)+1;head=R.cfg.boss.n+' is beaten!';emo='🥊';lt=loot(5,1)}
  else if(k==='clutch'){const c=R.cl;xp+=5;got=c.gems;head=c.wins>=c.total?'Clean sweep!':c.wins>0?'Nice work!':'Reps in the bank.';emo=GAME[R.cfg.sport]?GAME[R.cfg.sport].ball:'🎯';lt=loot(1+c.wins)}
- else if(k==='endless'){gems=Math.floor(R.score/4);head='Derby over!';emo='💥';const best=R.score>S.st.endless;if(best)S.st.endless=R.score;bump('endless',R.score);lines.push(best&&R.score>0?'New record!':'Your best: '+S.st.endless);lt=loot(Math.floor(R.score/5))}
+ else if(k==='endless'){gems=Math.floor(R.score/4);head=CFG.end.over;emo=CFG.end.e;const best=R.score>S.st.endless;if(best)S.st.endless=R.score;bump('endless',R.score);lines.push(best&&R.score>0?'New record!':'Your best: '+S.st.endless);lt=loot(Math.floor(R.score/5))}
  if(S.streak.cb&&xp>0){xp*=2;S.streak.cb=false;lines.push('Comeback bonus: double XP!')}
  const ax=addXP(xp);S.coins+=gems;
  const streakUp=xp>0&&markActive();
@@ -382,11 +374,11 @@ function finishRun(){
   const first=!S.done[node.id];
   stars=k==='clutch'?(R.cl.wins>=R.cl.total?3:R.cl.wins>0&&R.cl.wins>=R.cl.total-1?2:1):(R.wrong===0?3:R.wrong<=2?2:1);
   S.done[node.id]=Math.max(S.done[node.id]||0,stars);
-  if(first&&node.id==='u1-0')cele.push({e:'🧱',title:'You won blocks!',body:'Every game drops blocks. Use them in the Build tab to make your own ballpark.',sfx:'coin'});
+  if(first&&node.id==='u1-0')cele.push({e:'🧱',title:'You won blocks!',body:CFG.park.first,sfx:'coin'});
   if(first&&k==='boss'){S.packs.pro++;cele.push({e:'🃏',title:'Boss loot!',body:'You won a Pro Pack and a rare block. Rip the pack in Cards.',sfx:'coin'})}
-  if(first&&node.id==='u1-1')cele.push({e:'💥',title:'Home Run Derby unlocked!',body:'It is on the Path screen now. How many can you hit?',sfx:'level'});
-  if(first&&node.id==='u1-2')cele.push({e:'🕹️',title:'Arcade unlocked!',body:'Strikeouts, first downs, free throws and shootouts. Play anytime from the Path screen.',sfx:'level'});
-  if(first&&node.boss==='heckler'&&!node.plus)cele.unshift({e:'🏛️',title:'Hall of Fame!',body:'You beat The Heckler. He has nothing left to say. Extra Innings are open now: new games, forever.',sfx:'level',burst:160});
+  if(first&&node.id==='u1-1')cele.push({e:CFG.end.e,title:CFG.end.unT,body:CFG.end.unB,sfx:'level'});
+  if(first&&node.id==='u1-2')cele.push({e:'🕹️',title:'Arcade unlocked!',body:CFG.arcadeUn,sfx:'level'});
+  if(first&&node.boss===CFG.finalBoss&&!node.plus)cele.unshift({e:'🏛️',title:'Hall of Fame!',body:CFG.season.hof,sfx:'level',burst:160});
   checkSeason();
  }
  if(streakUp)cele.push({e:'🔥',title:S.streak.n+'-day streak!',body:S.streak.n===1?'Day one. Come back tomorrow to keep it going.':'You showed up again. That is how pros get built.',sfx:'combo'});
@@ -396,7 +388,7 @@ function finishRun(){
  saveNow();
  const tot=R.right+R.wrong,acc=tot?Math.round(100*R.right/tot):100;let coach,stats;
  if(k==='clutch'){const c=R.cl;coach=c.comeback?'You failed, reset, and came back. That is the whole game.':c.pros?'A pro response after a tough one. That matters more than the score.':c.resets?'You reset when you got rattled. That is the secret.':c.wins>=c.total?'Calm and locked in. Clean sweep.':'Every rep makes the next one easier.';stats=[[c.wins+'/'+c.total,'Wins'],[c.acc+'%','On target'],[c.pros+c.resets,'Resets']]}
- else{coach=R.cb>0?pick(RES.cb).replace('{n}',R.cb):R.wrong===0?pick(RES.clean):R.wrong>=4?pick(RES.grind):pick(RES.ok);stats=[[k==='endless'?R.score:acc+'%',k==='endless'?'Homers':'Sharp'],[R.cb,'Comebacks'],['x'+R.best,'Best run']]}
+ else{coach=R.cb>0?pick(RES.cb).replace('{n}',R.cb):R.wrong===0?pick(RES.clean):R.wrong>=4?pick(RES.grind):pick(RES.ok);stats=[[k==='endless'?R.score:acc+'%',k==='endless'?CFG.end.stat:'Sharp'],[R.cb,'Comebacks'],['x'+R.best,'Best run']]}
  $('#stx').style.visibility='hidden';$('#hud').hidden=true;const bar=$('#stp');if(bar)bar.style.width='100%';
  const b=$('#stb'),showG=gems+got;b.className='st-body in';
  b.innerHTML='<div class="res"><div class="res-e">'+emo+'</div><h2 class="res-t">'+head+'</h2>'+(stars?'<div class="res-stars">'+'★'.repeat(stars)+'<span>'+'★'.repeat(3-stars)+'</span></div>':'')+'<div class="res-row"><div class="pill xp">+'+xp+' XP</div>'+(showG?'<div class="pill coin">+'+showG+' 💎</div>':'')+'</div><div class="res-stats">'+stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+(Object.keys(lt).length?'<div class="res-loot"><span class="n">Blocks:</span>'+lootHTML(lt)+'</div>':'')+lines.map(l=>'<div class="res-line">'+l+'</div>').join('')+'<div class="coachline"><span class="goat">🐐</span><div class="bub">'+coach+'</div></div></div><button class="btn go wide" id="resb">Continue</button>';
